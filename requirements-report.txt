@@ -7,3 +7,4 @@
 # vì cần DLL cairo trên Windows.
 matplotlib>=3.9,<4
 svgpath2mpl==1.0.0
+python-docx>=1.1
