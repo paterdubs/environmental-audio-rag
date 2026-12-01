@@ -7,7 +7,8 @@ export interface Envelope<T> {
   meta: Record<string, unknown>;
 }
 
-export type Corpus = "upload" | "validation" | "test";
+/** Corpora the demo UI shows. The API also has "test"; the UI never lists it (ADR-0051). */
+export type Corpus = "upload" | "validation";
 export type Language = "vi" | "en";
 export type Mode = "backfill" | "hybrid" | "structured_only";
 
@@ -15,12 +16,28 @@ export interface TaxonomyClass {
   class_id: string;
   label_en: string;
   label_vi: string;
+  /** Display family (ADR-0051); colour and lane grouping only. */
+  family: string;
+}
+
+export interface ClassFamily {
+  family_id: string;
+  label_vi: string;
+  label_en: string;
 }
 
 export interface Taxonomy {
   version: string;
   sha256: string;
   classes: TaxonomyClass[];
+  families: ClassFamily[];
+  families_version: string;
+}
+
+/** Per-recording summary returned in `meta.summaries` of the list endpoint (ADR-0051). */
+export interface RecordingSummary {
+  event_count: number;
+  class_ids: string[];
 }
 
 export interface Recording {

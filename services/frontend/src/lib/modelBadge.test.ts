@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ModelsStatus } from "../api/types";
-import { describeModel } from "./modelBadge";
+import { describeModel, describeModelShort } from "./modelBadge";
 
 const base: ModelsStatus = {
   model_version: "x",
@@ -59,5 +59,15 @@ describe("describeModel", () => {
   it("never claims a system when the run name is unknown", () => {
     const status = { ...base, official: false, served_run: "ml/runs/mystery_run" };
     expect(describeModel(status, "en").text).toContain("mystery_run");
+  });
+});
+
+describe("describeModelShort", () => {
+  it("keeps the demo flag and the operating point in a short top-bar label", () => {
+    const status = { ...base, official: false, lbr_run: "ml/runs/sed_lbr_B0v3_20261110T042337Z", operating_point: "recall_first" };
+    const vi = describeModelShort(status, "vi");
+    expect(vi).toEqual({ name: "LBR V3 · điểm ưu tiên phát hiện", tag: "Cấu hình ứng dụng", demo: true });
+    expect(describeModelShort(base, "en")).toEqual({ name: "SED B0", tag: "Official system", demo: false });
+    expect(describeModelShort({ ...base, official: false }, "vi").tag).toBe("Cấu hình demo");
   });
 });

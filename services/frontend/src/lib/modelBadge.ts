@@ -29,6 +29,32 @@ function systemName(servedRun: string): string {
   return name;
 }
 
+export interface ShortBadge {
+  /** Tên hệ đang phục vụ, ví dụ "LBR V3 · điểm ưu tiên phát hiện". */
+  name: string;
+  /** Nhãn trạng thái đi kèm chữ (không chỉ dựa vào màu). */
+  tag: string;
+  demo: boolean;
+}
+
+/** Bản rút gọn cho thanh trên; câu đầy đủ của `describeModel` nằm trong "Chi tiết hệ thống". */
+export function describeModelShort(status: ModelsStatus, language: Language): ShortBadge {
+  const vi = language === "vi";
+  const lbrRun = typeof status.lbr_run === "string" ? status.lbr_run : null;
+  if (lbrRun) {
+    const point = OPERATING_POINT[status.operating_point as keyof typeof OPERATING_POINT];
+    const pointText = point ? point[language] : String(status.operating_point ?? "");
+    return {
+      name: `LBR ${lbrVariant(lbrRun)} · ${pointText}`,
+      tag: vi ? "Cấu hình ứng dụng" : "Application setting",
+      demo: true,
+    };
+  }
+  const name = `SED ${systemName(status.served_run)}`;
+  if (status.official) return { name, tag: vi ? "Hệ thống chính thức" : "Official system", demo: false };
+  return { name, tag: vi ? "Cấu hình demo" : "Demo setting", demo: true };
+}
+
 /** Nhãn mô hình trên thanh trạng thái, tính từ `/models/status` thay vì chuỗi ghi cứng. */
 export function describeModel(status: ModelsStatus, language: Language): ModelBadge {
   const vi = language === "vi";

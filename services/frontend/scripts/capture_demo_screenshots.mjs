@@ -1,33 +1,76 @@
-import { chromium } from "playwright";
+// Screenshots for the thesis figures (docs/demo_screenshots), taken in capture mode (?capture=1:
+// light theme, no motion) at 2x pixel density. The viewport is narrower than a desktop on purpose:
+// a 1120 px capture printed 15.5 cm wide keeps 14 px UI text near 6 pt (a 1440 px one: 4.3 pt).
+// Selectors use data-capture hooks, and every wait fails loudly instead of capturing a wrong state.
+//   node scripts/capture_demo_screenshots.mjs [base-url]
+
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
 
+const BASE = process.argv[2] ?? process.env.DEMO_URL ?? "http://localhost:8088";
+const QUESTION = "Có tiếng chim trước tiếng còi xe không?";
+const VIEWPORT = { width: 1120, height: 780 };
+const OVERVIEW_AT_S = 33;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const output = path.join(root, "docs", "demo_screenshots");
+const output = process.env.CAPTURE_OUT ?? path.join(root, "docs", "demo_screenshots");
 await mkdir(output, { recursive: true });
+
 const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto("http://localhost:8088", { waitUntil: "networkidle" });
-await page.screenshot({ path: path.join(output, "01-start.png"), fullPage: false });
+const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2, colorScheme: "light", locale: "vi-VN" });
+const page = await context.newPage();
+const errors = [];
+page.on("pageerror", (error) => errors.push(String(error)));
 
-const first = page.locator("ol.recordings button").first();
-await first.waitFor();
-await first.click();
-await page.locator("section[aria-labelledby='timeline-title']").waitFor().catch(() => {});
-await page.waitForTimeout(500);
-await page.screenshot({ path: path.join(output, "02-timeline.png"), fullPage: false });
+/** Screenshot the vertical band from the top of `fromSel` to the bottom of `toSel`. */
+async function band(name, fromSel, toSel, pad = 12) {
+  const from = await page.locator(fromSel).first().boundingBox();
+  const to = await page.locator(toSel).first().boundingBox();
+  if (!from || !to) throw new Error(`capture: ${fromSel} or ${toSel} not visible`);
+  const scrollY = await page.evaluate(() => window.scrollY); // boundingBox is viewport-relative
+  const left = Math.min(from.x, to.x) - pad;
+  const right = Math.max(from.x + from.width, to.x + to.width) + pad;
+  await page.screenshot({
+    path: path.join(output, name),
+    fullPage: true,
+    clip: { x: Math.max(0, left), y: Math.max(0, from.y + scrollY - pad), width: right - left, height: to.y + to.height - from.y + 2 * pad },
+  });
+}
 
-const question = page.locator("input.question");
-await question.fill("Có tiếng chim trước tiếng còi xe không?");
-await question.press("Enter");
-await page.locator(".parsed-filters").waitFor({ timeout: 30000 });
-// Chụp riêng khung truy vấn để thấy trọn bộ lọc đã hiểu, không phụ thuộc vị trí cuộn của trang.
-const searchPanel = page.locator("section.panel.search");
-await searchPanel.screenshot({ path: path.join(output, "03-filter-chip.png") });
-const run = page.locator(".parsed-filters button.primary");
-await run.click();
-await page.locator(".answer").waitFor({ timeout: 30000 });
-await searchPanel.screenshot({ path: path.join(output, "04-rag-evidence.png") });
+await page.goto(`${BASE}/?capture=1`, { waitUntil: "networkidle" });
+await page.locator("[data-capture='recordings'] .rec-row").first().waitFor();
+
+// 1. The question, parsed into editable filter chips (before any search runs).
+await page.getByLabel(/Câu hỏi bằng tiếng Việt/).fill(QUESTION);
+await page.getByRole("button", { name: "Phân tích câu hỏi" }).click();
+await page.locator("[data-capture='filters']").waitFor({ timeout: 60_000 });
+await page.mouse.move(0, 0);
+await band("03-filter-chip.png", "[data-capture='search'] .ask", ".run-area");
+
+// 2. The answer: matches as cards with a mini timeline and playable time chips, near misses apart.
+await page.getByRole("button", { name: "Tìm" }).click();
+await page.locator("[data-capture='answer']").waitFor({ timeout: 30_000 });
+await page.waitForFunction(() => document.querySelectorAll("[data-capture='answer'] .mini-timeline.is-loading").length === 0);
+await page.mouse.move(0, 0);
+await band("04-rag-evidence.png", "[data-capture='answer']", "[data-capture='answer']");
+
+// 3. The newest upload (served captioner: one grouped line per class), playhead at a fixed second.
+//    Citations open recordings the same way (checked by e2e/demo.e2e.mjs).
+await page.locator("[data-capture='recordings'] .rec-row").first().click();
+await page.locator("[data-capture='timeline'] .waveform").waitFor({ timeout: 30_000 });
+await page.waitForFunction(() => (document.querySelector("audio")?.readyState ?? 0) >= 1);
+await page.evaluate((t) => {
+  const audio = document.querySelector("audio");
+  audio.pause();
+  audio.currentTime = t;
+}, OVERVIEW_AT_S);
+await page.waitForTimeout(400);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.mouse.move(0, 0);
+await page.screenshot({ path: path.join(output, "01-overview.png") });
+await band("02-timeline.png", "[data-capture='stage'] .stage-head", "[data-capture='caption']");
+
 await browser.close();
-console.log(`Đã chụp 4 ảnh fallback tại ${output}`);
+if (errors.length) throw new Error(`page errors during capture: ${errors.join("; ")}`);
+console.log(`Đã chụp 4 ảnh (giao diện sáng, ×2) tại ${output}`);

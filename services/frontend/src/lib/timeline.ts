@@ -21,14 +21,53 @@ export function buildLanes(events: SedEvent[], classOrder: string[]): Lane[] {
     .map(([classId, list]) => ({ classId, events: [...list].sort((x, y) => x.onset_s - y.onset_s) }));
 }
 
-/**
- * Golden-angle hues keyed by the class's taxonomy index, with lightness alternating over
- * three steps so classes whose hues land close together still differ in value.
- */
-export function classColor(index: number): string {
-  const hue = (index * 137.508) % 360;
-  const lightness = [66, 54, 76][index % 3];
-  return `oklch(${lightness}% 0.14 ${hue.toFixed(1)})`;
+export interface LaneGroup {
+  familyId: string;
+  lanes: Lane[];
+}
+
+/** Lanes grouped by display family, families in API order, lanes keep taxonomy order inside. */
+export function groupLanes(lanes: Lane[], familyOf: (classId: string) => string, familyOrder: string[]): LaneGroup[] {
+  const order = new Map(familyOrder.map((id, index) => [id, index]));
+  const groups = new Map<string, Lane[]>();
+  for (const lane of lanes) {
+    const family = familyOf(lane.classId);
+    groups.set(family, [...(groups.get(family) ?? []), lane]);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity))
+    .map(([familyId, members]) => ({ familyId, lanes: members }));
+}
+
+const TICK_STEPS = [1, 2, 5, 10, 15, 20, 30, 60, 120, 300, 600];
+
+/** Round tick positions (0, 20, 40 … s) with at most `maxTicks` intervals; never the raw duration/6. */
+export function niceTicks(duration: number, maxTicks = 7): number[] {
+  if (!(duration > 0)) return [0];
+  const step = TICK_STEPS.find((s) => duration / s <= maxTicks) ?? Math.ceil(duration / maxTicks / 60) * 60;
+  return Array.from({ length: Math.floor(duration / step) + 1 }, (_, i) => i * step);
+}
+
+/** Tick label with its unit: "20 s" for short recordings, "1:20" once the recording passes a minute. */
+export function formatTick(seconds: number, duration: number): string {
+  return duration >= 60 ? formatClock(seconds) : `${Math.round(seconds)} s`;
+}
+
+/** The event to jump to from `time`: the next onset strictly after it, or the previous one before it. */
+export function adjacentEvent(events: SedEvent[], time: number, direction: 1 | -1): SedEvent | null {
+  const sorted = [...events].sort((a, b) => a.onset_s - b.onset_s || a.event_id - b.event_id);
+  const epsilon = 0.05;
+  if (direction === 1) return sorted.find((e) => e.onset_s > time + epsilon) ?? null;
+  return [...sorted].reverse().find((e) => e.onset_s < time - epsilon) ?? null;
+}
+
+/** Spoken form for screen readers and the seek slider: "1 phút 05 giây" / "1 min 05 s". */
+export function spokenTime(seconds: number, language: Language): string {
+  const whole = Math.max(0, Math.round(seconds));
+  const minutes = Math.floor(whole / 60);
+  const rest = String(whole % 60).padStart(2, "0");
+  if (language === "vi") return minutes > 0 ? `${minutes} phút ${rest} giây` : `${whole % 60} giây`;
+  return minutes > 0 ? `${minutes} min ${rest} s` : `${whole % 60} s`;
 }
 
 export function percent(seconds: number, duration: number): number {
@@ -39,6 +78,12 @@ export function percent(seconds: number, duration: number): number {
 /** Seconds with one decimal; Vietnamese uses a decimal comma like the VI captions. */
 export function formatSeconds(seconds: number, language: Language): string {
   const text = seconds.toFixed(1);
+  return language === "vi" ? text.replace(".", ",") : text;
+}
+
+/** Detector score as "0,82" — a ranking score, never shown as a percentage (it is not calibrated). */
+export function formatScore(score: number, language: Language): string {
+  const text = score.toFixed(2);
   return language === "vi" ? text.replace(".", ",") : text;
 }
 

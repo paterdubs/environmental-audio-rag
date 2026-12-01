@@ -59,10 +59,11 @@ export const api = {
       body: JSON.stringify(body),
     }),
   audioUrl: (id: string) => `/api/v1/recordings/${encodeURIComponent(id)}/audio`,
-  parse: (body: ParseRequest) =>
+  parse: (body: ParseRequest, signal?: AbortSignal) =>
     request<ParseResult>("/api/v1/retrieval/parse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal,
     }),
 };

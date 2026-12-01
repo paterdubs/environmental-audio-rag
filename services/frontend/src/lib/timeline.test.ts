@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import type { SedEvent } from "../api/types";
-import { buildLanes, captionSegments, classColor, formatClock, formatSeconds, percent } from "./timeline";
+import {
+  adjacentEvent,
+  buildLanes,
+  captionSegments,
+  formatClock,
+  formatSeconds,
+  formatTick,
+  groupLanes,
+  niceTicks,
+  percent,
+  spokenTime,
+} from "./timeline";
 
 const event = (event_id: number, class_id: string, onset_s: number, offset_s: number): SedEvent => ({
   event_id,
@@ -58,8 +69,41 @@ describe("formatting", () => {
   });
 });
 
-describe("classColor", () => {
-  it("gives the 21 classes 21 distinct colours", () => {
-    expect(new Set(Array.from({ length: 21 }, (_, i) => classColor(i))).size).toBe(21);
+describe("niceTicks", () => {
+  it("uses round steps with units instead of duration / 6", () => {
+    expect(niceTicks(116.5)).toEqual([0, 20, 40, 60, 80, 100]);
+    expect(niceTicks(25)).toEqual([0, 5, 10, 15, 20, 25]);
+    expect(niceTicks(600)).toEqual([0, 120, 240, 360, 480, 600]);
+    expect(niceTicks(0)).toEqual([0]);
+    expect(formatTick(20, 25)).toBe("20 s");
+    expect(formatTick(80, 116.5)).toBe("1:20");
+  });
+});
+
+describe("groupLanes", () => {
+  it("groups lanes by family in API family order, keeping lane order inside", () => {
+    const lanes = buildLanes([event(1, "horn", 5, 6), event(2, "birds", 3, 4), event(3, "voices", 1, 2)], [
+      "birds",
+      "horn",
+      "voices",
+    ]);
+    const family = (id: string) => ({ birds: "animals", horn: "transport", voices: "people" })[id] ?? "other";
+    const groups = groupLanes(lanes, family, ["animals", "people", "transport"]);
+    expect(groups.map((g) => g.familyId)).toEqual(["animals", "people", "transport"]);
+    expect(groups.flatMap((g) => g.lanes.map((l) => l.classId))).toEqual(["birds", "voices", "horn"]);
+  });
+});
+
+describe("adjacentEvent and spokenTime", () => {
+  const events = [event(1, "horn", 5, 6), event(2, "birds", 1, 2), event(3, "voices", 9, 12)];
+  it("finds the next and previous onset relative to the playhead", () => {
+    expect(adjacentEvent(events, 1, 1)?.event_id).toBe(1);
+    expect(adjacentEvent(events, 5, -1)?.event_id).toBe(2);
+    expect(adjacentEvent(events, 9, 1)).toBeNull();
+    expect(adjacentEvent(events, 1, -1)).toBeNull();
+  });
+  it("speaks minutes and seconds in the interface language", () => {
+    expect(spokenTime(65, "vi")).toBe("1 phút 05 giây");
+    expect(spokenTime(42.4, "en")).toBe("42 s");
   });
 });
