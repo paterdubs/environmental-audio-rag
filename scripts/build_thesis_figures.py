@@ -313,7 +313,9 @@ def timeline_caption(output: Path, revision: str) -> list[Path]:
 def demo_interface(output: Path, revision: str) -> list[Path]:
     sources = [
         SCREENSHOTS / name
-        for name in ("01-start.png", "02-timeline.png", "03-filter-chip.png", "04-rag-evidence.png")
+        for name in (
+            "01-overview.png", "02-timeline.png", "03-filter-chip.png", "04-rag-evidence.png"
+        )
     ]
     titles = ["Khởi động", "Timeline + caption", "Chip bộ lọc", "Câu trả lời + evidence"]
     fig, axes = plt.subplots(2, 2, figsize=(14.4, 9))

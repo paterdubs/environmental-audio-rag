@@ -106,22 +106,35 @@ def figure_sed_final(data: dict[str, Any], path: Path) -> None:
     plt.close(fig)
 
 
+FIGURE_WIDTH_IN = 7.2
+TITLE_HEIGHT_IN = 0.35
+
+
 def demo_figures(output: Path) -> list[str]:
-    """Tách ảnh demo thành hai hình (hai ảnh xếp dọc, rồi một ảnh) để chữ còn đọc được."""
+    """Ảnh demo (chụp ở chế độ in, khung 1120 px, ×2) thành hai hình; chiều cao theo tỷ lệ ảnh
+    thật để không chừa lề trắng. Ảnh do services/frontend/scripts/capture_demo_screenshots.mjs."""
     shots = ROOT / "docs" / "demo_screenshots"
     groups = {
-        "f03a_demo_upload_timeline.png": (("01-start.png", "Tải lên và danh sách bản ghi"),
-                                          ("02-timeline.png", "Dòng thời gian và mô tả")),
-        "f03b_demo_query_evidence.png": (("04-rag-evidence.png",
-                                          "Câu hỏi, bộ lọc đã hiểu, câu trả lời và bằng chứng"),),
+        "f03a_demo_upload_timeline.png": (
+            ("01-overview.png",
+             "Bản ghi đang mở: dòng thời gian, mô tả có bằng chứng, danh sách bản ghi"),),
+        "f03b_demo_query_evidence.png": (
+            ("04-rag-evidence.png",
+             "Câu trả lời: bản ghi khớp kèm bằng chứng, gần khớp để riêng"),),
     }
     for name, pair in groups.items():
-        fig, axes = plt.subplots(len(pair), 1, figsize=(7.2, 4.7 * len(pair)), squeeze=False)
-        for ax, (shot, title) in zip(axes.flat, pair, strict=True):
+        images = []
+        for shot, title in pair:
             path = shots / shot
             if not path.is_file():
                 raise FileNotFoundError(f"Thiếu ảnh demo: {path.relative_to(ROOT)}")
-            ax.imshow(plt.imread(path))
+            images.append((plt.imread(path), title))
+        heights = [FIGURE_WIDTH_IN * img.shape[0] / img.shape[1] + TITLE_HEIGHT_IN
+                   for img, _ in images]
+        fig, axes = plt.subplots(len(images), 1, figsize=(FIGURE_WIDTH_IN, sum(heights)),
+                                 squeeze=False, gridspec_kw={"height_ratios": heights})
+        for ax, (img, title) in zip(axes.flat, images, strict=True):
+            ax.imshow(img)
             ax.set_title(title, fontsize=10, fontweight="bold")
             ax.axis("off")
         fig.tight_layout()

@@ -99,27 +99,27 @@ Ba lựa chọn cần nói lý do:
 
 ## Giao diện người dùng
 
-Giao diện web có sáu phần: khung tải lên; danh sách bản ghi; dòng thời gian sự kiện (bấm vào sự kiện để nghe đúng đoạn); mô tả song ngữ kèm bằng chứng; khung hỏi bằng câu tự nhiên; và thanh trạng thái mô hình (⟪fig:demo1⟫). Mô tả hiển thị theo kiểu thông báo, mỗi lớp một dòng, ví dụ "Phát hiện: tiếng chim, 2 lần, 0,0–20,0 giây.", và lớp có điểm thấp được gắn nhãn "Có thể có (độ tin cậy thấp)".
+Giao diện web gồm thanh trên cho biết trạng thái và cấu hình mô hình đang phục vụ, cột trái để tải lên và chọn bản ghi, khung bản ghi ở giữa và khung hỏi đáp (⟪fig:demo1⟫). Khung bản ghi có thanh phát, sóng âm và dòng thời gian mỗi lớp một làn; màu mã hóa năm họ lớp, còn tên lớp ghi bằng chữ. Bấm một sự kiện, một dòng mô tả hay một trích dẫn đều phát đúng đoạn đó. Mô tả hiển thị theo kiểu thông báo, mỗi lớp một dòng, ví dụ "Phát hiện: tiếng chim, 2 lần, 0,0–20,0 giây.", và lớp có điểm thấp được gắn nhãn "Có thể có (độ tin cậy thấp)". Dưới mô tả là bảng sự kiện ghi thời điểm và điểm của từng sự kiện.
 
-![](report/gon_figures/f03a_demo_upload_timeline.png){width=12cm}
+![](report/gon_figures/f03a_demo_upload_timeline.png){width=15.5cm}
 
 @@CAP:fig:demo1|Giao diện: thanh trạng thái, danh sách bản ghi, dòng thời gian và mô tả@@
 
-@@NOTE:Nguồn: ảnh chụp giao diện ngày 24/11/2026; bản ghi trong ứng dụng minh họa chỉ lấy từ tập huấn luyện.@@
+@@NOTE:Nguồn: ảnh chụp giao diện ngày 02/12/2026 ở chế độ chụp (khung 1120 px); bản ghi trong ảnh lấy từ tập huấn luyện.@@
 
-Khung hỏi đáp tách hai bước để người dùng kiểm soát bộ phân tích câu hỏi (⟪fig:demochip⟫): bấm "Câu hỏi" để xem bộ lọc mà hệ thống hiểu được, sửa thẻ nếu cần, rồi mới chạy truy vấn. Nhờ vậy lỗi của bộ phân tích hiện ra trước mắt người dùng, thay vì âm thầm làm sai kết quả.
+Khung hỏi đáp tách hai bước để người dùng kiểm soát bộ phân tích câu hỏi (⟪fig:demochip⟫): bấm "Phân tích câu hỏi" để xem bộ lọc mà hệ thống hiểu được, sửa thẻ nếu cần (đổi lớp, đổi quan hệ thời gian, đổi chỗ hai lớp, thêm điều kiện), rồi mới bấm "Tìm". Nhờ vậy lỗi của bộ phân tích hiện ra trước mắt người dùng, thay vì âm thầm làm sai kết quả.
 
 ![](docs/demo_screenshots/03-filter-chip.png){width=14cm}
 
 @@CAP:fig:demochip|Giao diện: bộ lọc hiện thành thẻ sửa được trước khi truy vấn@@
 
-@@NOTE:Nguồn: ảnh chụp giao diện ngày 24/11/2026.@@
+@@NOTE:Nguồn: ảnh chụp giao diện ngày 02/12/2026.@@
 
-Bấm vào một trích dẫn trong câu trả lời sẽ mở đúng bản ghi và tua tới đúng khoảng thời gian (⟪fig:demo2⟫). Các bản ghi thỏa bộ lọc đứng đầu và là phần duy nhất được trích làm bằng chứng; các bản ghi gần nghĩa được liệt kê riêng dưới nhãn "gần khớp".
+Câu trả lời hiển thị thành thẻ theo bản ghi (⟪fig:demo2⟫). Mỗi thẻ có một dòng thời gian thu nhỏ cho thấy điều kiện được thỏa, chẳng hạn tiếng chim kết thúc 40,3 giây trước khi tiếng còi xe bắt đầu; bấm một khoảng thời gian sẽ mở đúng bản ghi, tua tới đúng đoạn và phát. Chỉ các bản ghi thỏa bộ lọc được trích làm bằng chứng; các bản ghi gần nghĩa được liệt kê riêng dưới nhãn "gần khớp, không thỏa bộ lọc".
 
-![](report/gon_figures/f03b_demo_query_evidence.png){width=13cm}
+![](report/gon_figures/f03b_demo_query_evidence.png){width=15cm}
 
-@@CAP:fig:demo2|Giao diện: câu hỏi tự nhiên thành bộ lọc, câu trả lời kèm bằng chứng@@
+@@CAP:fig:demo2|Giao diện: câu trả lời kèm bằng chứng, kết quả khớp và gần khớp tách riêng@@
 
 @@NOTE:Nguồn: ảnh chụp giao diện; câu hỏi "Có tiếng chim trước tiếng còi xe không?" được hiểu thành điều kiện before.@@
 
@@ -135,6 +135,6 @@ Bấm vào một trích dẫn trong câu trả lời sẽ mở đúng bản ghi 
 
 Trung vị 3,89 s cho một lần tải lên và phân tích, tức hệ số thời gian thực 0,072: xử lý nhanh hơn thời gian thật khoảng 14 lần. Trường hợp chậm nhất so với độ dài (p95 bằng 0,294) rơi vào bản ghi ngắn nhất, nơi chi phí cố định của một lần gọi chiếm phần lớn. Truy vấn kết hợp có trung vị 0,22 s. Các số này đo trên một máy, một lần chạy, nên chỉ cho biết cỡ độ lớn.
 
-Hệ thống chạy bằng Docker Compose với ba dịch vụ (cơ sở dữ liệu, suy luận, API kèm giao diện); mô hình ngôn ngữ chạy riêng bằng llama.cpp để dùng GPU. Ba lệnh dựng sẵn dùng để khởi động, kiểm tra và dừng hệ thống. Lịch sử ứng dụng minh họa gồm 20 bản ghi chọn **chỉ từ tập huấn luyện**, phủ đủ 21 lớp, để ứng dụng minh họa không bao giờ hiển thị dữ liệu kiểm tra. Hệ thống còn hai giới hạn: chưa có đăng nhập nên chưa sẵn sàng đưa lên mạng công khai, và chưa xử lý âm thanh dạng luồng liên tục.
+Hệ thống chạy bằng Docker Compose với ba dịch vụ (cơ sở dữ liệu, suy luận, API kèm giao diện); mô hình ngôn ngữ chạy riêng bằng llama.cpp để dùng GPU. Ba lệnh dựng sẵn dùng để khởi động, kiểm tra và dừng hệ thống. Lịch sử ứng dụng minh họa được gieo sẵn 20 bản ghi chọn **chỉ từ tập huấn luyện**, phủ đủ 21 lớp. Giao diện chỉ có hai nguồn là bản tải lên và tập phát triển, không có tập kiểm tra, nên ứng dụng minh họa không hiển thị dữ liệu kiểm tra. Hệ thống còn hai giới hạn: chưa có đăng nhập nên chưa sẵn sàng đưa lên mạng công khai, và chưa xử lý âm thanh dạng luồng liên tục.
 
 Để kiểm hệ đang phục vụ có đúng là hệ đã đo, nhóm so đầu ra trên GPU với kết quả đã khóa: với LBR ứng dụng, 691 trên 692 sự kiện nằm trong dung sai 0,2 s. Bản ứng dụng minh họa chạy trên CPU; mức khớp trên CPU của LBR ứng dụng chưa được đo. Quy trình tái lập, kiểm thử và nhật ký thí nghiệm nằm ở Phụ lục B.
