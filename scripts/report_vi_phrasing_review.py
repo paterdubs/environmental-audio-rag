@@ -11,11 +11,18 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+# Cụm chính của giao diện thiết kế lại (ADR-0051); đổi chữ giao diện thì cập nhật danh sách này.
 UI_PHRASES = [
-    "Truy vấn tự nhiên", "Bộ lọc thủ công", "Bộ lọc đã hiểu — có thể sửa trước khi tìm",
-    "Không hiểu được câu hỏi; hãy chọn bộ lọc thủ công",
-    "Đang phân tích… (CPU có thể mất khoảng một phút)",
-    "Demo — SED v2, chưa phải hệ thống chính thức", "Bộ lọc đã áp", "Đang hiểu câu hỏi…",
+    "Hỏi kho âm thanh", "Phân tích câu hỏi", "Hoặc tự đặt bộ lọc", "Hệ thống hiểu câu hỏi là",
+    "từ câu hỏi", "đã sửa tay", "tự đặt", "Có đủ các lớp", "Thứ tự thời gian",
+    "cho phép chồng tối đa", "Độ dài tối thiểu", "Cách xếp kết quả", "Khớp trước, rồi gần nghĩa",
+    "Kết hợp", "Chỉ bộ lọc", "Cần ít nhất một điều kiện", "Khớp bộ lọc",
+    "gần khớp, không thỏa bộ lọc",
+    "Câu trả lời được ghép tự động từ sự kiện đã phát hiện, không do mô hình ngôn ngữ viết",
+    "Không đọc được câu hỏi — bộ phân tích đang tắt hoặc trả kết quả không hợp lệ",
+    "Đang phân tích… thường mất vài giây", "Mô tả có bằng chứng", "Danh sách sự kiện",
+    "Cấu hình ứng dụng", "Cấu hình demo", "Hệ thống chính thức", "Chi tiết hệ thống",
+    "Động vật", "Con người", "Giao thông", "Máy móc", "Tín hiệu và âm xung",
 ]
 
 

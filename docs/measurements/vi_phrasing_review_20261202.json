@@ -1,0 +1,273 @@
+{
+  "date": "20261202",
+  "source": "ml\\configs\\caption_lexicon_vi.yaml",
+  "count": 60,
+  "phrases": [
+    {
+      "source": "caption_lexicon_vi.yaml:class.bells",
+      "phrase": "tiếng chuông"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.birds",
+      "phrase": "tiếng chim"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.cat_fights_and_moans",
+      "phrase": "tiếng mèo kêu hoặc đánh nhau"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.chicken_coop",
+      "phrase": "tiếng gà trong chuồng"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.cicadas_and_crickets",
+      "phrase": "tiếng côn trùng như ve sầu hoặc dế"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.crows_seagulls_magpies",
+      "phrase": "tiếng chim kêu gắt như quạ, mòng biển hoặc chim ác là"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.dog_barkings_and_howlings",
+      "phrase": "tiếng chó sủa hoặc tru"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.glass_breaking",
+      "phrase": "tiếng kính vỡ"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.horn",
+      "phrase": "tiếng còi xe"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.jet_aircrafts",
+      "phrase": "tiếng máy bay phản lực"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.lawn_mower_brush_cutter_olive_shaker",
+      "phrase": "tiếng máy làm vườn như máy cắt cỏ hoặc máy phát cỏ"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.music",
+      "phrase": "tiếng nhạc"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.propeller_aircrafts",
+      "phrase": "tiếng máy bay cánh quạt hoặc trực thăng"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.sirens_and_alarms",
+      "phrase": "âm thanh giống còi hú hoặc chuông báo động"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.thunder_fireworks_gunshot",
+      "phrase": "âm thanh dạng xung giống tiếng sấm, pháo hoa hoặc tiếng súng"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.train",
+      "phrase": "tiếng tàu hỏa"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.vacuum_cleaner_fan_hairdryer",
+      "phrase": "tiếng thiết bị gia dụng như máy hút bụi, quạt hoặc máy sấy tóc"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.vehicle_idling",
+      "phrase": "tiếng động cơ xe chạy không tải"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.vehicle_pass_by",
+      "phrase": "tiếng xe chạy qua"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.voices",
+      "phrase": "tiếng người nói"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.wind_turbine",
+      "phrase": "tiếng tua-bin gió"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:class.workshop",
+      "phrase": "tiếng máy móc của xưởng hoặc công trình"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.sirens_and_alarms",
+      "phrase": "tiếng còi hú"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.sirens_and_alarms",
+      "phrase": "còi báo động"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.sirens_and_alarms",
+      "phrase": "chuông báo động"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.thunder_fireworks_gunshot",
+      "phrase": "tiếng sấm"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.thunder_fireworks_gunshot",
+      "phrase": "tiếng pháo hoa"
+    },
+    {
+      "source": "caption_lexicon_vi.yaml:specific.thunder_fireworks_gunshot",
+      "phrase": "tiếng súng"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Hỏi kho âm thanh"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Phân tích câu hỏi"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Hoặc tự đặt bộ lọc"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Hệ thống hiểu câu hỏi là"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "từ câu hỏi"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "đã sửa tay"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "tự đặt"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Có đủ các lớp"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Thứ tự thời gian"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "cho phép chồng tối đa"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Độ dài tối thiểu"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Cách xếp kết quả"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Khớp trước, rồi gần nghĩa"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Kết hợp"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Chỉ bộ lọc"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Cần ít nhất một điều kiện"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Khớp bộ lọc"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "gần khớp, không thỏa bộ lọc"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Câu trả lời được ghép tự động từ sự kiện đã phát hiện, không do mô hình ngôn ngữ viết"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Không đọc được câu hỏi — bộ phân tích đang tắt hoặc trả kết quả không hợp lệ"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Đang phân tích… thường mất vài giây"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Mô tả có bằng chứng"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Danh sách sự kiện"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Cấu hình ứng dụng"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Cấu hình demo"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Hệ thống chính thức"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Chi tiết hệ thống"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Động vật"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Con người"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Giao thông"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Máy móc"
+    },
+    {
+      "source": "services/frontend/src",
+      "phrase": "Tín hiệu và âm xung"
+    }
+  ],
+  "forbidden_terms_checked": [
+    "khẩn cấp",
+    "tội phạm",
+    "đột nhập",
+    "kẻ gian",
+    "tai nạn",
+    "nguy hiểm",
+    "tấn công",
+    "nạn nhân",
+    "cảnh sát",
+    "công an",
+    "xe cứu thương",
+    "xe cứu hỏa",
+    "xe cứu hoả",
+    "cứu hộ",
+    "cố ý",
+    "bất hợp pháp",
+    "trái phép",
+    "vũ khí",
+    "cảnh báo",
+    "rủi ro",
+    "nguy cơ",
+    "đe dọa",
+    "đe doạ"
+  ],
+  "decision": "CẦN NGƯỜI DÙNG DUYỆT — không tự sửa lexicon VI"
+}

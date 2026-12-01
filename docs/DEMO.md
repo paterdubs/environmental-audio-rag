@@ -78,13 +78,15 @@ Compose đặt `HF_HUB_OFFLINE=1` và `TRANSFORMERS_OFFLINE=1`; inference chỉ 
 `artifacts/hf/models--BAAI--bge-m3`. Qwen đọc file GGUF local, không cần mạng. Kiểm tra
 checksum/path model trước demo bằng `demo_check.ps1`; không tải model trong lúc trình bày.
 
-Nếu parser lỗi hoặc llama.cpp bị tắt, bấm “Bộ lọc thủ công”, chọn lớp/predicate/thời lượng
-rồi chạy truy vấn. Đây là fallback chức năng, không phải đổi metric. Nếu CPU inference quá
+Nếu parser lỗi hoặc llama.cpp bị tắt, giao diện giữ câu hỏi và tự mở khung bộ lọc **trống**
+(không đoán bộ lọc); cũng có thể bấm “Hoặc tự đặt bộ lọc”. Thêm lớp/thứ tự thời gian/độ dài rồi
+bấm “Tìm”. Đây là fallback chức năng, không phải đổi metric. Nếu CPU inference quá
 chậm, dùng `scripts.serve_demo.py` trên host GPU theo ADR-0033; không đổi f2/postproc.
 
-Ảnh fallback 1440×900 đã chụp bằng Playwright:
+Ảnh fallback (giao diện thiết kế lại, ADR-0051) chụp bằng Playwright ở chế độ chụp `?capture=1`:
+giao diện sáng, khung 1120 px, mật độ điểm ảnh ×2, để chữ còn đọc được khi in trong báo cáo A4.
 
-- [01-start.png](demo_screenshots/01-start.png)
+- [01-overview.png](demo_screenshots/01-overview.png)
 - [02-timeline.png](demo_screenshots/02-timeline.png)
 - [03-filter-chip.png](demo_screenshots/03-filter-chip.png)
 - [04-rag-evidence.png](demo_screenshots/04-rag-evidence.png)
@@ -94,6 +96,14 @@ Sinh lại ảnh khi Compose đang chạy:
 ```powershell
 cd services/frontend
 node scripts/capture_demo_screenshots.mjs
+```
+
+Kiểm hành vi giao diện và quét WCAG 2.2 AA (axe) trên stack đang chạy — không nằm trong CI vì
+cần CSDL, mô hình và llama.cpp:
+
+```powershell
+cd services/frontend
+$env:E2E_BASE_URL = "http://127.0.0.1:8088"; npm run e2e
 ```
 
 ## Checklist ngày demo
