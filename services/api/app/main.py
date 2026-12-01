@@ -20,6 +20,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 
 from ml.captioning.lexicon import VI_LEXICON_CONFIG, CaptionLexicon
+from ml.class_families import load_class_families
 from ml.retrieval import store
 from ml.retrieval.query_parser import QueryParser
 from ml.taxonomy import load_taxonomy
@@ -94,13 +95,19 @@ def create_app(settings: Settings | None = None, inference: Any = None,
             return ok({"status": "ready", **components})
         return fail(503, "not_ready", "database hoặc inference chưa sẵn sàng", meta=components)
 
-    classes = [{"class_id": c, "label_en": labels[c], "label_vi": vi.canonical_phrase(c)}
+    families = load_class_families(ROOT / "ml/configs/class_families.yaml", taxonomy)
+    classes = [{"class_id": c, "label_en": labels[c], "label_vi": vi.canonical_phrase(c),
+                "family": families.family_of(c)}
                for c in taxonomy.polyphonic_class_ids]
+    family_view = [{"family_id": f.family_id, "label_vi": f.label_vi, "label_en": f.label_en}
+                   for f in families.families]
 
     @app.get("/api/v1/taxonomy")
     async def taxonomy_view():
-        """The 21 SED classes with display names — the frontend keeps no class constants."""
-        return ok({"version": taxonomy.version, "sha256": taxonomy.checksum, "classes": classes})
+        """The 21 SED classes with display names and display families (ADR-0051) — the
+        frontend keeps no class constants."""
+        return ok({"version": taxonomy.version, "sha256": taxonomy.checksum, "classes": classes,
+                   "families": family_view, "families_version": families.version})
 
     @app.get("/api/v1/models/status")
     async def models_status():

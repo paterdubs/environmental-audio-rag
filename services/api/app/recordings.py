@@ -93,7 +93,10 @@ async def list_recordings(request: Request, corpus: str = "upload", class_id: st
         return fail(422, "unknown_class", f"class_id {class_id!r} không thuộc 21 lớp SED")
     rows, total = await _db(request, repo.list_recordings, corpus, class_id, limit,
                             (page - 1) * limit)
-    return ok(jsonable(rows), meta={"total": total, "page": page, "limit": limit})
+    # Per-row event summaries ride in `meta` so list rows keep the recording contract.
+    summaries = await _db(request, repo.recording_summaries, [r["recording_id"] for r in rows])
+    return ok(jsonable(rows), meta={"total": total, "page": page, "limit": limit,
+                                    "summaries": summaries})
 
 
 async def _recording_or_404(request: Request, recording_id: str):

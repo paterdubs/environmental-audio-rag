@@ -58,6 +58,9 @@ def test_upload_round_trip_keeps_versions_evidence_and_corpus_scope() -> None:
         assert all(len(c["evidence"]) == 2 for c in captions)
         listed, total = recordings.list_recordings(conn, "upload", "horn", 10, 0)
         assert RID in [r["recording_id"] for r in listed] and total >= 1
+        summaries = recordings.recording_summaries(conn, [RID, "upload:missing"])
+        assert summaries[RID] == {"event_count": 2, "class_ids": ["birds", "horn"]}
+        assert summaries["upload:missing"] == {"event_count": 0, "class_ids": []}
         hits = store.search(conn, "structured_only", "upload", {"classes_all": ["horn"]},
                             None, VERSION)
         assert hits == [RID]

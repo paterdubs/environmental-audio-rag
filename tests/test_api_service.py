@@ -124,6 +124,10 @@ def test_taxonomy_endpoint_lists_the_21_sed_classes_with_both_names(tmp_path) ->
     assert [c["class_id"] for c in data["classes"]] == list(TAXONOMY.polyphonic_class_ids)
     assert all(c["label_en"] and c["label_vi"] for c in data["classes"])
     assert data["sha256"] == TAXONOMY.checksum
+    # display families (ADR-0051): every class names a family the response also lists
+    family_ids = [f["family_id"] for f in data["families"]]
+    assert len(family_ids) == len(set(family_ids)) >= 2
+    assert all(c["family"] in family_ids for c in data["classes"])
 
 
 def test_models_status_exposes_served_run_and_official_flag(tmp_path) -> None:

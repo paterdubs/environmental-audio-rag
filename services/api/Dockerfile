@@ -14,7 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
-COPY ml/__init__.py ml/taxonomy.py ml/
+COPY ml/__init__.py ml/taxonomy.py ml/class_families.py ml/
 COPY ml/configs/ ml/configs/
 COPY ml/captioning/ ml/captioning/
 COPY ml/retrieval/ ml/retrieval/

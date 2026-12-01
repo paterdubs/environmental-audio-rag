@@ -71,6 +71,25 @@ def list_recordings(conn, corpus: str, class_id: str | None, limit: int, offset:
     return [dict(zip(RECORDING_COLUMNS, row, strict=True)) for row in rows], int(total)
 
 
+def recording_summaries(conn, recording_ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Event count and distinct classes per recording, for the list view (ADR-0051).
+
+    Counts every stored event, the same set the detail endpoint returns. A recording with
+    no event gets ``{"event_count": 0, "class_ids": []}``.
+    """
+    summaries: dict[str, dict[str, Any]] = {
+        rid: {"event_count": 0, "class_ids": []} for rid in recording_ids}
+    if not recording_ids:
+        return summaries
+    rows = conn.execute(
+        "SELECT recording_id, count(*), array_agg(DISTINCT class_id ORDER BY class_id)"
+        " FROM events WHERE recording_id = ANY(%s) GROUP BY recording_id",
+        (list(recording_ids),)).fetchall()
+    for recording_id, count, class_ids in rows:
+        summaries[recording_id] = {"event_count": int(count), "class_ids": list(class_ids)}
+    return summaries
+
+
 def insert_analysis(conn, recording: Mapping[str, Any], analysis: Mapping[str, Any],
                     vector: np.ndarray, embedding_version: str) -> None:
     """Recording + events + captions (with evidence) + document. The caller commits or rolls

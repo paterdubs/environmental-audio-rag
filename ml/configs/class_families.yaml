@@ -1,0 +1,47 @@
+# Họ lớp chỉ dùng để TRÌNH BÀY (màu dòng thời gian, nhóm làn) — ADR-0051.
+# Không thuộc taxonomy: sửa tệp này không đổi taxonomy_sha256, không đổi mô hình, metric hay split.
+# Mỗi lớp SED (21 lớp polyphonic) thuộc đúng một họ; tests/test_class_families.py kiểm điều này.
+# Tên họ không dùng từ chỉ mức nguy hiểm (ADR-0001, danh sách từ cấm G3 của ADR-0050).
+version: "1.0"
+families:
+  - id: animals
+    label_vi: Động vật
+    label_en: Animals
+    classes:
+      - birds
+      - crows_seagulls_magpies
+      - chicken_coop
+      - cicadas_and_crickets
+      - dog_barkings_and_howlings
+      - cat_fights_and_moans
+  - id: people
+    label_vi: Con người
+    label_en: People
+    classes:
+      - voices
+      - music
+      - bells
+  - id: transport
+    label_vi: Giao thông
+    label_en: Transport
+    classes:
+      - vehicle_pass_by
+      - vehicle_idling
+      - horn
+      - train
+      - jet_aircrafts
+      - propeller_aircrafts
+  - id: machinery
+    label_vi: Máy móc
+    label_en: Machinery
+    classes:
+      - lawn_mower_brush_cutter_olive_shaker
+      - vacuum_cleaner_fan_hairdryer
+      - workshop
+  - id: impulsive
+    label_vi: Tín hiệu và âm xung
+    label_en: Signals and impulses
+    classes:
+      - sirens_and_alarms
+      - thunder_fireworks_gunshot
+      - glass_breaking
