@@ -1,6 +1,7 @@
 """Bản HTML tương tác của hình tổng quan: chọn luồng, đi từng bước, rê chuột xem chi tiết.
 
-Dùng lại nguyên SVG của hình in (cùng số liệu, cùng bố cục), thêm lời giải thích từng bước. Tệp
+Dùng lại nguyên SVG của hình in (cùng số liệu, cùng bố cục), thêm lời giải thích từng bước: hình in
+chỉ ghi từ khóa, còn bản này nói rõ mỗi bước làm gì, gọi điểm truy cập nào, nằm ở tệp mã nào. Tệp
 tự chứa (ảnh nhúng dạng data URI, không tải gì từ mạng) để mở được trong phòng bảo vệ không có
 Internet. Mọi điểm truy cập nhắc tới trong lời giải thích phải có trong mã (`facts.routes`).
 """
@@ -12,9 +13,14 @@ from dataclasses import dataclass
 from html import escape
 
 from scripts.system_overview_facts import OverviewFacts, fmt
-from scripts.system_overview_layout import TABLE_NAMES
 
 PAGE_TITLE = "Tổng quan hệ thống"
+TABLE_NAMES = {  # tên bảng trong migration → cách gọi trong báo cáo; bảng mới mà thiếu sẽ báo lỗi
+    "recordings": "bản ghi", "events": "sự kiện", "event_subclass_predictions": "dự đoán lớp con",
+    "captions": "mô tả", "caption_evidence": "bằng chứng của mô tả",
+    "retrieval_documents": "tài liệu truy hồi", "runs": "lượt chạy",
+}
+ANALYSIS = ("u-logmel", "u-sed", "u-post", "u-timeline", "u-caption", "u-embed")
 
 
 @dataclass(frozen=True)
@@ -38,16 +44,16 @@ def steps(facts: OverviewFacts) -> list[Step]:
     out = [
         Step("upload", "1", "Tải tệp lên",
              "Người dùng kéo thả hoặc chọn một tệp âm thanh; giao diện gửi tệp tới dịch vụ API.",
-             ("ui-upload", api), (("api", "POST", "/api/v1/audio/upload"),),
+             ("user", api), (("api", "POST", "/api/v1/audio/upload"),),
              ("services/frontend/src/components/UploadPanel.tsx",), f"Mục {s['flows']}"),
         Step("upload", "2", "Kiểm tra tệp và chống trùng",
              f"API nhận {facts.formats}, tối đa {facts.max_mb} MB và {fmt(facts.max_s)} s; tính "
              "mã băm SHA-256 rồi tra kho. Tệp đã có thì trả lại mã bản ghi cũ, không phân tích "
-             "lại.", (api, "store"), (),
+             "lại.", ("user", api, "store"), (),
              ("services/common/audio.py", "services/api/app/recordings.py"), f"Mục {s['flows']}"),
         Step("upload", "3", "Gửi sang dịch vụ suy luận",
              "API chuyển tệp sang dịch vụ suy luận; dịch vụ này là nơi duy nhất nạp PyTorch.",
-             (api, "inference"), (("inference", "POST", "/v1/analyze"),),
+             (api, "u-logmel"), (("inference", "POST", "/v1/analyze"),),
              ("services/api/app/inference.py",), f"Mục {s['architecture']}"),
         Step("upload", "4", "Phân tích âm thanh",
              f"Giải mã về đơn kênh 16 kHz, tính log-mel 128 dải (khung 10 ms); cửa sổ "
@@ -57,11 +63,11 @@ def steps(facts: OverviewFacts) -> list[Step]:
              "theo mẫu bằng tiếng Việt và tiếng Anh, có rào đón khi điểm thấp (không dùng mô "
              "hình ngôn ngữ); dựng tài liệu truy hồi và "
              f"vector BGE-M3 {facts.embedding_dim} chiều.",
-             ("inference", "disk"), (), ("ml/inference/pipeline.py", "ml/inference/sed.py"),
+             ANALYSIS, (), ("ml/inference/pipeline.py", "ml/inference/sed.py"),
              f"Mục {s['sed']}–{s['caption']}"),
         Step("upload", "5", "Trả kết quả phân tích",
              "Dịch vụ suy luận trả dòng thời gian, mô tả hai ngôn ngữ, tài liệu truy hồi và "
-             "vector cho API.", ("inference", api), (), ("ml/inference/engine.py",),
+             "vector cho API.", ("u-embed", api), (), ("ml/inference/engine.py",),
              f"Mục {s['flows']}"),
         Step("upload", "6", "Ghi kho trong một giao dịch",
              f"API ghi {len(facts.upload_tables)} bảng ({names}) trong một giao dịch. Nếu suy "
@@ -71,7 +77,7 @@ def steps(facts: OverviewFacts) -> list[Step]:
         Step("upload", "7", "Hiển thị bản ghi",
              "Giao diện đọc bản ghi, dòng thời gian, mô tả và âm thanh. Bấm một sự kiện, một "
              "dòng mô tả hay một hàng trong bảng sự kiện đều phát đúng đoạn đó.",
-             (api, "ui-upload"),
+             (api, "user"),
              (("api", "GET", "/api/v1/recordings/{recording_id}"),
               ("api", "GET", "/api/v1/recordings/{recording_id}/timeline"),
               ("api", "GET", "/api/v1/recordings/{recording_id}/caption"),
@@ -79,36 +85,37 @@ def steps(facts: OverviewFacts) -> list[Step]:
              ("services/frontend/src/components/RecordingView.tsx",), f"Mục {s['ui']}"),
         Step("query", "A", "Đặt câu hỏi",
              "Người dùng gõ câu hỏi bằng tiếng Việt hoặc tiếng Anh rồi bấm “Phân tích câu hỏi”.",
-             ("ui-filters", api), (("api", "POST", "/api/v1/retrieval/parse"),),
+             ("user", api, "q-question"), (("api", "POST", "/api/v1/retrieval/parse"),),
              ("services/frontend/src/components/SearchPanel.tsx",), f"Mục {s['ui']}"),
         Step("query", "B", "Mô hình ngôn ngữ phân tích câu hỏi",
              f"API gọi llama.cpp ({facts.llm}) với lược đồ JSON gồm {facts.polyphonic_classes} "
              f"lớp và {len(facts.predicates)} quan hệ thời gian ({rel}). Nếu llama.cpp không "
-             "chạy, API trả mã 503 và người dùng vẫn đặt bộ lọc bằng tay.", (api, "llm"), (),
+             "chạy, API trả mã 503 và người dùng vẫn đặt bộ lọc bằng tay.",
+             ("q-question", "q-llm"), (),
              ("ml/retrieval/query_parser.py",), f"Mục {s['retrieval']}"),
         Step("query", "C", "Bộ lọc hiện thành thẻ sửa được",
              "Bộ lọc hiện thành một câu ghép từ thẻ: lớp phải có, quan hệ thời gian, độ lệch, "
              "độ dài tối thiểu. Người dùng sửa chỗ hệ thống hiểu sai trước khi tìm; bộ lọc rỗng "
-             "không được gửi.", (api, "ui-filters"), (),
+             "không được gửi.", ("q-llm", "q-filter", "user"), (),
              ("services/frontend/src/components/FilterBuilder.tsx",), f"Mục {s['ui']}"),
         Step("query", "D", "Chạy truy vấn",
              "Giao diện gửi bộ lọc và chế độ xếp hạng; mặc định là “Khớp trước, rồi gần nghĩa” "
-             "(chế độ bổ sung).", ("ui-filters", api),
+             "(chế độ bổ sung).", ("user", api, "q-filter", "q-retrieval"),
              (("api", "POST", "/api/v1/retrieval/query"),), ("services/api/app/retrieval.py",),
              f"Mục {s['retrieval']}"),
         Step("query", "E", "Nhúng câu hỏi",
              f"API nhờ dịch vụ suy luận nhúng câu hỏi bằng BGE-M3 ({facts.embedding_dim} chiều).",
-             (api, "inference"), (("inference", "POST", "/v1/embed"),),
+             (api, "u-embed"), (("inference", "POST", "/v1/embed"),),
              ("ml/retrieval/embedding.py",), f"Mục {s['retrieval']}"),
         Step("query", "F", "Lọc và xếp hạng trong một câu SQL",
              "Kho lọc cứng theo lớp, thời lượng và quan hệ thời gian, rồi xếp hạng theo khoảng "
              "cách cosine trong cùng một câu SQL. Chế độ bổ sung lấp chỗ còn trống bằng kết quả "
-             "gần nghĩa.", (api, "store"), (),
+             "gần nghĩa.", ("q-retrieval", "store"), (),
              ("ml/retrieval/store.py", "ml/retrieval/temporal.py"), f"Mục {s['retrieval']}"),
         Step("query", "G", "Câu trả lời có bằng chứng",
              "Câu trả lời chỉ trích các bản ghi thỏa bộ lọc, kèm khoảng thời gian; bấm vào một "
              "khoảng để mở đúng bản ghi, tua tới đúng đoạn và phát. Kết quả gần nghĩa ghi riêng "
-             "dưới nhãn “gần khớp, không thỏa bộ lọc”.", (api, "ui-answer"), (),
+             "dưới nhãn “gần khớp, không thỏa bộ lọc”.", ("q-retrieval", "answer", api, "user"), (),
              ("ml/retrieval/answer.py", "services/frontend/src/components/AnswerView.tsx"),
              f"Mục {s['ui']}"),
         Step("research", "R1", "Chuẩn bị dữ liệu",
@@ -116,25 +123,26 @@ def steps(facts: OverviewFacts) -> list[Step]:
              f"({fmt(facts.datased_files)} bản ghi) từ Zenodo. D0 kiểm tệp nén, D1 kiểm kê và "
              f"trích log-mel, D2 chuẩn hóa nhãn, D3 tìm trùng ba tầng ({facts.dup_groups} nhóm, "
              f"{facts.dup_cross} nhóm giữa hai bộ, {facts.review_cross} cặp nghe duyệt tay), D4 "
-             f"chia tập {train}/{dev}/{test} và khóa bằng SHA-256.", ("offline",), (),
+             f"chia tập {train}/{dev}/{test} và khóa bằng SHA-256.", ("t-data", "t-dedup"), (),
              ("ml/dataops/",), f"Mục {s['data']}"),
         Step("research", "R2", "Huấn luyện và chọn mô hình",
              f"Frame-MobileNet tiền huấn luyện trên AudioSet được tinh chỉnh {facts.folds} phần "
              "trên tập huấn luyện và phát triển. Ngưỡng và cSEBB chọn trên dự đoán ngoài mẫu. LBR "
              "gồm hai bộ cây tăng cường gradient (dời biên, chấm lại), học chéo lồng nhau. LBR "
              "chính cho số báo cáo; LBR ứng dụng ưu tiên độ phủ sự kiện, dùng cho ứng dụng.",
-             ("offline",), (), ("ml/training/sed.py", "ml/postprocessing/boundary_refine.py"),
+             ("t-model", "t-post"), (),
+             ("ml/training/sed.py", "ml/postprocessing/boundary_refine.py"),
              f"Mục {s['sed']}–{s['lbr']}"),
         Step("research", "R3", "Đánh giá",
              f"Câu hỏi nghiên cứu 1: phân loại {facts.coarse_classes} lớp trên DataSEC rồi chuyển "
              "sang SED, so nhánh C với B. Câu hỏi nghiên cứu 2: mô tả theo mẫu, LLM tự do và LLM "
              "có ngữ pháp GBNF. Câu hỏi nghiên cứu 3: chỉ lọc, chỉ ngữ nghĩa, kết hợp và bổ sung. "
-             "Tập kiểm tra chỉ đo một lần, mỗi lượt được ghi sổ.", ("offline",), (),
+             "Tập kiểm tra chỉ đo một lần, mỗi lượt được ghi sổ.", ("t-eval",), (),
              ("ml/evaluation/",), f"Chương {s['results']}"),
         Step("research", "R4", "Gắn kết quả đã khóa vào ứng dụng",
              f"Trọng số {facts.folds} mô hình và tham số cSEBB, LBR, ngưỡng rào đón được khóa "
              "bằng SHA-256 rồi gắn chỉ đọc vào dịch vụ suy luận; BGE-M3 tải sẵn nên ứng dụng "
-             "chạy không cần mạng.", ("offline", "disk", "inference"), (),
+             "chạy không cần mạng.", ("t-model", "t-post", "u-sed", "u-post"), (),
              ("docker-compose.yml",), f"Mục {s['architecture']}"),
     ]
     known = facts.routes
@@ -147,32 +155,49 @@ def steps(facts: OverviewFacts) -> list[Step]:
 
 
 NODE_INFO = {  # chi tiết khi rê chuột; số liệu chèn từ facts
-    "ui-upload": ("Tải lên và xem bản ghi", "Sóng âm, dòng thời gian theo {families} họ lớp, mô "
-                  "tả mỗi lớp một dòng, bảng sự kiện; Alt+←/→ nhảy giữa các sự kiện."),
-    "ui-filters": ("Hỏi và sửa bộ lọc", "Bộ lọc hiện thành câu ghép từ thẻ; ba cách xếp: khớp "
-                   "trước rồi gần nghĩa, kết hợp, chỉ bộ lọc."),
-    "ui-answer": ("Câu trả lời", "Thẻ theo bản ghi, dòng thời gian thu nhỏ, chip thời gian bấm là "
-                  "nghe; gần khớp để riêng."),
+    "user": ("Giao diện web", "React, TypeScript. Sóng âm, dòng thời gian theo {families} họ lớp, "
+             "mô tả mỗi lớp một dòng, bảng sự kiện; bộ lọc hiện thành thẻ sửa được."),
     "api": ("Dịch vụ API (FastAPI)", "Điểm điều phối duy nhất; không nạp PyTorch (có kiểm thử "
             "chặn). Mọi phản hồi theo khuôn success, data, error, meta."),
-    "inference": ("Dịch vụ suy luận", "Nạp một lần: {folds} mô hình SED, tham số cSEBB, LBR ứng "
-                  "dụng, bộ sinh mô tả theo mẫu, BGE-M3. Chạy trên CPU trong container."),
     "store": ("Kho sự kiện", "PostgreSQL 16 + pgvector, {tables} bảng; chỉ mục vector cosine và "
               "chỉ mục theo lớp, thời điểm."),
-    "llm": ("llama.cpp", "{llm} chạy trên GPU của máy, ngoài Docker Compose; chỉ dùng để phân "
-            "tích câu hỏi khi phục vụ."),
-    "disk": ("Ổ đĩa gắn chỉ đọc", "Thư mục ml/runs và artifacts/hf được gắn chỉ đọc vào dịch vụ "
-             "suy luận."),
-    "offline": ("Quy trình nghiên cứu", "Chạy một lần trên máy có GPU; chọn trên dữ liệu phát "
-                "triển, đo tập kiểm tra một lần."),
-    "quality": ("Kiểm thử và tái lập", "pytest, ruff, Vitest, Playwright + axe; số liệu trong báo "
-                "cáo được đối chiếu với tệp kết quả."),
+    "answer": ("Câu trả lời", "Chỉ trích bản ghi thỏa bộ lọc, kèm khoảng thời gian bấm là nghe; "
+               "kết quả gần nghĩa để riêng."),
+    "u-logmel": ("Log-mel", "Đơn kênh 16 kHz, 128 dải mel, khung 10 ms; cửa sổ {window} s, bước "
+                 "{hop} s."),
+    "u-sed": ("SED", "{folds} mô hình Frame-MobileNet, mỗi phần dữ liệu một mô hình; lấy trung "
+              "bình xác suất {classes} lớp."),
+    "u-post": ("cSEBB và LBR", "cSEBB tách hộp sự kiện; LBR (cấu hình {lbr}) dời biên và chấm lại "
+               "từng hộp."),
+    "u-timeline": ("Dòng thời gian", "Danh sách sự kiện: lớp, thời điểm bắt đầu, kết thúc, điểm."),
+    "u-caption": ("Mô tả", "Sinh theo mẫu từ dòng thời gian, tiếng Việt và tiếng Anh; lớp điểm "
+                  "thấp được rào đón. Không dùng mô hình ngôn ngữ."),
+    "u-embed": ("BGE-M3", "Nhúng tài liệu truy hồi (và câu hỏi) thành vector {dim} chiều."),
+    "q-question": ("Câu hỏi", "Tiếng Việt hoặc tiếng Anh."),
+    "q-llm": ("llama.cpp", "{llm} ({quant}) chạy trên GPU của máy; chỉ dùng để phân tích câu hỏi "
+              "khi phục vụ, đầu ra bị ép theo lược đồ JSON."),
+    "q-filter": ("Bộ lọc", "{classes} lớp và {predicates} quan hệ thời gian; người dùng sửa được "
+                 "trước khi tìm."),
+    "q-retrieval": ("Truy hồi lai", "Lọc cứng rồi xếp theo khoảng cách cosine trong một câu SQL; "
+                    "chế độ bổ sung lấp chỗ trống bằng kết quả gần nghĩa."),
+    "t-data": ("Dữ liệu", "DataSEC {datasec} đoạn, DataSED {datased} bản ghi, tải từ Zenodo."),
+    "t-dedup": ("Tìm trùng, chia tập", "Tìm trùng ba tầng trong và giữa hai bộ; chia tập "
+                "{split} rồi khóa bằng SHA-256."),
+    "t-model": ("Frame-MobileNet", "Tiền huấn luyện trên AudioSet, tinh chỉnh {folds} phần."),
+    "t-post": ("cSEBB và LBR", "Chọn trên dự đoán ngoài mẫu; LBR gồm hai bộ cây tăng cường "
+               "gradient, học chéo lồng nhau."),
+    "t-eval": ("Đánh giá", "Ba câu hỏi nghiên cứu; tập kiểm tra chỉ đo một lần, mỗi lượt được "
+               "ghi sổ."),
 }
 
 
 def node_info(facts: OverviewFacts) -> dict[str, dict[str, str]]:
     values = {"families": facts.families, "folds": facts.folds, "tables": len(facts.tables),
-              "llm": facts.llm}
+              "llm": facts.llm, "quant": facts.llm_quant, "window": fmt(facts.window_s),
+              "hop": fmt(facts.hop_s), "classes": facts.polyphonic_classes,
+              "lbr": facts.lbr_mode, "dim": facts.embedding_dim,
+              "predicates": len(facts.predicates), "datasec": fmt(facts.datasec_files),
+              "datased": fmt(facts.datased_files), "split": "/".join(map(str, facts.split_sed))}
     return {key: {"title": title, "text": text.format(**values)}
             for key, (title, text) in NODE_INFO.items()}
 
@@ -243,17 +268,13 @@ aside ul.steps { list-style:none; padding:0; display:grid; gap:6px; }
   transition:opacity .12s; }
 .tip strong { display:block; }
 .tip.show { opacity:1; }
-svg [data-node], svg .edge, svg .badge, svg .star { transition: opacity .25s; }
+svg [data-node], svg .edge { transition: opacity .25s; }
 svg .is-dim { opacity:.16; }
 svg .is-on > rect[data-frame] { stroke:#1f2328; stroke-width:1.8; }
 svg[data-active="upload"] .is-on > rect[data-frame] { stroke:var(--upload); }
 svg[data-active="query"] .is-on > rect[data-frame] { stroke:var(--query); }
 svg[data-active="research"] .is-on > rect[data-frame] { stroke:var(--research); }
 svg .edge.is-on path { stroke-width:2.2; }
-svg .badge.is-on { animation: pulse 1.1s ease-in-out infinite; transform-box: fill-box;
-  transform-origin: center; }
-@keyframes pulse { 50% { transform: scale(1.35); } }
-@media (prefers-reduced-motion: reduce) { svg .badge.is-on { animation:none; } }
 svg [data-node] { cursor:help; }
 @media print { .toolbar, aside, header p { display:none; } main { display:block; padding:0; }
   .figure { border:0; } }
@@ -290,7 +311,7 @@ bước; rê chuột hay dùng Tab trên một khối để xem chi tiết.</p>
   const tip = document.getElementById("tip");
   const top = [...svg.querySelectorAll("[data-node]")].filter(
     (el) => !el.parentElement.closest("[data-node]"));
-  const marks = [...svg.querySelectorAll(".edge, .badge")];
+  const marks = [...svg.querySelectorAll(".edge")];
   let flow = "all";
   let index = -1;
   let timer = null;
@@ -315,15 +336,11 @@ bước; rê chuột hay dùng Tab trên một khối để xem chi tiết.</p>
       const f = el.dataset.flow;
       let on = flow === "all" || f === flow || (flow === "research" && f === "locked");
       if (step) {
-        on = (f === step.flow && el.dataset.step === step.label)
+        on = (f === step.flow && el.dataset.step.split(" ").includes(step.label))
           || (step.label === "R4" && f === "locked");
       }
       el.classList.toggle("is-dim", !on);
       el.classList.toggle("is-on", Boolean(step) && on);
-    }
-    for (const chip of svg.querySelectorAll("[data-step]:not(.edge):not(.badge)")) {
-      const hit = step && chip.dataset.step === step.label;
-      chip.classList.toggle("is-on", Boolean(hit));
     }
     svg.dataset.active = step ? kind(step) : flow;
     document.querySelectorAll(".flow").forEach((b) =>

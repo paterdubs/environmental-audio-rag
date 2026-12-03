@@ -1,42 +1,13 @@
 {
   "git": {
-    "revision": "735ea5c6ec0ae409787becf7082237b84b2671e5",
+    "revision": "d9bd064b0db2196ba103285c3bc38e4af4ffe54e",
     "dirty": true
   },
   "size_cm": [
     15.5,
-    20.53
+    9.53
   ],
   "dpi": 400,
-  "thumbnails": {
-    "upload": {
-      "file": "docs/demo_screenshots/01-overview.png",
-      "crop": [
-        660,
-        535,
-        2190,
-        1230
-      ]
-    },
-    "filters": {
-      "file": "docs/demo_screenshots/03-filter-chip.png",
-      "crop": [
-        24,
-        80,
-        1476,
-        740
-      ]
-    },
-    "answer": {
-      "file": "docs/demo_screenshots/04-rag-evidence.png",
-      "crop": [
-        24,
-        50,
-        1476,
-        710
-      ]
-    }
-  },
   "icons": "report/assets/tech_icons (Simple Icons 16.38.1, CC0)",
   "facts": {
     "formats": "WAV/FLAC/OGG/MP3",
@@ -117,7 +88,6 @@
       "rq1": "6.2",
       "rq2": "6.6",
       "rq3": "6.7"
-    },
-    "contrib_table": "Bảng 1.3"
+    }
   }
 }

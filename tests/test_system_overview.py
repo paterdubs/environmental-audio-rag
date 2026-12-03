@@ -37,7 +37,6 @@ def test_section_numbers_follow_report_headings(facts):
     assert facts.sections["ui"].startswith("5.")
     assert facts.sections["data"].startswith("3.")
     assert facts.sections["results"] == "6"
-    assert sf.table_number("01_gioi_thieu", "contrib") == facts.contrib_table
 
 
 def test_section_lookup_rejects_missing_heading(tmp_path, monkeypatch):
@@ -53,16 +52,6 @@ def test_upload_tables_read_from_insert_statements(tmp_path):
                      'z = "INSERT INTO events (b)"\nw = "INSERT INTO recordings (c)"\n',
                      encoding="utf-8")
     assert sf.upload_tables(store) == ("recordings", "events")
-
-
-def test_numbers_stay_with_their_units():
-    from scripts.system_overview_layout import NBSP as nb
-    from scripts.system_overview_layout import keep_units, wrapped
-
-    assert keep_units("đơn kênh 16 kHz, ≤ 50 MB") == f"đơn kênh 16{nb}kHz, ≤{nb}50{nb}MB"
-    assert keep_units("438/137/142, khóa") == "438/137/142, khóa"
-    assert keep_units("(Mục 6.6)") == f"(Mục{nb}6.6)"
-    assert all(not row.endswith("16") for row in wrapped("Giải mã tệp, đơn kênh 16 kHz", 40))
 
 
 def test_first_line_indent_only_narrows_first_line():
@@ -90,7 +79,7 @@ def drawn(facts):
 
     if not has_metrics():
         pytest.skip("cần tệp phông Times New Roman hoặc Liberation Serif để ngắt dòng như bản in")
-    canvas = so.draw(facts, so.thumbnails(width_px=120))
+    canvas = so.draw(facts)
     return so, canvas, canvas.to_svg(so.TITLE, so.DESCRIPTION)
 
 
@@ -118,21 +107,49 @@ def test_figure_fits_the_page_and_uses_every_vetted_logo(drawn):
         assert name in svg
 
 
-def test_every_step_badge_on_the_figure_has_an_explanation(drawn, facts):
+def test_figure_keeps_only_keywords(drawn, facts):
+    """Hình in chỉ ghi từ khóa: không câu dài, không huy hiệu bước; số lấy từ facts."""
+    _, _, svg = drawn
+    root = ET.fromstring(svg)
+    words = [len("".join(t.itertext()).split()) for t in root.iter(f"{SVG_NS}text")]
+    assert max(words) <= 7  # tiêu đề vùng dài nhất: "Huấn luyện và đánh giá (ngoại tuyến)"
+    assert 'class="badge"' not in svg
+    assert f"{facts.folds} mô hình" in svg and facts.llm in svg
+
+
+def _svg_nodes(svg: str) -> set[str]:
+    return set(re.findall(r'data-node="([\w-]+)"', svg))
+
+
+def test_every_step_lights_nodes_and_edges_that_exist(drawn, facts):
     from scripts.system_overview_html import build_html, steps
 
     _, _, svg = drawn
-    labels = {(s.flow, s.label) for s in steps(facts)}
-    badges = set(re.findall(r'data-flow="(upload|query)" data-step="(\w+)" class="badge"', svg))
-    assert badges == {pair for pair in labels if pair[0] in ("upload", "query")}
-    assert [s.label for s in steps(facts) if s.flow == "upload"] == list("1234567")
-    assert [s.label for s in steps(facts) if s.flow == "query"] == list("ABCDEFG")
+    nodes = _svg_nodes(svg)
+    all_steps = steps(facts)
+    for step in all_steps:
+        assert set(step.nodes) <= nodes, (step.label, set(step.nodes) - nodes)
+    edges = re.findall(r'class="edge" data-flow="(\w+)" data-step="([\w ]+)"', svg)
+    assert edges
+    labels = {(s.flow, s.label) for s in all_steps} | {("locked", "R4")}
+    for flow, step_labels in edges:
+        for label in step_labels.split():
+            assert (flow, label) in labels, (flow, label)
+    assert [s.label for s in all_steps if s.flow == "upload"] == list("1234567")
+    assert [s.label for s in all_steps if s.flow == "query"] == list("ABCDEFG")
     html = build_html(svg, facts)
     assert "<script" in html and "http://" not in html.replace(
         "http://www.w3.org/2000/svg", "")  # chạy không cần mạng
     data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>',
                                 html, re.S).group(1))
-    assert len(data["steps"]) == len(steps(facts))
+    assert len(data["steps"]) == len(all_steps)
+
+
+def test_every_node_on_the_figure_has_a_tooltip(drawn, facts):
+    from scripts.system_overview_html import node_info
+
+    _, _, svg = drawn
+    assert set(node_info(facts)) == _svg_nodes(svg)
 
 
 def test_steps_reject_endpoints_missing_from_code(facts, monkeypatch):

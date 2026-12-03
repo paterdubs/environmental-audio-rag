@@ -2,7 +2,8 @@
 
 Không có con số nào trên hình được gõ tay: tham số phục vụ đọc từ manifest của hệ cơ sở, giới hạn
 tải lên từ `services/common/audio.py`, bảng từ migration, bảng được ghi khi tải lên từ câu
-INSERT của kho, điểm truy cập từ decorator FastAPI, số mục từ tiêu đề trong `report/gon_src`.
+INSERT của kho, điểm truy cập từ decorator FastAPI, số mục (cho lời giải thích ở bản HTML) từ
+tiêu đề trong `report/gon_src`.
 Mã đổi mà hình không đổi theo thì các hàm ở đây hoặc test báo lỗi.
 """
 
@@ -51,7 +52,6 @@ class OverviewFacts:
     routes: frozenset[tuple[str, str, str]]
     lbr_mode: str
     sections: dict[str, str]
-    contrib_table: str
 
 
 # Khóa → (tệp chương, đầu tiêu đề mục); None = cả chương.
@@ -89,15 +89,6 @@ def section_numbers(source: Path = GON_SRC) -> dict[str, str]:
             raise KeyError(f"không tìm thấy đúng một mục '{title}' trong {stem}.md: {matches}")
         out[key] = f"{chapter}.{matches[0]}"
     return out
-
-
-def table_number(stem: str, label: str, source: Path = GON_SRC) -> str:
-    """Số bảng theo thứ tự chú thích `@@CAP:tbl:...@@` trong chương."""
-    chapter = int(stem.split("_")[0])
-    labels = re.findall(r"@@CAP:tbl:([\w-]+)\|", (source / f"{stem}.md").read_text("utf-8"))
-    if label not in labels:
-        raise KeyError(f"không có bảng {label} trong {stem}.md")
-    return f"Bảng {chapter}.{labels.index(label) + 1}"
 
 
 def upload_tables(store: Path = STORE) -> tuple[str, ...]:
@@ -174,7 +165,6 @@ def collect() -> OverviewFacts:
         routes=service_routes(),
         lbr_mode=demo_lbr_mode(),
         sections=section_numbers(),
-        contrib_table=table_number("01_gioi_thieu", "contrib"),
     )
 
 

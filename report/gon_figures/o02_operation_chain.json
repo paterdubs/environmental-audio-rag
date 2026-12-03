@@ -1,0 +1,30 @@
+{
+  "git": {
+    "revision": "d9bd064b0db2196ba103285c3bc38e4af4ffe54e",
+    "dirty": true
+  },
+  "dpi": 400,
+  "size_cm": [
+    15.5,
+    10.12
+  ],
+  "facts": {
+    "sample_rate": 16000,
+    "n_fft": 512,
+    "win_length": 400,
+    "hop_length": 160,
+    "n_mels": 128,
+    "window_s": 10.0,
+    "hop_s": 5.0,
+    "triangle_floor": 0.3,
+    "folds": 5,
+    "seq_len": 250,
+    "embed_dim": 960,
+    "classes": 21,
+    "sebb_tau_s": 0.32,
+    "min_box_score": 0.5,
+    "lbr_window_s": 4.0,
+    "text_dim": 1024,
+    "top_k": 10
+  }
+}
