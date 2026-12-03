@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 03/12/2026 (tối) — Hai hình theo kiểu bài báo trong bản gọn: Hình 1.1 vẽ lại và Hình 4.2 chuỗi phép tính.** Người dùng thấy hình cũ "có mùi AI" và yêu cầu đơn giản hơn, rồi chèn cả hai vào bản gọn. Kiểu chung ở `scripts/figure_glyphs.py` (vùng viền đứt xám, hộp xám = phép tính cố định, hộp vàng nhạt = tham số học được, biểu tượng đơn sắc), chữ công thức ở `scripts/svg_math.py`. `scripts.build_system_overview` vẽ lại Hình 1.1 (huấn luyện ngoại tuyến ở trên; người dùng, API, luồng phân tích, luồng hỏi đáp, kho sự kiện ở dưới; bỏ huy hiệu số và dấu sao đóng góp), HTML tương tác ánh xạ lại theo nút mới. `scripts.build_operation_chain` vẽ chuỗi phép tính (`report/gon_figures/o02_operation_chain.*`), mọi kích thước đọc từ mã và manifest hệ đang phục vụ (`scripts/operation_chain_facts.py`). Chèn vào DOCX bằng vá XML: thay ảnh, lời dẫn, chú thích Hình 1.1; thêm Hình 4.2 cùng đoạn giải thích sau đoạn "Một nguyên tắc xuyên suốt" ở 4.1, các hình sau của Chương 4 tự đánh số lại; PDF 134 trang, so toàn văn chỉ có các chỗ đã định. Không train, không mở test, không số mới.
+
 **Cập nhật 03/12/2026 — Hình 1.1 tổng quan hệ thống và bản HTML tương tác; bản gọn là bản chính.** Người dùng duyệt kế hoạch (một trang dọc ba vùng, đặt ở mục "Bố cục báo cáo", thêm HTML tương tác, chỉ bản gọn) và cho biết sẽ dùng DOCX bản gọn làm bản chính. `scripts.build_system_overview` sinh `report/gon_figures/o01_system_overview.{svg,png,pdf,json}` và `report/so_do_tong_quan_he_thong.html`; số trên hình đọc từ mã và manifest (`scripts/system_overview_facts.py`), xuất bằng Chromium với bộ kiểm bố cục (`services/frontend/scripts/render_figure.mjs`: chữ tràn khung, đè nhau, bị che, mũi tên cắt chữ, dưới 7 pt). Chèn vào DOCX bằng vá XML rồi `scripts/update_docx_fields.ps1`; PDF 133 trang, so toàn văn trước/sau chỉ có ba chỗ thêm. Rà soát độc lập không thấy lỗi sự thật; đã sửa câu chữ để rõ mô tả phục vụ là mô tả theo mẫu, mô tả bằng LLM chỉ có trong thí nghiệm.
 
 **Cập nhật 02/12/2026 — Thiết kế lại giao diện demo (ADR-0051), ảnh mới trong bản gọn.** Theo nghiên cứu `reports/Thiết kế lại giao diện demo.md` và kế hoạch người dùng duyệt: giao diện "sổ ghi thiết bị" sáng (token OKLCH `light-dark()`, Inter + JetBrains Mono, có giao diện tối), bố cục chữ L ngược, dòng thời gian có sóng âm tự vẽ và làn gom theo 5 họ lớp (`ml/configs/class_families.yaml`, `/taxonomy` trả `family`; `taxonomy_sha256` không đổi), mô tả mỗi câu một dòng, bảng sự kiện, bộ lọc dạng câu ghép từ thẻ, câu trả lời thành thẻ có dòng thời gian thu nhỏ và chip thời gian bấm là nghe, gần khớp để riêng; ẩn tab tập kiểm tra. Sửa lỗi vạch phát không chạy khi mở bản ghi lần đầu, và lỗi trả lời muộn của câu hỏi cũ ghi đè thẻ bộ lọc (bắt bởi tác tử rà soát). `npm run e2e` (Playwright + axe WCAG 2.2 AA) 14/14 trên Compose LBR V3. Ảnh chụp ở chế độ `?capture=1` (1120 px, ×2); thay ba hình 5.6–5.8 và sửa bốn câu lệch ngay trong DOCX bản gọn bằng Word (giữ chỉnh sửa tay của người dùng), PDF xuất lại, vẫn 132 trang. **Còn (người dùng):** duyệt 32 cụm VI giao diện trong `vi_phrasing_review_20261202.md`; bản chính và slide vẫn dùng ảnh cũ; một bản tải lên 25 s (#4d90) không khớp tệp DataSED nào.
@@ -796,6 +798,7 @@ cd services/frontend && npm ci && npm test && npm run build
 
 # ==== Hình báo cáo ====
 .venv/Scripts/python.exe -m scripts.build_system_overview     # Hình 1.1 + HTML tương tác (cần Node + Playwright)
+.venv/Scripts/python.exe -m scripts.build_operation_chain     # Hình 4.2 chuỗi phép tính (cần Node + Playwright)
 ```
 
 ---
@@ -840,6 +843,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-03 (tối) — Vẽ lại hai hình theo kiểu bài báo và chèn vào bản gọn
+
+Người dùng duyệt bản nháp chuỗi phép tính kiểu mới, yêu cầu sửa Hình 1.1 cho bớt "mùi AI", rồi chèn cả hai vào bản gọn và tự viết lời dẫn khớp chương. Tự bắt: bộ kiểm mũi tên ban đầu chặn nhầm hàng có hộp sát nhau dù mũi tên đủ dài (đổi sang đo chính mũi tên); lệnh dựng chèn `--pdf` giữa `--png` và đường dẫn; chú thích Hình 1.1 xuất hiện hai lần (thân bài và danh mục hình) nên chuỗi tìm phải kèm thẻ `w:t`; ảnh Hình 1.1 thật là `image2.png`, kiểm không dùng chung; một tiến trình Word chạy ngầm còn sót làm lần cập nhật field thứ hai lỗi COM, đóng tiến trình đó rồi chạy lại. Không train, không mở test, không số mới.
 
 ### 2026-12-03 — Hình tổng quan hệ thống (Hình 1.1) và bản HTML tương tác
 

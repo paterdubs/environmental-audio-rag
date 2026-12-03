@@ -14,6 +14,14 @@ Chương này trình bày phương pháp theo đường đi của dữ liệu: t
 
 Một nguyên tắc xuyên suốt: **mọi tham số của bước ghép sự kiện (ngưỡng, cSEBB, LBR) được chọn ngoại tuyến rồi khóa lại**; khi phục vụ, hệ thống chỉ nạp tham số đã khóa. Nhờ vậy có thể đổi điểm vận hành mà không cần huấn luyện lại mô hình.
 
+⟪fig:opchain⟫ viết luồng trên thành chuỗi phép tính của hệ đang phục vụ, kèm kích thước dữ liệu ở mỗi bước. Mỗi cửa sổ 10 s gồm 160.000 mẫu $x$ được đổi thành log-mel $X$ gồm 128 dải và 1.000 khung 10 ms. Mô hình Frame-MobileNet thứ $k$, ký hiệu $f_k$, cho chuỗi đặc trưng $H_k$ với bước 40 ms; một lớp tuyến tính đưa về 21 lớp, và mỗi bước được lặp bốn lần để trở lại khung 10 ms. Xác suất của năm mô hình được lấy trung bình, rồi các cửa sổ được ghép theo trọng số tam giác thành ma trận $P$ cho cả bản ghi. cSEBB tách $P$ thành các hộp sự kiện (lớp, thời điểm bắt đầu, thời điểm kết thúc, điểm); LBR đọc xác suất quanh mỗi biên để dời biên và chấm lại điểm. Dòng thời gian được viết thành mô tả theo mẫu bằng tiếng Việt và tiếng Anh, ghép thành tài liệu $d$ của bản ghi. Tài liệu $d$ và câu hỏi $q$ được BGE-M3 nhúng thành vector đã chuẩn hóa; mô hình ngôn ngữ chuyển câu hỏi thành bộ lọc $F$, và kho trả về 10 bản ghi thỏa $F$ có tích vô hướng với vector câu hỏi lớn nhất; nếu chưa đủ 10, chế độ bổ sung lấp chỗ trống bằng kết quả không lọc. Như ở ⟪fig:overview⟫, hộp vàng nhạt là bước có tham số học được, khóa sau huấn luyện; hộp xám là phép tính cố định. Các mục sau trình bày từng bước.
+
+![](report/gon_figures/o02_operation_chain.png){width=15.5cm}
+
+@@CAP:fig:opchain|Chuỗi phép tính của hệ đang phục vụ, từ tín hiệu âm thanh đến câu trả lời, kèm kích thước dữ liệu ở mỗi bước@@
+
+@@NOTE:Nguồn: thông số đọc từ mã, cấu hình và manifest của hệ đang phục vụ (hệ cơ sở cộng LBR ứng dụng). k: mô hình thứ k trong tổ hợp; T: số khung 10 ms của bản ghi; ε: dung sai thời gian của điều kiện.@@
+
 Đề tài so sánh nhiều thế hệ mô hình SED. Để dễ theo dõi, báo cáo chỉ dùng bốn tên cho các hệ chính (⟪tbl:systems⟫); mã nội bộ tương ứng nằm ở Phụ lục B.
 
 @@CAP:tbl:systems|Bốn hệ SED chính được so sánh trong báo cáo@@
