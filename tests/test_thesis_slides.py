@@ -11,8 +11,8 @@ pytest.importorskip("docx")
 
 from pptx import Presentation  # noqa: E402
 
-from scripts import build_progress_slides  # noqa: E402
-from scripts.thesis_slides import check_numbers, figures, progress, ui  # noqa: E402
+from scripts import build_defense_slides, build_progress_slides  # noqa: E402
+from scripts.thesis_slides import check_numbers, defense, figures, progress, ui  # noqa: E402
 
 FIGURES = sorted({
     *[ui.GON / name for name in ("c01_main_differences.png", "c02_oof_candidates.png",
@@ -20,6 +20,13 @@ FIGURES = sorted({
     ui.SLIDE_FIG / "x02_s0009_systems.png",
     ui.SLIDE_FIG / "x03_coverage_chain.png",
     ui.SHOTS / "01-overview.png",
+})
+DEFENSE_FIGURES = sorted({
+    ui.SLIDE_FIG / "x05_temporal_predicates.png",
+    ui.GON / "o01_system_overview.png",
+    ui.GON / "t01_tech_stack.png",
+    ui.ROOT / "report" / "final_figures" / "s06_erd.png",
+    *FIGURES,
 })
 SOURCES_READY = all(path.exists() for path in check_numbers.SOURCES)
 
@@ -61,8 +68,21 @@ def test_progress_deck_counts_notes_and_clean_text(tmp_path: Path):
     path = tmp_path / "deck.pptx"
     build_progress_slides.build(path)
 
+    _assert_clean_deck(path, progress.TOTAL)
+
+
+@pytest.mark.skipif(not all(p.exists() for p in DEFENSE_FIGURES), reason="cần hình sinh sẵn")
+def test_defense_deck_has_main_and_appendix_slides(tmp_path: Path):
+    path = tmp_path / "defense.pptx"
+    build_defense_slides.build(path)
+
+    assert 30 <= defense.TOTAL <= 35
+    _assert_clean_deck(path, defense.TOTAL + len(defense.APPENDIX))
+
+
+def _assert_clean_deck(path: Path, expected: int) -> None:
     pres = Presentation(str(path))
-    assert len(pres.slides) == progress.TOTAL
+    assert len(pres.slides) == expected
     for index, slide in enumerate(pres.slides, start=1):
         joined = _texts(slide)
         assert "**" not in joined and "`" not in joined and "⟪" not in joined, index

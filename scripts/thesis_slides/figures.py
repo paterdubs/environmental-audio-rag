@@ -230,12 +230,40 @@ def metric_concept_figure(path: Path) -> None:
     plt.close(fig)
 
 
+# Bốn điều kiện thời gian giữa sự kiện a và b (Bảng 4.2): nghĩa đúng như mã bộ truy hồi.
+PREDICATES = [
+    ("before", "a kết thúc trước khi b bắt đầu", (0.5, 3.5), (5.0, 9.0)),
+    ("after", "a bắt đầu sau khi b kết thúc", (6.0, 9.5), (0.5, 4.0)),
+    ("overlaps", "a và b chồng nhau", (1.0, 6.0), (4.0, 9.0)),
+    ("within", "a nằm trọn trong b", (3.5, 6.0), (1.0, 9.0)),
+]
+
+
+def predicates_figure(path: Path) -> None:
+    """Minh họa hai làn a, b cho mỗi điều kiện; khoảng thời gian là ví dụ, không phải dữ liệu."""
+    fig, axes = plt.subplots(1, 4, figsize=(16, 3.1))
+    for ax, (name, meaning, span_a, span_b) in zip(axes, PREDICATES, strict=True):
+        ax.broken_barh([(span_a[0], span_a[1] - span_a[0])], (1.1, 0.7), color=BLUE)
+        ax.broken_barh([(span_b[0], span_b[1] - span_b[0])], (0.1, 0.7), color=GREEN)
+        ax.text(span_a[0] + 0.15, 1.45, "a", color="white", va="center", fontweight="bold")
+        ax.text(span_b[0] + 0.15, 0.45, "b", color="white", va="center", fontweight="bold")
+        ax.set_title(name, fontsize=18, fontweight="bold", color=NAVY, loc="left")
+        ax.text(0, -0.45, meaning, fontsize=14, color=TEXT, va="top")
+        ax.set_xlim(0, 10)
+        ax.set_ylim(-1.2, 2.0)
+        ax.axis("off")
+    fig.subplots_adjust(wspace=0.12)
+    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     problem_figure(OUT / "x01_s0009_problem.png")
     systems_figure(OUT / "x02_s0009_systems.png")
     coverage_chain_figure(OUT / "x03_coverage_chain.png")
     metric_concept_figure(OUT / "x04_metric_concept.png")
+    predicates_figure(OUT / "x05_temporal_predicates.png")
     print(f"Đã ghi hình vào {OUT}")
 
 
