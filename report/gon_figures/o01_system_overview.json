@@ -1,0 +1,123 @@
+{
+  "git": {
+    "revision": "735ea5c6ec0ae409787becf7082237b84b2671e5",
+    "dirty": true
+  },
+  "size_cm": [
+    15.5,
+    20.53
+  ],
+  "dpi": 400,
+  "thumbnails": {
+    "upload": {
+      "file": "docs/demo_screenshots/01-overview.png",
+      "crop": [
+        660,
+        535,
+        2190,
+        1230
+      ]
+    },
+    "filters": {
+      "file": "docs/demo_screenshots/03-filter-chip.png",
+      "crop": [
+        24,
+        80,
+        1476,
+        740
+      ]
+    },
+    "answer": {
+      "file": "docs/demo_screenshots/04-rag-evidence.png",
+      "crop": [
+        24,
+        50,
+        1476,
+        710
+      ]
+    }
+  },
+  "icons": "report/assets/tech_icons (Simple Icons 16.38.1, CC0)",
+  "facts": {
+    "formats": "WAV/FLAC/OGG/MP3",
+    "max_mb": 50,
+    "max_s": 600.0,
+    "folds": 5,
+    "window_s": 10.0,
+    "hop_s": 5.0,
+    "recipe": "t2b",
+    "llm": "Qwen3.5-9B",
+    "llm_quant": "Q4_K_M",
+    "embedding_dim": 1024,
+    "coarse_classes": 22,
+    "polyphonic_classes": 21,
+    "families": 5,
+    "predicates": [
+      "before",
+      "after",
+      "overlaps",
+      "within"
+    ],
+    "tables": [
+      "recordings",
+      "events",
+      "event_subclass_predictions",
+      "captions",
+      "caption_evidence",
+      "retrieval_documents",
+      "runs"
+    ],
+    "upload_tables": [
+      "recordings",
+      "events",
+      "captions",
+      "caption_evidence",
+      "retrieval_documents"
+    ],
+    "datasec_files": 5048,
+    "datased_files": 717,
+    "dup_groups": 84,
+    "dup_cross": 3,
+    "review_cross": 35,
+    "split_sed": [
+      438,
+      137,
+      142
+    ],
+    "routes": [
+      "api GET /api/v1/models/status",
+      "api GET /api/v1/recordings",
+      "api GET /api/v1/recordings/{recording_id}",
+      "api GET /api/v1/recordings/{recording_id}/audio",
+      "api GET /api/v1/recordings/{recording_id}/caption",
+      "api GET /api/v1/recordings/{recording_id}/timeline",
+      "api GET /api/v1/taxonomy",
+      "api GET /health",
+      "api POST /api/v1/audio/upload",
+      "api POST /api/v1/retrieval/parse",
+      "api POST /api/v1/retrieval/query",
+      "inference GET /health",
+      "inference GET /v1/models",
+      "inference POST /v1/analyze",
+      "inference POST /v1/embed"
+    ],
+    "lbr_mode": "recall_first",
+    "sections": {
+      "data": "3.3",
+      "classifier": "4.2",
+      "sed": "4.3",
+      "lbr": "4.4",
+      "caption": "4.6",
+      "retrieval": "4.7",
+      "architecture": "5.3",
+      "flows": "5.4",
+      "store": "5.5",
+      "ui": "5.6",
+      "results": "6",
+      "rq1": "6.2",
+      "rq2": "6.6",
+      "rq3": "6.7"
+    },
+    "contrib_table": "Bảng 1.3"
+  }
+}

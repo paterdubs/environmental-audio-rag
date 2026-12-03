@@ -53,7 +53,7 @@ Ba lựa chọn cần nói lý do:
 
 ## Kiến trúc triển khai
 
-⟪fig:architecture⟫ là kiến trúc triển khai. Người dùng chỉ làm việc với giao diện web; giao diện gọi dịch vụ API qua HTTP. Dịch vụ API là điểm điều phối duy nhất: gọi dịch vụ suy luận để phân tích âm thanh và nhúng câu hỏi, gọi llama.cpp để phân tích câu hỏi, và đọc ghi kho sự kiện. Quy trình nghiên cứu không chạy khi phục vụ; nó chỉ cung cấp bản lưu trọng số và tham số đã khóa cho dịch vụ suy luận.
+⟪fig:architecture⟫ là kiến trúc triển khai. Người dùng chỉ làm việc với giao diện web; giao diện gọi dịch vụ API qua HTTP. Dịch vụ API là điểm điều phối duy nhất: gọi dịch vụ suy luận để phân tích âm thanh và nhúng câu hỏi, gọi llama.cpp để phân tích câu hỏi, và đọc ghi kho sự kiện. Quy trình nghiên cứu không chạy khi phục vụ; nó chỉ cung cấp bản lưu trọng số và tham số đã khóa cho dịch vụ suy luận. ⟪fig:overview⟫ đặt kiến trúc này vào bức tranh chung, cùng giao diện và quy trình nghiên cứu.
 
 @@DIAGRAM:architecture@@
 

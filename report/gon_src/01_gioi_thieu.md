@@ -108,3 +108,11 @@ Các kết quả ghép thành một luận điểm: **trong hệ thống này, �
 ## Bố cục báo cáo
 
 Chương 2 trình bày kiến thức nền. Chương 3 mô tả dữ liệu và cách kiểm soát trùng lặp. Chương 4 trình bày phương pháp. Chương 5 mô tả hệ thống đã xây dựng. Chương 6 báo cáo kết quả, kể cả kết quả âm tính. Chương 7 nêu kết luận, hạn chế và hướng phát triển. Chi tiết quy trình tái lập và nhật ký thí nghiệm nằm ở Phụ lục B.
+
+⟪fig:overview⟫ đặt toàn bộ hệ thống lên một trang, dùng được như bản đồ đọc báo cáo. Vùng trên là phần người dùng thao tác; vùng giữa là phần chạy khi phục vụ, gồm dịch vụ API, dịch vụ suy luận, kho sự kiện và llama.cpp; vùng dưới là quy trình nghiên cứu chạy một lần: chuẩn bị dữ liệu, huấn luyện, đánh giá và khóa kết quả. Hai luồng thao tác được đánh số: tải lên một bản ghi (1 đến 7) và hỏi đáp (A đến G). Mỗi vùng ghi mục trình bày chi tiết; dấu sao đánh dấu vị trí của sáu đóng góp ở ⟪tbl:contrib⟫. Bản tương tác của hình, cho phép đi qua từng bước, nằm cùng mã nguồn (report/so_do_tong_quan_he_thong.html).
+
+![](report/gon_figures/o01_system_overview.png){width=15.5cm}
+
+@@CAP:fig:overview|Tổng quan hệ thống: giao diện, phần trực tuyến và quy trình nghiên cứu@@
+
+@@NOTE:Nguồn: sinh từ mã nguồn, cấu hình và manifest của dự án; ảnh giao diện chụp ngày 02/12/2026. Tên và logo sản phẩm là nhãn hiệu của chủ sở hữu tương ứng (xem ghi chú dưới Hình 5.1).@@
