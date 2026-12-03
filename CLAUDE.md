@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 03/12/2026 — Hình 1.1 tổng quan hệ thống và bản HTML tương tác; bản gọn là bản chính.** Người dùng duyệt kế hoạch (một trang dọc ba vùng, đặt ở mục "Bố cục báo cáo", thêm HTML tương tác, chỉ bản gọn) và cho biết sẽ dùng DOCX bản gọn làm bản chính. `scripts.build_system_overview` sinh `report/gon_figures/o01_system_overview.{svg,png,pdf,json}` và `report/so_do_tong_quan_he_thong.html`; số trên hình đọc từ mã và manifest (`scripts/system_overview_facts.py`), xuất bằng Chromium với bộ kiểm bố cục (`services/frontend/scripts/render_figure.mjs`: chữ tràn khung, đè nhau, bị che, mũi tên cắt chữ, dưới 7 pt). Chèn vào DOCX bằng vá XML rồi `scripts/update_docx_fields.ps1`; PDF 133 trang, so toàn văn trước/sau chỉ có ba chỗ thêm. Rà soát độc lập không thấy lỗi sự thật; đã sửa câu chữ để rõ mô tả phục vụ là mô tả theo mẫu, mô tả bằng LLM chỉ có trong thí nghiệm.
+
 **Cập nhật 02/12/2026 — Thiết kế lại giao diện demo (ADR-0051), ảnh mới trong bản gọn.** Theo nghiên cứu `reports/Thiết kế lại giao diện demo.md` và kế hoạch người dùng duyệt: giao diện "sổ ghi thiết bị" sáng (token OKLCH `light-dark()`, Inter + JetBrains Mono, có giao diện tối), bố cục chữ L ngược, dòng thời gian có sóng âm tự vẽ và làn gom theo 5 họ lớp (`ml/configs/class_families.yaml`, `/taxonomy` trả `family`; `taxonomy_sha256` không đổi), mô tả mỗi câu một dòng, bảng sự kiện, bộ lọc dạng câu ghép từ thẻ, câu trả lời thành thẻ có dòng thời gian thu nhỏ và chip thời gian bấm là nghe, gần khớp để riêng; ẩn tab tập kiểm tra. Sửa lỗi vạch phát không chạy khi mở bản ghi lần đầu, và lỗi trả lời muộn của câu hỏi cũ ghi đè thẻ bộ lọc (bắt bởi tác tử rà soát). `npm run e2e` (Playwright + axe WCAG 2.2 AA) 14/14 trên Compose LBR V3. Ảnh chụp ở chế độ `?capture=1` (1120 px, ×2); thay ba hình 5.6–5.8 và sửa bốn câu lệch ngay trong DOCX bản gọn bằng Word (giữ chỉnh sửa tay của người dùng), PDF xuất lại, vẫn 132 trang. **Còn (người dùng):** duyệt 32 cụm VI giao diện trong `vi_phrasing_review_20261202.md`; bản chính và slide vẫn dùng ảnh cũ; một bản tải lên 25 s (#4d90) không khớp tệp DataSED nào.
 
 **Cập nhật 28/11/2026 (chiều) — Bản gọn giai đoạn 4–6: biểu đồ in đúng khổ, hình công nghệ có logo.** `scripts.build_gon_charts` (kiểu in ở `scripts/gon_chart_style.py`: 15,5 cm, Times New Roman, dấu phẩy thập phân, màu theo thực thể Paul Tol) vẽ 14 biểu đồ `report/gon_figures/c01–c14` từ artifact đã khóa: các hiệu chính kèm KTC, ứng viên ngoài mẫu (chỉ LBR vượt 0), định cỡ, trần độ phân giải, ablation SED v2, PSDS theo lưới, mô tả so với nhãn gốc, độ nhạy bộ đo, phân rã 705 cặp truy hồi, chế độ bổ sung; r06/r09/r10/r11 vẽ lại theo kiểu mới (`scripts/gon_charts_redraw.py`). Hình công nghệ `t01_tech_stack.png` (`scripts.build_tech_overview`) đọc tầng từ chính bảng f15; logo Simple Icons 16.38.1 (CC0) vendor ở `report/assets/tech_icons/` bằng `scripts.vendor_tech_icons` (SHA-256 gói), vẽ qua `svgpath2mpl` (`requirements-report.txt`) với bộ chuẩn hóa cờ cung; Python, PostgreSQL, Playwright chỉ ghi chữ theo chính sách nhãn hiệu. Không thêm NumPy/Pydantic vào f15 như kế hoạch, vì f15 dùng chung với bản chính. `check_doc_claims` đọc thêm dấu phẩy thập phân; 12 claim mới cho số chính trong `report/gon_src`. Bản gọn 132 trang, kiểm 30/30; bản chính dựng lại trùng nội dung bản ở HEAD. **Còn (người dùng):** nhật ký tuần 5–7, 9; nơi, ngày, chữ ký Lời cảm ơn; khai báo AI Phụ lục D.
@@ -791,6 +793,9 @@ docker compose up -d
 .venv/Scripts/python.exe -m scripts.serve_demo                # db → inference → api + UI :8010
 docker compose --profile app up -d --build                     # api + UI trong Docker :8088
 cd services/frontend && npm ci && npm test && npm run build
+
+# ==== Hình báo cáo ====
+.venv/Scripts/python.exe -m scripts.build_system_overview     # Hình 1.1 + HTML tương tác (cần Node + Playwright)
 ```
 
 ---
@@ -835,6 +840,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-03 — Hình tổng quan hệ thống (Hình 1.1) và bản HTML tương tác
+
+Người dùng yêu cầu lên kế hoạch và gợi ý cho một sơ đồ kiến trúc lớn, chi tiết, có logo và tương tác; duyệt cả bốn khuyến nghị và thêm bản HTML. Tự bắt khi xem ảnh: khung Compose nền trắng vẽ đè lên ô Dịch vụ API (bộ kiểm lúc đó chưa có phép "hình che chữ", đã thêm và thử bằng SVG sai cố ý: bắt đủ 5 lỗi); nhãn mũi tên chạm ô số; số và đơn vị bị tách dòng (dùng khoảng trắng không ngắt); mã nguồn bị chèn ký tự khoảng trắng không ngắt và ký tự backspace thật do thoát chuỗi khi vá tệp (đã thay bằng escape). Word đổi tên ảnh nhúng khi lưu, script thay ảnh tìm theo quan hệ chứ không theo tên. Không train, không mở test, không đổi số liệu.
 
 ### 2026-12-02 — Thiết kế lại giao diện demo và cập nhật ảnh bản gọn
 
