@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 04/12/2026 — Hai bộ slide mới trên template IUH.** `scripts.build_progress_slides` → `report/slide_tien_do_gvhd.{pptx,pdf}` (14 slide, chỉ kết quả mới sau giữa kỳ, cho GVHD); `scripts.build_defense_slides` → `report/slide_bao_ve_hoi_dong.{pptx,pdf}` (35 slide chính + 9 phụ lục, bảo vệ trước hội đồng; Phát phần 1–3, Tính phần 4–6; kịch bản `report/slide/kich_ban_bao_ve_hoi_dong.md`). Nội dung ở `scripts/thesis_slides/` (`progress`, `defense*`), hình minh họa riêng ở `report/slide_figures/x01–x05` (`scripts.thesis_slides.figures`). `scripts.thesis_slides.check_numbers` đối chiếu mọi số (thập phân, phần trăm, phân số) với DOCX bản gọn: 0 số lạ ở cả hai bộ. Bộ cũ `report/slide_bao_ve.pptx` giữ nguyên. Không train, không mở test, không số mới. **Còn (người dùng):** xem lại hai bộ, tập nói theo ghi chú (khoảng 25 phút).
+
 **Cập nhật 03/12/2026 (tối) — Hai hình theo kiểu bài báo trong bản gọn: Hình 1.1 vẽ lại và Hình 4.2 chuỗi phép tính.** Người dùng thấy hình cũ "có mùi AI" và yêu cầu đơn giản hơn, rồi chèn cả hai vào bản gọn. Kiểu chung ở `scripts/figure_glyphs.py` (vùng viền đứt xám, hộp xám = phép tính cố định, hộp vàng nhạt = tham số học được, biểu tượng đơn sắc), chữ công thức ở `scripts/svg_math.py`. `scripts.build_system_overview` vẽ lại Hình 1.1 (huấn luyện ngoại tuyến ở trên; người dùng, API, luồng phân tích, luồng hỏi đáp, kho sự kiện ở dưới; bỏ huy hiệu số và dấu sao đóng góp), HTML tương tác ánh xạ lại theo nút mới. `scripts.build_operation_chain` vẽ chuỗi phép tính (`report/gon_figures/o02_operation_chain.*`), mọi kích thước đọc từ mã và manifest hệ đang phục vụ (`scripts/operation_chain_facts.py`). Chèn vào DOCX bằng vá XML: thay ảnh, lời dẫn, chú thích Hình 1.1; thêm Hình 4.2 cùng đoạn giải thích sau đoạn "Một nguyên tắc xuyên suốt" ở 4.1, các hình sau của Chương 4 tự đánh số lại; PDF 134 trang, so toàn văn chỉ có các chỗ đã định. Không train, không mở test, không số mới.
 
 **Cập nhật 03/12/2026 — Hình 1.1 tổng quan hệ thống và bản HTML tương tác; bản gọn là bản chính.** Người dùng duyệt kế hoạch (một trang dọc ba vùng, đặt ở mục "Bố cục báo cáo", thêm HTML tương tác, chỉ bản gọn) và cho biết sẽ dùng DOCX bản gọn làm bản chính. `scripts.build_system_overview` sinh `report/gon_figures/o01_system_overview.{svg,png,pdf,json}` và `report/so_do_tong_quan_he_thong.html`; số trên hình đọc từ mã và manifest (`scripts/system_overview_facts.py`), xuất bằng Chromium với bộ kiểm bố cục (`services/frontend/scripts/render_figure.mjs`: chữ tràn khung, đè nhau, bị che, mũi tên cắt chữ, dưới 7 pt). Chèn vào DOCX bằng vá XML rồi `scripts/update_docx_fields.ps1`; PDF 133 trang, so toàn văn trước/sau chỉ có ba chỗ thêm. Rà soát độc lập không thấy lỗi sự thật; đã sửa câu chữ để rõ mô tả phục vụ là mô tả theo mẫu, mô tả bằng LLM chỉ có trong thí nghiệm.
@@ -843,6 +845,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-04 — Hai bộ slide: báo cáo tiến độ cho GVHD và bảo vệ trước hội đồng
+
+Người dùng duyệt kế hoạch, nâng bộ bảo vệ lên 30–35 slide, yêu cầu ghi tệp mới, khung đơn giản nhưng dày thông tin và nhiều hình, rồi cho chạy tự động. Thêm bộ kiểm số so với DOCX; nó bắt ba số diễn giải lại không có trong báo cáo (p làm tròn 0,23/0,70, "26 đến 40%", ví dụ lệch 0,7 s), đã đổi sang số đúng của báo cáo. Render bằng PowerPoint và xem từng slide; sửa chữ tràn trong ô số liệu và bảng chồng lên chú thích. Không train, không mở test.
 
 ### 2026-12-03 (tối) — Vẽ lại hai hình theo kiểu bài báo và chèn vào bản gọn
 
