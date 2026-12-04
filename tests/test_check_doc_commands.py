@@ -49,6 +49,19 @@ def test_check_reports_missing_modules_and_unknown_flags(repo):
     assert problems[0].line == 2
 
 
+def test_dotted_module_resolves_to_file_in_subpackage(repo):
+    (repo / "scripts" / "pkg").mkdir()
+    (repo / "scripts" / "pkg" / "tool.py").write_text('p.add_argument("--counts")\n',
+                                                       encoding="utf-8")
+    doc = repo / "docs" / "R.md"
+    doc.write_text("python -m scripts.pkg.tool --counts a.pptx\n"
+                   "python -m scripts.pkg.gone\nXem `scripts.alpha`.\n", encoding="utf-8")
+    assert [c.module for c in checker.extract_commands(doc.read_text(encoding="utf-8"))] == [
+        "pkg.tool", "pkg.gone"]
+    assert [p.message for p in checker.check([doc], root=repo)] == [
+        "không có module scripts.pkg.gone"]
+
+
 def test_repo_documents_reference_only_real_commands():
     root = Path(checker.__file__).resolve().parents[1]
     problems = checker.check([root / name for name in checker.DEFAULT_DOCS], root=root)

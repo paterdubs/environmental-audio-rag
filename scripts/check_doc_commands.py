@@ -2,10 +2,11 @@
 
     .venv/Scripts/python.exe -m scripts.check_doc_commands [file.md ...]
 
-Mỗi lệnh phải trỏ tới `scripts/X.py` có thật, và mọi cờ `--...` của nó phải xuất hiện dưới dạng
-chuỗi `"--cờ"`/`'--cờ'` trong mã nguồn của module hoặc của module `scripts.*` mà nó import (ví dụ
-`train_sed` dùng cờ chung). Không import, không chạy gì — đọc mã nguồn. Lệnh nối dòng bằng
-dấu `` ` `` (PowerShell) hoặc `\\` (bash) được gộp; mỗi đoạn mã inline là một lệnh riêng.
+Mỗi lệnh phải trỏ tới `scripts/X.py` có thật (module con `scripts.gói.X` → `scripts/gói/X.py`), và
+mọi cờ `--...` của nó phải xuất hiện dưới dạng chuỗi `"--cờ"`/`'--cờ'` trong mã nguồn của module
+hoặc của module `scripts.*` mà nó import (ví dụ `train_sed` dùng cờ chung). Không import, không
+chạy gì — đọc mã nguồn. Lệnh nối dòng bằng dấu `` ` `` (PowerShell) hoặc `\\` (bash) được gộp;
+mỗi đoạn mã inline là một lệnh riêng.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DOCS = ("docs/REPRODUCE.md", "CLAUDE.md", "docs/DEMO.md")
-COMMAND = re.compile(r"-m\s+scripts\.([a-z0-9_]+)")
+COMMAND = re.compile(r"-m\s+scripts\.([a-z0-9_]+(?:\.[a-z0-9_]+)*)")
 FLAG = re.compile(r"(?<![\w-])--[a-z0-9][a-z0-9-]*")
 IMPORT = re.compile(r"from scripts(?:\.([a-z0-9_]+))? import ([a-z0-9_, ()\n]+)")
 
@@ -72,7 +73,7 @@ def _with_next(matches: list[re.Match[str]]) -> list[tuple[re.Match[str], re.Mat
 
 def known_flags(module: str, *, root: Path = ROOT, _seen: frozenset[str] = frozenset()
                 ) -> set[str] | None:
-    path = root / "scripts" / f"{module}.py"
+    path = root.joinpath("scripts", *module.split(".")).with_suffix(".py")
     if not path.exists():
         return None
     source = path.read_text(encoding="utf-8")
