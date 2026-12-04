@@ -150,6 +150,47 @@ def systems_figure(path: Path) -> None:
     plt.close(fig)
 
 
+SLIDE_BG = "#E9EEF3"  # trùng nền slide của bộ tối giản (`big.BG`)
+
+
+def systems_slide_figure(path: Path) -> None:
+    """Bản cho slide của `systems_figure`: mỗi hệ một khối làn mảnh, tên hệ to, chú giải màu
+    chung ở trên, nền trùng nền slide. Đặt rộng khoảng 12,3 inch nên cỡ chữ ≈ cỡ hiện ra."""
+    audio = _audio()
+    duration = len(audio) / SR
+    blocks = [
+        ("Nhãn gốc", _ground_truth()),
+        ("Hệ mốc", BASELINE_EVENTS),
+        ("LBR chính", _lbr(LBR_MAIN, duration)),
+        ("LBR ứng dụng", _lbr(LBR_APP, duration)),
+    ]
+    classes = list(CLASS_STYLE)
+    fig, axes = plt.subplots(len(blocks), 1, figsize=(12.3, 4.3), sharex=True,
+                             gridspec_kw={"hspace": 0.28}, facecolor=SLIDE_BG)
+    for ax, (name, events) in zip(axes, blocks, strict=True):
+        ax.set_facecolor(SLIDE_BG)
+        for row, class_id in enumerate(classes):
+            color = CLASS_STYLE[class_id][1]
+            for cls, onset, offset in events:
+                if cls == class_id:
+                    ax.broken_barh([(onset, offset - onset)], (row - 0.42, 0.84), color=color)
+        ax.axhspan(-0.5, len(classes) - 0.5, color="white", alpha=0.55, linewidth=0, zorder=0)
+        ax.set_ylim(len(classes) - 0.5, -0.5)
+        ax.set_xlim(0, duration)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.set_ylabel(name, rotation=0, ha="right", va="center", fontsize=19,
+                      fontweight="bold", color=NAVY, labelpad=12)
+        ax.tick_params(axis="x", labelsize=16)
+    axes[-1].set_xlabel("giây", fontsize=16, color=GRAY)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=CLASS_STYLE[c][1]) for c in classes]
+    fig.legend(handles, [CLASS_STYLE[c][0] for c in classes], loc="lower center",
+               bbox_to_anchor=(0.55, 0.9), ncol=len(classes), frameon=False, fontsize=17,
+               handlelength=1.2, columnspacing=1.4)
+    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=SLIDE_BG)
+    plt.close(fig)
+
+
 def _comma(value: float, digits: int) -> str:
     return f"{value:.{digits}f}".replace(".", ",")
 
@@ -264,6 +305,7 @@ def main() -> None:
     coverage_chain_figure(OUT / "x03_coverage_chain.png")
     metric_concept_figure(OUT / "x04_metric_concept.png")
     predicates_figure(OUT / "x05_temporal_predicates.png")
+    systems_slide_figure(OUT / "x06_s0009_systems_slide.png")
     print(f"Đã ghi hình vào {OUT}")
 
 

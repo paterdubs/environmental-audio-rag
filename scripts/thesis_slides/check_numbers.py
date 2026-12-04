@@ -17,6 +17,7 @@ from pathlib import Path
 
 from docx import Document
 from pptx import Presentation
+from pptx.oxml.ns import qn
 
 from scripts.midterm_slides import kit
 
@@ -58,8 +59,23 @@ def slide_texts(path: Path) -> Iterable[tuple[int, str]]:
                 for row in shape.table.rows:
                     for cell in row.cells:
                         yield index, cell.text
+            if shape.has_chart:
+                yield index, chart_text(shape.chart)
         if slide.has_notes_slide:
             yield index, slide.notes_slide.notes_text_frame.text
+
+
+def chart_text(chart) -> str:
+    """Chữ hiện trên biểu đồ: tiêu đề, nhãn số tự ghi, tên nhóm và tên dãy (mỗi mục một dòng).
+
+    Giá trị số thô của dãy (c:val) không hiện ra nên không đọc; nhãn số hiện ra là chữ a:t.
+    """
+    space = chart._chartSpace
+    parts = [node.text or "" for node in space.iter(qn("a:t"))]
+    for tag in ("c:cat", "c:tx"):
+        for holder in space.iter(qn(tag)):
+            parts.extend(node.text or "" for node in holder.iter(qn("c:v")))
+    return "\n".join(parts)
 
 
 def _present(token: str, text: str) -> bool:

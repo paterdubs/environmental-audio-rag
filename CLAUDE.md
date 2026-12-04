@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 04/12/2026 (tiếp) — Bộ GVHD làm lại kiểu tối giản.** Người dùng thấy bộ GVHD nhiều chữ, chữ nhỏ, nền trắng chói; duyệt kế hoạch làm lại. `scripts.build_progress_slides` nay ghi `report/slide_tien_do_gvhd_v2.{pptx,pdf}` (bộ cũ giữ nguyên): 14 slide, tiêu đề từ khóa, mỗi slide một hình hoặc biểu đồ PowerPoint chữ lớn và vài số to, nền xám xanh `E9EEF3`; lời giải thích nằm trong ghi chú (`report/slide/kich_ban_tien_do_v2.md`). Khối trình bày ở `scripts/thesis_slides/big.py` (nhãn số ghi sẵn dấu phẩy, kích thước nhãn qua `c15:layout` để PowerPoint không ngắt "0,2965"); hình S-0009 bản slide `x06_s0009_systems_slide.png`. `check_numbers` đọc thêm chữ trong biểu đồ; test giữ phong cách: chữ ≥ 16 pt (cả trong biểu đồ), mỗi khung chữ ≤ 10 tiếng. Không số mới. **Còn (người dùng):** xem bộ v2; nếu ưng thì áp dụng cùng kiểu cho bộ hội đồng.
+
 **Cập nhật 04/12/2026 — Hai bộ slide mới trên template IUH.** `scripts.build_progress_slides` → `report/slide_tien_do_gvhd.{pptx,pdf}` (14 slide, chỉ kết quả mới sau giữa kỳ, cho GVHD); `scripts.build_defense_slides` → `report/slide_bao_ve_hoi_dong.{pptx,pdf}` (35 slide chính + 9 phụ lục, bảo vệ trước hội đồng; Phát phần 1–3, Tính phần 4–6; kịch bản `report/slide/kich_ban_bao_ve_hoi_dong.md`). Nội dung ở `scripts/thesis_slides/` (`progress`, `defense*`), hình minh họa riêng ở `report/slide_figures/x01–x05` (`scripts.thesis_slides.figures`). `scripts.thesis_slides.check_numbers` đối chiếu mọi số (thập phân, phần trăm, phân số) với DOCX bản gọn: 0 số lạ ở cả hai bộ. Bộ cũ `report/slide_bao_ve.pptx` giữ nguyên. Không train, không mở test, không số mới. **Còn (người dùng):** xem lại hai bộ, tập nói theo ghi chú (khoảng 25 phút).
 
 **Cập nhật 03/12/2026 (tối) — Hai hình theo kiểu bài báo trong bản gọn: Hình 1.1 vẽ lại và Hình 4.2 chuỗi phép tính.** Người dùng thấy hình cũ "có mùi AI" và yêu cầu đơn giản hơn, rồi chèn cả hai vào bản gọn. Kiểu chung ở `scripts/figure_glyphs.py` (vùng viền đứt xám, hộp xám = phép tính cố định, hộp vàng nhạt = tham số học được, biểu tượng đơn sắc), chữ công thức ở `scripts/svg_math.py`. `scripts.build_system_overview` vẽ lại Hình 1.1 (huấn luyện ngoại tuyến ở trên; người dùng, API, luồng phân tích, luồng hỏi đáp, kho sự kiện ở dưới; bỏ huy hiệu số và dấu sao đóng góp), HTML tương tác ánh xạ lại theo nút mới. `scripts.build_operation_chain` vẽ chuỗi phép tính (`report/gon_figures/o02_operation_chain.*`), mọi kích thước đọc từ mã và manifest hệ đang phục vụ (`scripts/operation_chain_facts.py`). Chèn vào DOCX bằng vá XML: thay ảnh, lời dẫn, chú thích Hình 1.1; thêm Hình 4.2 cùng đoạn giải thích sau đoạn "Một nguyên tắc xuyên suốt" ở 4.1, các hình sau của Chương 4 tự đánh số lại; PDF 134 trang, so toàn văn chỉ có các chỗ đã định. Không train, không mở test, không số mới.
@@ -845,6 +847,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-04 (tiếp) — Làm lại bộ GVHD kiểu tối giản
+
+Người dùng: "nhiều chữ quá, kiểu AI", muốn từ khóa to, hình minh họa và hình số liệu, nền đỡ chói; duyệt kế hoạch 14 slide, ghi tệp `_v2` vì tệp cũ đang mở trong PowerPoint. Biểu đồ vẽ bằng biểu đồ PowerPoint từ số trong bản gọn (bộ kiểm số đọc cả nhãn biểu đồ: 0 số lạ). Tự bắt khi xem ảnh xuất bằng PowerPoint: nhãn số bị ngắt "0,4 / 15" ở cột hẹp dù đã tắt word wrap (sửa bằng kích thước nhãn `c15:layout`), nhãn số chạm tiêu đề biểu đồ (chừa khoảng trên cột), nhãn "7 hướng…" đè vạch 0, hai thẻ bị xuống dòng. Test phong cách được thử ngược trên bộ cũ: bắt được. Không train, không mở test.
 
 ### 2026-12-04 — Hai bộ slide: báo cáo tiến độ cho GVHD và bảo vệ trước hội đồng
 
