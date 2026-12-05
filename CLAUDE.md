@@ -858,6 +858,10 @@ Cuối mỗi block công việc:
 
 ## 10. Nhật ký tiến độ
 
+### 2026-12-05 (tối) — Kịch bản đọc cho bộ GVHD v3
+
+Người dùng cần kịch bản để đọc khi chia sẻ màn hình: `report/slide/kich_ban_doc_tien_do_v3.md` (viết tay, khác tệp ghi chú sinh tự động `kich_ban_tien_do_v3.md`). Mỗi slide có lời nói, dòng chỉ chỗ trên màn hình, đoạn có thể bỏ; cuối tệp có sáu câu hỏi có thể gặp. Đối chiếu 120 số với DOCX bản gọn bằng luật của `check_numbers`: 0 số lạ. Đếm tiếng cho thấy bản đọc đủ khoảng 24 phút, nên thời lượng ghi theo số đếm chứ không theo con số 15 phút của ghi chú cũ. Sửa một câu tả giao diện cho khớp báo cáo (mỗi lớp một làn, màu theo năm họ lớp).
+
 ### 2026-12-05 — Bộ slide v3 kiểu trung gian
 
 Người dùng: bộ GVHD v2 "ít chữ mà chữ to quá", bộ hội đồng v1 quá nhiều chữ; duyệt kế hoạch làm v3 cho cả hai, cho tự dựng hình minh họa và chạy qua đêm. Luật 75 tiếng mỗi slide ban đầu làm nhiều slide vượt (6 slide bộ GVHD, 20 lỗi ở bộ hội đồng), phần lớn chỉ dư vài tiếng; nâng lên 90 kèm lý do đo được, rồi rút chữ tới 0 vi phạm. Một lần rút gọn không giảm số tiếng ("v1, v2: chấm trên…"), đã sửa lại. Tự bắt khi xem ảnh xuất bằng PowerPoint: vạch 0,9205 cắt chữ "nghe lại" (slide 9), nhãn thẻ tràn khung, hình chuỗi phép tính quá nhỏ khi đặt ngang (đổi thành hình trái, thẻ phải), chip LBR xuống dòng, cột bảng phụ lục ngắt tên lớp; ước lượng bề rộng chữ 0,49 em làm chữ đè dòng ở cột hẹp nên giữ 0,52. Không train, không mở test.
