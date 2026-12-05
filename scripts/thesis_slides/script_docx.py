@@ -1,8 +1,8 @@
 """Đổi kịch bản đọc (.md) thành bản Word dễ đọc khi trình bày, rồi để Word xuất PDF.
 
 Pandoc chuyển Markdown sang DOCX; sau đó định dạng lại: chữ 14 pt, mỗi slide sang trang mới, dòng
-"Chỉ vào" màu xám nghiêng, "(có thể bỏ)" màu cam, khung "Nếu thầy hỏi" nền xanh nhạt (đây là phần
-không đọc), bảng thuật ngữ chữ 11 pt có viền, số trang ở chân trang.
+"Chỉ vào" màu xám nghiêng, "(có thể bỏ)" màu cam, khung "Nếu thầy hỏi" nền xanh nhạt và khung
+"Để hiểu" nền vàng nhạt (hai phần không đọc), bảng chữ 11 pt có viền, số trang ở chân trang.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.script_docx
     powershell -File scripts/update_docx_fields.ps1 -Path report/slide/kich_ban_doc_tien_do_v4.docx
@@ -21,13 +21,15 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-from scripts.thesis_slides.progress_v4 import SCRIPT
+from scripts.thesis_slides.progress_v4 import SCRIPT, STUDY_STYLE
 
 FONT = "Times New Roman"
 GRAY = RGBColor(0x6B, 0x72, 0x80)
 BLUE = RGBColor(0x1F, 0x3A, 0x5F)
 ORANGE = RGBColor(0xB4, 0x5A, 0x00)
+STUDY_INK = RGBColor(0x3D, 0x2E, 0x0A)
 NOTE_FILL = "EAF1F8"
+STUDY_FILL = "FFF4D6"
 BODY_STYLES = ("Normal", "Body Text", "First Paragraph", "Compact")
 
 
@@ -70,7 +72,7 @@ def page_and_styles(doc) -> None:
             style.paragraph_format.line_spacing = 1.35
             style.paragraph_format.space_after = Pt(8)
             style.paragraph_format.space_before = Pt(0)
-    for name, size in (("Title", 20), ("Heading 1", 20), ("Heading 2", 18)):
+    for name, size in (("Title", 20), ("Heading 1", 20), ("Heading 2", 18), ("Heading 3", 15)):
         if name in names:
             set_font(doc.styles[name], size, True, BLUE)
     doc.styles["Heading 2"].paragraph_format.space_after = Pt(12)
@@ -93,11 +95,27 @@ def _style_runs(paragraph, size: float, color: RGBColor, italic: bool = False) -
         run.italic = italic or run.italic
 
 
+def is_list_item(paragraph) -> bool:
+    ppr = paragraph._p.pPr
+    return ppr is not None and ppr.numPr is not None
+
+
+def style_study(paragraph) -> None:
+    """Khung "Để hiểu": nền vàng nhạt, chữ 13 pt, để phân biệt với lời đọc và khung hỏi đáp."""
+    shade(paragraph, STUDY_FILL)
+    paragraph.paragraph_format.space_after = Pt(4)
+    paragraph.paragraph_format.line_spacing = 1.25
+    _style_runs(paragraph, 13, STUDY_INK)
+
+
 def style_paragraph(paragraph) -> None:
     text = paragraph.text.strip()
     if paragraph.style.name == "Heading 2":
-        if text.startswith(("Slide", "Phụ")):
+        if text.startswith(("Slide", "Phụ", "Học trước", "Bảng thuật ngữ")):
             paragraph.paragraph_format.page_break_before = True
+        return
+    if paragraph.style.name == STUDY_STYLE:
+        style_study(paragraph)
         return
     if paragraph.style.name == "Block Text":
         shade(paragraph, NOTE_FILL)
@@ -160,11 +178,19 @@ def restyle(path: Path) -> None:
     doc = Document(str(path))
     page_and_styles(doc)
     body = doc.element.body
+    in_study = False
     for paragraph in list(doc.paragraphs):
         # Đường kẻ ngang của Markdown: bỏ, vì mỗi slide đã sang trang mới.
         if not paragraph.text.strip() and paragraph._p.find(".//" + qn("w:pict")) is not None:
             body.remove(paragraph._p)
             continue
+        # Pandoc không gán kiểu riêng cho mục danh sách nằm trong khối, nên mục danh sách ngay
+        # sau một đoạn "Để hiểu" vẫn thuộc khung đó.
+        if paragraph.style.name == STUDY_STYLE or (in_study and is_list_item(paragraph)):
+            in_study = True
+            style_study(paragraph)
+            continue
+        in_study = False
         style_paragraph(paragraph)
     style_tables(doc)
     footer_page_number(doc)

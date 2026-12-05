@@ -30,6 +30,7 @@ from scripts.thesis_slides import (  # noqa: E402
     progress,
     progress_v3,
     progress_v4,
+    script_docx,
     ui,
 )
 
@@ -214,6 +215,7 @@ def test_progress_v4_deck_matches_reading_script(tmp_path: Path):
     assert check_sync.problems(path) == []
     notes = Presentation(str(path)).slides[9].notes_slide.notes_text_frame.text
     assert "Nếu thầy hỏi" in notes and "**" not in notes
+    assert "Để hiểu" not in notes and ":::" not in notes
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),
@@ -254,3 +256,52 @@ def test_script_sections_cover_every_v4_slide():
     sections = progress_v4.script_sections()
     assert sorted(sections) == list(range(1, progress_v4.TOTAL + 1))
     assert all("Nếu thầy hỏi" in body for number, body in sections.items() if number > 1)
+
+
+STUDY_SAMPLE = "\n".join([
+    "## Slide 1 · A",
+    "",
+    '::: {custom-style="Study Note"}',
+    "**Để hiểu slide này**",
+    "",
+    "- Mức trần 0,4641",
+    ":::",
+    "",
+    "Lời đọc 0,2965.",
+    "",
+    "---",
+    "",
+])
+
+
+def test_study_notes_stay_out_of_spoken_text(tmp_path: Path):
+    script = tmp_path / "script.md"
+    script.write_text(STUDY_SAMPLE, encoding="utf-8")
+
+    assert progress_v4.script_sections(script) == {1: "Lời đọc 0,2965."}
+    assert "0,4641" in progress_v4.study_notes(script)[1]
+
+
+def test_every_v4_slide_has_a_study_note():
+    notes = progress_v4.study_notes()
+    assert sorted(notes) == list(range(1, progress_v4.TOTAL + 1))
+    assert all("Để hiểu" in body for body in notes.values())
+
+
+@pytest.mark.skipif(script_docx.shutil.which("pandoc") is None, reason="cần pandoc")
+def test_script_docx_shades_study_note_with_its_list(tmp_path: Path):
+    source = tmp_path / "script.md"
+    source.write_text(STUDY_SAMPLE, encoding="utf-8")
+    output = tmp_path / "script.docx"
+    script_docx.pandoc(source, output)
+    script_docx.restyle(output)
+
+    def fill(paragraph) -> str | None:
+        ppr = paragraph._p.pPr
+        node = None if ppr is None else ppr.find(script_docx.qn("w:shd"))
+        return None if node is None else node.get(script_docx.qn("w:fill"))
+
+    paragraphs = {p.text.strip(): p for p in script_docx.Document(str(output)).paragraphs}
+    assert fill(paragraphs["Để hiểu slide này"]) == script_docx.STUDY_FILL
+    assert fill(paragraphs["Mức trần 0,4641"]) == script_docx.STUDY_FILL
+    assert fill(paragraphs["Lời đọc 0,2965."]) is None

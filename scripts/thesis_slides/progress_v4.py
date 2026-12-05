@@ -528,10 +528,14 @@ TEXT_SLIDES = frozenset({AGENDA_TITLE, GLOSSARY_TITLE, TIMELINE_TITLE, LIMITS_TI
 
 SLIDE_HEADING = re.compile(r"^## Slide (\d+) · ", re.MULTILINE)
 MARKUP = re.compile(r"\*\*|(?<!\w)\*(?!\s)|(?<!\s)\*(?!\w)")
+# Khung "Để hiểu" (khối Pandoc có kiểu riêng): ghi chú để học, không đọc khi trình bày. Nó không
+# vào ghi chú PowerPoint và không tính là lời đọc khi đối chiếu số với slide.
+STUDY_STYLE = "Study Note"
+STUDY_NOTE = re.compile(r'^::: \{custom-style="' + STUDY_STYLE + r'"\}\n.*?^:::\n?',
+                        re.MULTILINE | re.DOTALL)
 
 
-def script_sections(path: Path = SCRIPT) -> dict[int, str]:
-    """Từng mục "## Slide N · …" của kịch bản (thân mục, không gồm dòng tiêu đề)."""
+def _raw_sections(path: Path) -> dict[int, str]:
     text = path.read_text(encoding="utf-8")
     marks = list(SLIDE_HEADING.finditer(text))
     sections: dict[int, str] = {}
@@ -541,6 +545,18 @@ def script_sections(path: Path = SCRIPT) -> dict[int, str]:
         body = body.split("\n", 1)[1] if "\n" in body else ""
         sections[int(mark.group(1))] = body.split("\n---")[0].split("\n## ")[0].strip()
     return sections
+
+
+def script_sections(path: Path = SCRIPT) -> dict[int, str]:
+    """Từng mục "## Slide N · …" của kịch bản (thân mục, không gồm tiêu đề và khung "Để hiểu")."""
+    return {number: STUDY_NOTE.sub("", body).strip()
+            for number, body in _raw_sections(path).items()}
+
+
+def study_notes(path: Path = SCRIPT) -> dict[int, str]:
+    """Khung "Để hiểu" của từng mục slide (chuỗi rỗng nếu mục không có)."""
+    return {number: "\n".join(match.group() for match in STUDY_NOTE.finditer(body)).strip()
+            for number, body in _raw_sections(path).items()}
 
 
 def plain(markdown: str) -> str:
@@ -575,4 +591,4 @@ def build_slides(deck: Deck) -> None:
 __all__ = ["CAPTION_VS_GT", "CHAIN_PANELS", "COMPARE", "FOOTER", "GOALS", "GOAL_FILL", "JOURNEY",
            "SCRIPT", "SECTIONS", "STORES", "SYSTEMS", "SYSTEM_COLORS", "TEXT_SLIDES", "TOTAL",
            "WORDS_FRAME", "WORDS_SLIDE", "WORD_OVERRIDES", "apply_notes", "build_slides",
-           "plain", "script_sections"]
+           "plain", "script_sections", "study_notes"]

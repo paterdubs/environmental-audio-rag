@@ -7,11 +7,106 @@ Dùng cùng `report/slide_tien_do_gvhd_v4.pptx` (20 slide). Tệp này là ngu�
 - Chữ thường: đọc thành tiếng.
 - Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu trên slide, không đọc.
 - Đoạn **(có thể bỏ)**: bỏ khi thiếu giờ.
+- Khung **Để hiểu** (nền vàng, đầu mỗi slide): **không đọc**. Đây là ghi chú để học: slide nằm ở đâu trong câu chuyện, vì sao nhóm làm vậy, con số nghĩa là gì, và dẫn sang slide sau thế nào. Khung này không có trong ghi chú PowerPoint.
 - Khung **Nếu thầy hỏi**: **không đọc**. Đây là ý trả lời nhanh khi thầy hỏi một chữ trên slide nghĩa là gì.
 - Thời lượng: phần đọc thành tiếng khoảng 21 phút nếu đọc 170 tiếng mỗi phút như bản v3; bỏ các đoạn (có thể bỏ) bớt khoảng 2 phút. Mốc thời gian ghi ở từng slide cộng lại khoảng 24 phút vì đã tính chỗ dừng để chỉ hình.
 - Số đọc đúng như trên slide, ví dụ 0,2965 đọc "không phẩy hai chín sáu lăm". Với câu có số, đọc ý trước rồi mới đọc số.
+- Thứ tự học: đọc phần **Học trước** một lần, rồi khung **Để hiểu** của từng slide, cuối cùng mới tập lời đọc.
 - Thuật ngữ đọc bằng tiếng Việt, kèm tiếng Anh ở lần đầu như trên slide; bảng dưới đây giải thích mọi thuật ngữ.
 - Hai người trình bày: Phát đọc slide 1–8 và 18–20, Tính đọc slide 9–17. Chỗ đổi người có dấu ⇄.
+
+## Học trước: đề tài từ đầu đến cuối
+
+Phần này **không đọc** khi trình bày. Nó kể lại cả đề tài theo thứ tự trước sau, để khi đọc từng slide biết slide đó nằm ở đâu trong câu chuyện và vì sao nhóm làm như vậy. Nên đọc phần này một lần trước, rồi đọc khung **Để hiểu** (nền vàng) ở đầu mỗi slide, cuối cùng mới tập lời đọc.
+
+### 1. Bài toán, nói bằng một ví dụ
+
+Đặt một micro bên đường và thu một bản ghi dài vài phút. Máy đo tiếng ồn chỉ cho biết bản ghi ồn bao nhiêu đề-xi-ben. Đề tài muốn trả lời thêm ba câu: tiếng ồn đến từ **nguồn nào**, **bắt đầu lúc nào**, **kéo dài bao lâu**. Ví dụ hai đêm cùng mức ồn, nhưng một đêm do xe cộ, một đêm do công trường, thì cách xử lý khác nhau.
+
+Hệ thống làm bốn việc nối tiếp nhau:
+
+1. **Phát hiện sự kiện (SED).** Đọc bản ghi, đưa ra danh sách "hộp". Mỗi hộp gồm loại âm, giây bắt đầu và giây kết thúc, ví dụ: tiếng chim từ giây 0 đến giây 20.
+2. **Viết mô tả.** Biến danh sách hộp thành câu, ví dụ "Phát hiện: tiếng chim, 2 lần, 0,0–20,0 giây". Bộ viết mô tả chỉ được nhìn danh sách hộp, không nghe âm thanh.
+3. **Lưu vào kho sự kiện.** Mỗi bản ghi được lưu kèm danh sách hộp, mô tả, và một vector để tìm theo nghĩa.
+4. **Trả lời câu hỏi (RAG).** Người dùng hỏi, ví dụ "bản ghi nào có tiếng kính vỡ trước tiếng còi?". Hệ thống đổi câu hỏi thành bộ lọc, tìm trong kho, rồi trả lời kèm bằng chứng: mã bản ghi và khoảng thời gian.
+
+Điều cần nhớ nhất: **bước 2, 3, 4 chỉ dùng danh sách hộp của bước 1.** Nếu bước 1 bỏ sót một âm, mô tả không thể nhắc âm đó, và câu hỏi về âm đó cũng không tìm ra bản ghi. Luận điểm của báo cáo cuối (slide 13) xuất phát từ chính điều này.
+
+### 2. Hai bộ dữ liệu
+
+- **DataSED** có 717 bản ghi dài, tổng 18,68 giờ, 21 loại âm, với **nhãn mạnh**: người gán ghi rõ từng âm bắt đầu và kết thúc ở giây nào. Đây là dữ liệu chính để huấn luyện và chấm SED.
+- **DataSEC** có 5.048 đoạn ngắn rời, tổng 23,71 giờ, 22 loại âm, chỉ có **nhãn yếu**: mỗi đoạn chỉ biết là loại âm gì, không biết âm bắt đầu, kết thúc ở đâu. Nhóm dùng nó để huấn luyện mô hình phân loại, và để thử xem học trước trên nó có giúp SED không (Câu hỏi nghiên cứu 1).
+
+Hai bộ do cùng một nhóm tác giả công bố, nên có thể chứa cùng một bản ghi gốc. Nếu một đoạn DataSEC chính là một phần của bản ghi trong tập kiểm tra DataSED, mô hình học trước trên DataSEC sẽ "thấy đề trước". Vì vậy nhóm kiểm trùng trước khi huấn luyện, và loại 11 đoạn DataSEC trùng.
+
+### 3. Ba phần dữ liệu, và vì sao tập kiểm tra chỉ mở một lần
+
+DataSED được chia cố định thành ba phần: tập huấn luyện 438 bản ghi, tập phát triển 137, tập kiểm tra 142. Dễ hiểu nhất là so với việc ôn thi:
+
+- **Tập huấn luyện** là bài tập: mô hình học trên đó.
+- **Tập phát triển** là đề thi thử: dùng để so các phương án và chọn phương án tốt.
+- **Tập kiểm tra** là đề thi thật: chỉ làm một lần để lấy điểm cuối.
+
+Nếu xem điểm thi thật rồi quay lại sửa bài, điểm đó không còn nói lên năng lực thật. Vì vậy nhóm giữ ba quy tắc: chọn và chỉnh hệ trên dữ liệu khác tập kiểm tra; viết luật chọn ra trước khi xem số (**ghi trước**); mỗi cấu hình đã khóa chỉ đo trên tập kiểm tra một lần, và lượt đo nào cũng ghi sổ.
+
+Có 14 bản ghi tiếng tua-bin gió không có nhãn sự kiện (8 ở tập huấn luyện, 3 ở tập phát triển, 3 ở tập kiểm tra). Chấm trên chúng thì mọi dự đoán đều bị tính là sai, nên từ hệ mốc trở đi nhóm chỉ chấm trên bản ghi có nhãn: tập phát triển còn 134, tập kiểm tra còn 139. Vì thế slide có chỗ ghi 142, có chỗ ghi 139.
+
+**Dự đoán ngoài mẫu** là cách có thêm "đề thi thử". Tập phát triển chỉ có 134 bản ghi, quá ít, nên hệ đứng đầu trên đó hay đổi khi sang dữ liệu khác. Nhóm gộp các bản ghi có nhãn của tập huấn luyện và tập phát triển thành 564 bản ghi, chia 5 phần, học trên 4 phần và dự đoán phần còn lại, lặp 5 lượt. Kết quả: cả 564 bản ghi đều có một dự đoán từ mô hình chưa từng học bản ghi đó, tức có 564 bài thi thử thay vì 134. Tập kiểm tra không nằm trong 564 bản ghi này.
+
+### 4. Vì sao có nhiều cách chấm
+
+Mỗi cách chấm trả lời một câu hỏi khác nhau. Lấy một ví dụ: có tiếng tàu hỏa thật từ giây 10 đến giây 40, hệ đưa ra hộp tàu hỏa từ giây 8 đến giây 40.
+
+| Cách chấm | Câu hỏi nó trả lời | Với ví dụ tàu hỏa |
+|----|----------|--------|
+| F1 theo sự kiện | Hộp có đúng loại âm và bắt đầu đúng chỗ không (lệch tối đa 0,2 giây)? | Tính sai, vì bắt đầu lệch 2 giây |
+| Độ phủ sự kiện | Âm thật có được tìm ra không (hộp cùng loại phủ ít nhất 10% thời gian của nó)? | Tính đã tìm ra |
+| F1 theo đoạn | Trong từng giây, có nhận ra đúng loại âm không? | Gần như đúng mọi giây |
+| PSDS-1, PSDS-2 | Như hai dòng đầu, nhưng gộp trên nhiều ngưỡng; PSDS-1 đòi biên khớp, PSDS-2 chỉ đòi tìm ra | PSDS-1 phạt, PSDS-2 gần như không |
+| nDCG@10 | 10 kết quả truy hồi đầu có chứa bản ghi cần tìm, và xếp nó cao không? | (dùng cho truy hồi) |
+| Ảo giác, bỏ sót | Mô tả có nhắc âm không có thật, hay quên âm có thật không? | (dùng cho mô tả) |
+
+Hai cách quan trọng nhất là: **F1 theo sự kiện đo biên có chuẩn không**, còn **độ phủ đo có tìm ra âm không**. Giữa kỳ nhóm chỉ nhìn F1; sau giữa kỳ mới thấy độ phủ mới là thứ quyết định mô tả và truy hồi.
+
+**Khoảng tin cậy 95%** đi cùng hầu hết các phép so. Hai hệ chênh nhau một chút có thể chỉ do may rủi của mẫu. Nhóm lấy mẫu lại các bản ghi 1.000 lần để xem hiệu giữa hai hệ dao động trong khoảng nào. Nếu khoảng đó chứa 0 thì hệ mới có thể không hơn hệ cũ, nên nhóm không gọi là cải thiện.
+
+### 5. Các thế hệ SED và tên gọi
+
+| Tên trong báo cáo | Mã cũ | Khóa lúc | Điểm chính |
+|----|----|----|----------|
+| SED v1 | v1 | trước giữa kỳ | CNN14; nén thời gian 64 lần nên biên quá thô |
+| SED v2 | v2 | trước giữa kỳ | chỉ nén 8 lần, thêm BiGRU, tăng cường dữ liệu |
+| Hệ mốc | f2 | giữa kỳ | 3 mô hình Frame-MobileNet, ghép hộp bằng cSEBB |
+| Hệ cơ sở | B0 | 14/10 | 5 mô hình Frame-MobileNet, cửa sổ chồng nhau, chọn trên 564 bản ghi ngoài mẫu |
+| LBR chính | V2 | 10/11 | hệ cơ sở cộng LBR, chọn cho F1 cao nhất |
+| LBR ứng dụng | V3 | 10/11 | hệ cơ sở cộng LBR, chọn cho độ phủ cao nhất; dùng trong ứng dụng |
+
+LBR **không** phải một mô hình SED mới: mô hình vẫn là hệ cơ sở, LBR chỉ sửa các hộp ở đầu ra. Nhóm đổi tên vì mã cũ (f2, B0, V2, V3) chỉ có nghĩa với người trong nhóm; tên mới nói luôn vai trò của hệ.
+
+### 6. Ba câu hỏi nghiên cứu và câu trả lời
+
+| Câu hỏi | Hỏi gì | Trả lời ngắn |
+|----|----------|----------|
+| Câu hỏi nghiên cứu 1 | Học trước trên DataSEC có giúp SED trên DataSED không? | Không đo được khác biệt (kết quả âm tính) |
+| Câu hỏi nghiên cứu 2 | Mô tả có bám sát danh sách sự kiện không? | Có ràng buộc thì không bịa âm; nhưng so với âm thật vẫn sót, vì SED sót |
+| Câu hỏi nghiên cứu 3 | Truy hồi kết hợp có hơn chỉ ngữ nghĩa không? | Không, ở 3 trên 4 kho; chế độ bổ sung hơn cả hai |
+
+Câu hỏi 1 so nhánh C (học trước trên AudioSet rồi DataSEC) với nhánh B (chỉ AudioSet), không so với nhánh A (học từ đầu), vì so với A sẽ lẫn tác dụng của việc học trước nói chung. DataSEC không giúp có lẽ vì nó chỉ có nhãn cho cả đoạn: nó dạy mô hình **nhận ra** âm, nhưng không dạy **đặt biên**, mà lỗi chính của SED lại nằm ở biên.
+
+"Âm tính" không có nghĩa là thất bại. Nhóm đã đo cẩn thận (nhiều lần huấn luyện, có khoảng tin cậy), và kết luận được một điều có ích: thêm dữ liệu nhãn yếu kiểu DataSEC không đáng công cho SED.
+
+Ngoài ba câu hỏi, phần SED (mục tiêu 3) có cải thiện lớn nhất: LBR chính nâng F1 theo sự kiện trên tập kiểm tra từ 0,1806 lên 0,2965.
+
+### 7. Tám tuần sau giữa kỳ, theo thứ tự nhân quả
+
+1. **Giữa kỳ** dừng ở hệ mốc với ba vấn đề: F1 thấp, bỏ sót nhiều, truy hồi kết hợp thua chỉ ngữ nghĩa (slide 4).
+2. Chọn hệ trên 134 bản ghi quá nhiễu, nên nhóm **đổi cách chọn** sang 564 bản ghi ngoài mẫu, và chọn được **hệ cơ sở** ngày 14/10 (slide 6).
+3. Nhóm thử thêm nhiều mô hình mạnh hơn, nhưng **không cách nào hơn hệ cơ sở** (slide 6, 7).
+4. Thay vì thử tiếp, nhóm **đếm lại lỗi**, và thấy mô hình đã nghe thấy phần lớn âm; bước ghép xác suất thành hộp mới làm mất âm hoặc đặt biên sai (slide 8).
+5. Lỗi nằm sau mô hình, nên nhóm làm **LBR** để sửa hộp mà không huấn luyện lại mô hình. F1 tăng rõ (slide 9, 10).
+6. Đo thêm **độ phủ**, nhóm thấy LBR chính làm biên chuẩn hơn nhưng không tìm thêm âm. Từ đó có hai cấu hình, và rút ra **luận điểm**: mô tả và truy hồi phụ thuộc vào độ phủ (slide 11, 13).
+7. Áp luận điểm vào hai phần sau: lỗi của mô tả chủ yếu do SED sót (slide 14); truy hồi kết hợp thua vì bộ lọc loại mất bản ghi mà SED đã sót (slide 15); từ đó thêm **chế độ bổ sung** (slide 16).
+8. Ứng dụng web dùng **LBR ứng dụng**, vì người dùng cần ít bỏ sót (slide 17); báo cáo được viết lại quanh luận điểm mới (slide 18).
 
 ## Bảng thuật ngữ
 
@@ -64,6 +159,18 @@ Slide 3 chỉ có các mục chính; bảng này đủ mọi thuật ngữ dùng
 
 ## Slide 1 · Bìa (khoảng 30 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Mở đầu: tên đề tài, và hôm nay chỉ trình bày phần làm sau giữa kỳ.
+
+**Trước đó.** Ở buổi giữa kỳ (đầu tháng 10), nhóm đã trình bày khung hệ thống bốn bước và kết quả ban đầu với hệ mốc. Thầy đã biết khung đó, nên buổi này không giải thích lại từng bước.
+
+**Vì sao nói "chỉ phần mới".** Để thầy biết mọi con số hôm nay là kết quả đã khóa sau giữa kỳ, và để buổi báo cáo đủ ngắn. Nếu thầy muốn nhắc lại khung hệ thống, dùng mục 1 của phần "Học trước".
+
+**Dẫn sang slide 2.** Slide 2 cho thầy thấy trước bốn kết quả chính, để thầy biết cả buổi sẽ đi tới đâu.
+:::
+
 Dạ em chào thầy. Hôm nay nhóm em báo cáo tiến độ khóa luận "Xây dựng hệ thống phát hiện, sinh mô tả và truy vấn sự kiện âm thanh môi trường dựa trên RAG".
 
 Buổi giữa kỳ nhóm đã trình bày hệ thống và kết quả ban đầu. Hôm nay em chỉ trình bày phần mới làm từ sau giữa kỳ. Cuối buổi nhóm có ba điểm xin ý kiến thầy.
@@ -79,6 +186,26 @@ Buổi giữa kỳ nhóm đã trình bày hệ thống và kết quả ban đầ
 ---
 
 ## Slide 2 · Nội dung và bốn kết quả chính (khoảng 1 phút)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Mục lục năm phần, và bốn con số tóm tắt kết quả.
+
+**Vì sao đưa số lên trước.** Nói kết luận trước, rồi mới giải thích. Thầy nghe các phần sau sẽ biết chúng dẫn tới đâu.
+
+**Hiểu bốn ô số.**
+
+- Ô 1 so hệ mốc (giữa kỳ, 0,164) với LBR chính (0,297). Đây là F1 theo sự kiện, cách chấm chặt về biên.
+- Ô 2 là độ phủ của LBR ứng dụng, cách chấm lỏng, chỉ hỏi có tìm ra âm không. 0,8203 nghĩa là cứ 100 âm thật thì tìm ra khoảng 82.
+- Ô 3 và ô 4 là truy hồi, so giữa kỳ với kho của LBR ứng dụng. nDCG@10 đo chất lượng 10 kết quả đầu; "câu có trả lời" đếm câu hỏi nhận được ít nhất một bằng chứng.
+
+**Vì sao các ô dùng hai cấu hình khác nhau.** Mỗi ô lấy cấu hình hợp với điều nó đo. F1 là kết quả chính nên dùng LBR chính. Độ phủ và truy hồi là chuyện của ứng dụng nên dùng LBR ứng dụng. Đây là chỗ dễ bị hỏi; slide 9 và 11 giải thích kỹ.
+
+**Dòng "Luận điểm mới".** Là ý sẽ được chứng minh ở slide 13. Cần nhớ: F1 đo biên có chuẩn không, độ phủ đo có tìm ra âm không; mô tả và truy hồi cần cái thứ hai.
+
+**Dẫn sang slide 3.** Slide 3 là bảng thuật ngữ để thầy tra khi cần.
+:::
 
 *Chỉ vào: năm phần bên trái.*
 
@@ -103,13 +230,25 @@ Bốn ô bên phải là bốn kết quả chính so với giữa kỳ, đều �
 >
 > **F1 theo sự kiện khác độ phủ thế nào?** F1 theo sự kiện đòi đúng loại âm và thời điểm bắt đầu lệch không quá 0,2 giây. Độ phủ chỉ hỏi âm thật có được tìm ra không: chỉ cần hộp cùng loại âm phủ ít nhất 10% thời lượng của nó.
 >
-> **Vì sao ô thứ hai và thứ tư là LBR ứng dụng, còn ô đầu là LBR chính?** Hai cấu hình dùng chung một bộ học, khác ngưỡng. LBR chính chọn ngưỡng cho F1 cao nhất, là kết quả chính; LBR ứng dụng chọn ngưỡng cho độ phủ cao nhất, dùng trong ứng dụng. Slide 9 giải thích.
+> **Vì sao ô thứ hai và thứ tư là LBR ứng dụng, còn ô đầu là LBR chính?** Hai cấu hình có chung bộ tinh chỉnh, khác ở bộ chấm lại. LBR chính chọn hộp cho F1 cao nhất, là kết quả chính; LBR ứng dụng chọn hộp cho độ phủ cao nhất, dùng trong ứng dụng. Slide 9 giải thích.
 
 *(Sang slide 3)*
 
 ---
 
 ## Slide 3 · Thuật ngữ dùng trong buổi báo cáo (khoảng 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Chỉ là bảng tra, không cần đọc hết từng dòng.
+
+**Vì sao cần.** Thầy không chuyên về âm thanh, mà báo cáo dùng nhiều thuật ngữ, mỗi cái có tên Việt và tên Anh. Bản trước trộn hai thứ tiếng nên khó theo dõi. Quy ước từ bản này: lần đầu trên mỗi slide ghi "tiếng Việt (tiếng Anh)", sau đó chỉ dùng tiếng Việt.
+
+**Cách học.** Slide chỉ có 14 thuật ngữ chính; bảng đủ ở phần "Bảng thuật ngữ" của tệp này. Nên học kỹ năm khái niệm, vì gần như slide nào sau đó cũng dùng: **hộp**, **F1 theo sự kiện**, **độ phủ sự kiện**, **dự đoán ngoài mẫu**, **khoảng tin cậy 95%**. Phần "Học trước" mục 3 và 4 giải thích bằng ví dụ.
+
+**Dẫn sang slide 4.** Slide 4 bắt đầu câu chuyện: giữa kỳ dừng ở đâu.
+:::
 
 *Chỉ vào: hai bảng.*
 
@@ -128,6 +267,27 @@ Trên các slide sau, thuật ngữ được ghi kèm tiếng Anh ở lần đ�
 ---
 
 ## Slide 4 · Giữa kỳ: hệ thống còn ba vấn đề (khoảng 1 phút 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Tình trạng lúc giữa kỳ, để thầy thấy các phần sau sửa cái gì.
+
+**Ba vấn đề, và vì sao là vấn đề.**
+
+- **F1 thấp (0,164).** Phần lớn âm thật không được tìm đúng cả loại lẫn biên.
+- **295 hộp cho 740 âm thật.** Hệ quá "dè dặt", chỉ đưa ra hộp khi rất chắc. Bỏ sót ở đây thì mô tả và truy hồi phía sau cũng thiếu theo.
+- **Kết hợp (0,415) thua chỉ ngữ nghĩa (0,526).** Lẽ ra thêm bộ lọc chính xác thì kết quả phải tốt hơn. Lúc giữa kỳ nhóm chưa giải thích được; slide 15 mới giải thích: bộ lọc loại mất những bản ghi mà SED đã sót âm.
+
+**Hai dòng xám.**
+
+- DataSEC không giúp: đây là câu trả lời âm tính của Câu hỏi nghiên cứu 1, đã có từ giữa kỳ (xem "Học trước" mục 6).
+- Tương quan 0,62: hệ đứng đầu trên tập phát triển chưa chắc đứng đầu trên tập kiểm tra. Nghĩa là cách chọn hệ lúc đó không đáng tin. Đây là lý do của slide 6.
+
+**Hàng đổi tên.** Từ đây chỉ dùng tên mới. Hệ mốc là hệ giữa kỳ; hệ cơ sở là hệ SED cuối cùng; LBR chính và LBR ứng dụng là hệ cơ sở cộng bước sửa hộp, khác nhau ở cách chọn hộp giữ lại.
+
+**Dẫn sang slide 5.** Slide 5 cho thấy tám tuần sau đó nhóm làm gì để giải ba vấn đề này.
+:::
 
 Trước hết, em nhắc lại chỗ giữa kỳ dừng lại. Có ba vấn đề.
 
@@ -165,6 +325,23 @@ Hàng cuối là cách đổi tên. Mã cũ f2 nay gọi là hệ mốc, tức h
 
 ## Slide 5 · Tám tuần sau giữa kỳ đã làm gì (khoảng 1 phút)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Dòng thời gian tám tuần, để thầy thấy thứ tự công việc.
+
+**Đọc theo nhân quả, không chỉ theo ngày.** Chọn hệ mới (vì chọn trên tập phát triển không đáng tin) → thử thêm mô hình (không hơn) → đếm lại lỗi rồi làm LBR (vì thấy lỗi ở biên) → tra lại tài liệu, rà soát, thêm chế độ bổ sung → viết lại báo cáo. Mục 7 của phần "Học trước" kể đầy đủ chuỗi này.
+
+**Vì sao có ba ô "218 lần chạy, 42 lượt đo, một lần".** Để chứng minh số trung thực.
+
+- **Manifest** là tệp ghi cấu hình, phiên bản mã và dữ liệu của mỗi lần chạy. Nhờ nó, số nào trong báo cáo cũng truy ngược được về lần chạy đã sinh ra nó.
+- **42 lượt đo tập kiểm tra** nghe nhiều, nhưng đó là các hệ khác nhau qua nhiều thế hệ, mỗi hệ đã khóa trước khi đo. Không phải đo đi đo lại một hệ để chọn lần đẹp nhất.
+
+**"Bỏ chữ lần đầu".** Khi tra lại tài liệu, nhóm thấy đã có công trình gần với một số đóng góp, nên không còn nói "lần đầu" (slide 18).
+
+**Dẫn sang slide 6.** Vào phần 2, bắt đầu từ chặng đầu tiên: đổi cách chọn hệ.
+:::
+
 *Chỉ vào: dòng thời gian, đi từ trái sang phải.*
 
 Tám tuần sau giữa kỳ chia thành bảy chặng.
@@ -191,6 +368,24 @@ Dòng dưới cùng là nguyên tắc: tập kiểm tra chỉ để chấm đi�
 ---
 
 ## Slide 6 · Cách chọn hệ mới: chấm trên 564 bản ghi mô hình chưa học (khoảng 1 phút 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Cách chọn hệ mới, và kết quả so mọi ứng viên với hệ cơ sở.
+
+**Trước đó.** Slide 4 cho thấy chọn trên tập phát triển không đáng tin (tương quan 0,62). Thực tế, ba ứng viên thắng vòng sàng lọc trên tập phát triển đều thua khi đo lại trên dữ liệu lớn hơn.
+
+**Vì sao 564 bản ghi tốt hơn 134.** Mẫu lớn gấp hơn bốn lần, nên hiệu giữa hai hệ ít dao động hơn. Vẫn công bằng vì mỗi bản ghi được dự đoán bởi mô hình chưa học nó. Tập kiểm tra vẫn để nguyên, không đụng tới.
+
+**Đọc hình bên phải.** Mỗi dòng là một ứng viên so với hệ cơ sở. Chấm bên phải số 0 là hơn, bên trái là kém; vạch ngang là khoảng tin cậy. Vạch cắt qua 0 thì không kết luận được. Bảy cách cải tiến mô hình đều quanh 0, nghĩa là đổi mô hình không còn giúp. LBR tách hẳn khỏi 0, là cách duy nhất có tác dụng rõ.
+
+**Vì sao vẫn giữ hệ cơ sở**, dù trên tập kiểm tra nó chưa chắc hơn hệ mốc: nó được chọn theo luật ghi trước trên 564 bản ghi, và nó có sẵn dự đoán ngoài mẫu cho cả 564 bản ghi. Đó chính là dữ liệu LBR cần để học (slide 9).
+
+**Lưu ý.** Slide này đã có kết quả LBR, dù LBR được giải thích ở slide 9. Nếu thầy hỏi ngay ở đây, trả lời ngắn: "đó là bước sửa hộp sau mô hình, em xin giải thích ở slide 9".
+
+**Dẫn sang slide 7.** Slide 7 tóm lại các thế hệ SED, để thầy thấy hệ cơ sở và LBR nằm ở đâu.
+:::
 
 Sang phần 2, phát hiện sự kiện. Thay đổi đầu tiên là **cách chọn hệ**.
 
@@ -225,6 +420,26 @@ Có **7 cách** cải tiến mô hình, như thêm transformer, BEATs hay chưng
 ---
 
 ## Slide 7 · Năm thế hệ SED (khoảng 1 phút)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Năm thế hệ SED; mỗi thế hệ sửa một nguyên nhân đã đo được.
+
+**Mạch lý do.**
+
+- **SED v1** thấp vì CNN14 nén thời gian 64 lần: mỗi quyết định ứng với khoảng 0,64 giây. Dù nhận dạng hoàn hảo, F1 theo sự kiện cũng không vượt 0,6294.
+- **SED v2** giảm nén còn 8 lần (80 ms một khung) và thêm BiGRU, để mô hình nhìn được ngữ cảnh trước và sau mỗi khung.
+- **Hệ mốc** đổi sang bộ mã hóa Frame-MobileNet, đã được học trước để quyết định theo từng khung 40 ms, và dùng cSEBB đặt biên ở chỗ xác suất tăng hoặc giảm mạnh nhất.
+- **Hệ cơ sở** giữ mô hình, chỉ đổi cách dùng: lấy trung bình 5 mô hình, và cho cửa sổ 10 giây trượt mỗi 5 giây để âm ở mép cửa sổ không bị cắt.
+- **LBR** không phải mô hình SED mới; nó sửa hộp ở đầu ra của hệ cơ sở.
+
+**Đọc biểu đồ.** Cột tăng dần, nhưng bước nhảy lớn nhất là cột cuối (LBR). Tức là sửa đầu ra lợi hơn đổi mô hình.
+
+**Hàng đỏ.** Các hướng hợp lý theo tài liệu nhưng đo ra không hơn. Vẫn báo, vì kết quả âm tính cũng là thông tin.
+
+**Dẫn sang slide 8.** Slide 8 giải thích vì sao nhóm nghĩ tới việc sửa đầu ra.
+:::
 
 *Chỉ vào: biểu đồ cột, đi từ trái sang phải.*
 
@@ -261,6 +476,27 @@ Mỗi thế hệ sửa một nguyên nhân đã đo được:
 ---
 
 ## Slide 8 · Chẩn đoán: mô hình nghe thấy, bước ghép hộp làm mất (khoảng 1 phút 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Đếm lỗi của hệ cơ sở. Đây là bước ngoặt của tám tuần.
+
+**Trước đó.** Thử thêm nhiều mô hình mà không cách nào hơn (slide 6, 7). Thay vì thử tiếp, nhóm hỏi ngược lại: hệ đang sai ở đâu?
+
+**Cách đếm.** Lấy 3.294 âm thật trong 564 bản ghi ngoài mẫu, xem từng âm bị bỏ sót vì lý do gì. Dùng dữ liệu ngoài mẫu nên không chạm tập kiểm tra.
+
+**Hai loại lỗi chính.**
+
+- **Không có hộp cùng loại nào chồng lên** (1.477 âm). Tưởng là mô hình không nghe thấy, nhưng 789 âm trong số đó mô hình cho xác suất từ 0,9 trở lên. Mô hình nghe thấy rõ; chính bước ghép xác suất thành hộp đã bỏ mất.
+- **Có hộp cùng loại nhưng lệch biên** (872 âm), phần lớn lệch ở thời điểm bắt đầu. Với âm kéo dài, hộp hay mở sớm khoảng 1,5 giây, quá xa dung sai 0,2 giây.
+
+**Ý nghĩa.** Cả hai loại lỗi đều nằm **sau mô hình**. Lỗi lại có hướng (mở sớm, khác nhau theo loại âm), mà lỗi có hướng thì có thể học để sửa.
+
+**Mức trần 0,4641.** Nhóm cố ý dùng nhãn gốc để dời biên các hộp đã có. Đây không phải kết quả, chỉ để biết: nếu sửa được biên thì còn rất nhiều chỗ để tăng so với 0,2342, nên hướng này đáng làm.
+
+**Dẫn sang slide 9.** Slide 9 là cách sửa: LBR. Từ slide 9, Tính trình bày.
+:::
 
 Trước khi thử thêm mô hình, nhóm đếm lại lỗi của hệ cơ sở trên 564 bản ghi ngoài mẫu. Bước này không dùng tập kiểm tra.
 
@@ -300,6 +536,36 @@ Kết luận ở dòng dưới: lỗi nằm **sau mô hình**, nên nhóm học 
 
 ## Slide 9 · LBR: học cách dời biên và chấm lại từng hộp (khoảng 1 phút 30 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** LBR là gì và học như thế nào.
+
+**Nối với slide 8.** Slide 8 tìm ra hai loại lỗi; LBR có hai bộ học, mỗi bộ nhắm một loại:
+
+- Lỗi lệch biên → **bộ tinh chỉnh** đoán nên dời thời điểm bắt đầu, kết thúc bao nhiêu.
+- Hộp đúng bị bỏ, hộp sai được giữ → **bộ chấm lại** xét lại từng hộp, kể cả những hộp mà hệ cơ sở đã bỏ vì điểm thấp, rồi tự quyết giữ hay bỏ dựa trên nhiều thông tin hơn điểm thô.
+
+**LBR đọc gì để quyết định.** Điểm của hộp, độ dài, loại âm, và đường xác suất của mô hình quanh hai biên. Ví dụ đường xác suất lên từ từ ở đầu hộp tàu hỏa thì có thể hộp đang mở sớm.
+
+**Vì sao dùng cây tăng cường gradient.** Dữ liệu học là một bảng: mỗi hộp một dòng, mỗi đặc trưng một cột. Loại mô hình này thường dùng cho dữ liệu bảng, học nhanh, không cần huấn luyện lại mô hình âm thanh.
+
+**Vì sao cần học chéo lồng nhau.** LBR học trên dự đoán ngoài mẫu, có nhãn gốc. Nếu học và chấm trên cùng bản ghi, LBR sẽ "nhớ đáp án" và điểm sẽ cao giả. Học chéo lồng nhau giữ cho điểm ngoài mẫu của LBR trung thực, nhờ đó nhóm mới ghi trước cấu hình rồi mở tập kiểm tra.
+
+**Hai cấu hình khác nhau thế nào.** Cùng bộ tinh chỉnh và cùng đặc trưng; khác ở bộ chấm lại:
+
+- **LBR chính:** bộ chấm lại học "hộp đúng" theo nghĩa chặt của F1 theo sự kiện (bắt đầu lệch không quá 0,2 giây), và chọn ngưỡng cho F1 cao nhất. Giữ ít hộp, hộp nào giữ cũng khá chắc.
+- **LBR ứng dụng:** bộ chấm lại học "hộp đúng" theo nghĩa lỏng (chồng lên âm thật cùng loại ít nhất 10%), và chọn ngưỡng cho độ phủ cao nhất, với độ chính xác theo giao nhau ít nhất 0,6. Giữ nhiều hộp hơn: ít bỏ sót, nhưng có thêm hộp sai.
+
+Giống như chỉnh độ nhạy của chuông báo: nhạy quá thì báo nhầm, kém nhạy thì bỏ sót.
+
+**Điều cần nói thật nếu bị hỏi.** LBR ứng dụng được nghĩ ra sau khi xem kết quả của LBR chính trên dữ liệu ngoài mẫu (không phải trên tập kiểm tra), rồi được ghi trước và đo trên tập kiểm tra cùng một lượt. Vì vậy nó là cấu hình cho ứng dụng, không thay kết quả chính.
+
+**Hình bên trái dựng tay.** Nói rõ để thầy không tưởng là dữ liệu thật.
+
+**Dẫn sang slide 10.** Slide 10 là kết quả của LBR chính trên tập kiểm tra.
+:::
+
 LBR là viết tắt của Learned Boundary Refinement, tức **tinh chỉnh biên học được**. Đây là bước chạy sau mô hình SED, không huấn luyện lại mô hình.
 
 *Chỉ vào: hình bên trái. Nói rõ đây là hình dựng tay.*
@@ -320,7 +586,7 @@ Hai bộ này học bằng học chéo lồng nhau (nested cross-fitting): bộ 
 
 *Chỉ vào: hai nút dưới cùng.*
 
-Từ cùng bộ học, nhóm có hai cấu hình, khác nhau ở ngưỡng: **LBR chính** lấy ngưỡng cho F1 cao nhất, là kết quả chính. **LBR ứng dụng** lấy ngưỡng cho độ phủ cao nhất, dùng trong ứng dụng.
+Nhóm có hai cấu hình, chung bộ tinh chỉnh, khác ở bộ chấm lại và ngưỡng: **LBR chính** lấy ngưỡng cho F1 cao nhất, là kết quả chính. **LBR ứng dụng** lấy ngưỡng cho độ phủ cao nhất, dùng trong ứng dụng.
 
 > **Nếu thầy hỏi**
 >
@@ -330,7 +596,7 @@ Từ cùng bộ học, nhóm có hai cấu hình, khác nhau ở ngưỡng: **LB
 >
 > **Ghi trước là gì?** Viết luật chọn và cấu hình vào tài liệu quyết định (ADR) và commit trước khi xem số tập kiểm tra, để không chỉnh theo số đẹp.
 >
-> **LBR ứng dụng chọn ngưỡng cụ thể thế nào?** Ngưỡng cho độ phủ cao nhất, với điều kiện độ chính xác theo giao nhau ít nhất 0,6.
+> **LBR ứng dụng khác LBR chính cụ thể thế nào?** Bộ chấm lại của LBR ứng dụng học "hộp đúng" theo nghĩa lỏng: chồng lên âm thật cùng loại ít nhất 10%, thay vì bắt đầu lệch không quá 0,2 giây. Ngưỡng chọn cho độ phủ cao nhất, với điều kiện độ chính xác theo giao nhau ít nhất 0,6.
 >
 > **LBR khác cSEBB thế nào?** cSEBB là luật cố định để ghép hộp. LBR học từ dữ liệu cách sửa các hộp mà cSEBB đã ghép.
 
@@ -339,6 +605,25 @@ Từ cùng bộ học, nhóm có hai cấu hình, khác nhau ở ngưỡng: **LB
 ---
 
 ## Slide 10 · LBR chính trên tập kiểm tra: F1 tăng rõ (khoảng 1 phút 30 giây) ⇄ *Tính*
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Kết quả của LBR chính trên tập kiểm tra, cải thiện lớn nhất của đề tài.
+
+**Hiểu con số.**
+
+- Micro từ 0,1806 lên 0,2965: tính gộp mọi loại âm. Macro từ 0,1366 lên 0,2356: mỗi loại âm nặng như nhau, nên loại âm hiếm cũng được tính đủ. Cả hai cùng tăng, tức không phải chỉ vài loại âm nhiều sự kiện kéo lên.
+- Hiệu +0,1159, khoảng tin cậy từ +0,0741 đến +0,1593: cả khoảng nằm bên phải 0, nên đây là cải thiện thật, không phải may rủi.
+
+**Ba ô dưới trả lời câu hỏi "LBR có quá khớp không".**
+
+- Quá khớp là học thuộc dữ liệu đã thấy. Nếu LBR quá khớp, nó sẽ đẹp trên dữ liệu ngoài mẫu mà tụt trên tập kiểm tra. Ở đây hiệu ngoài mẫu (+0,0990) và hiệu trên tập kiểm tra (+0,1159) cùng hướng, cùng cỡ.
+- Tăng ở 15 loại âm, không chỉ ở một hai loại.
+- Với 19 loại âm hợp bối cảnh đô thị Việt Nam, kết quả vẫn tăng (0,1892 lên 0,3120). Chỉ là lọc loại âm trên DataSED, chưa phải dữ liệu thu ở Việt Nam.
+
+**Dẫn sang slide 11.** F1 tăng chưa phải toàn bộ câu chuyện; slide 11 cho thấy LBR chính đánh đổi cái gì.
+:::
 
 Tập kiểm tra được mở một lần cho các cấu hình đã khóa.
 
@@ -374,6 +659,22 @@ Ba ô dưới trả lời câu hỏi LBR có quá khớp không.
 
 ## Slide 11 · LBR chính: biên chuẩn hơn, nhưng không tìm thêm âm (khoảng 1 phút 45 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** LBR chính làm biên chuẩn hơn nhưng không tìm thêm âm. Đây là phát hiện dẫn tới luận điểm.
+
+**Trước đó.** Giữa kỳ nhóm chỉ đo F1 theo sự kiện. Sau khi có LBR, nhóm đo thêm độ phủ (xem "Học trước" mục 4) và thấy hai chỉ số đi ngược nhau.
+
+**Vì sao F1 tăng mà độ phủ không tăng.** F1 theo sự kiện thưởng hộp có biên khớp. LBR chính dời biên cho khớp hơn và bỏ bớt hộp yếu, nên F1 tăng. Nhưng nó gần như không tìm thêm âm mới, và bỏ cả một ít hộp đúng, nên độ phủ giảm nhẹ (0,5351 xuống 0,5108). F1 theo đoạn giảm (0,7260 xuống 0,5965) cũng vì bớt hộp: có những giây có âm thật mà không còn hộp nào.
+
+**Đọc hình.** Mỗi hàng là một hệ trên cùng một bản ghi. Nhìn từng loại âm của nhãn gốc, rồi xem hàng nào có vạch cùng màu ở cùng chỗ. LBR ứng dụng có nhiều vạch nhất: bắt được tiếng chim và sấm, nhưng cũng thêm tiếng quạ không có thật. Đó đúng là đánh đổi của nó.
+
+**Ý nghĩa.** Hai cấu hình phục vụ hai mục đích: LBR chính khi cần biên chuẩn (kết quả nghiên cứu), LBR ứng dụng khi cần không bỏ sót (người dùng ứng dụng).
+
+**Dẫn sang slide 12.** Trước khi nói tới mô tả và truy hồi, slide 12 trả lời câu thầy hay hỏi: F1 khoảng 0,30 là cao hay thấp.
+:::
+
 LBR chính có một đánh đổi mà giữa kỳ chưa thấy, vì lúc đó nhóm chưa đo **độ phủ sự kiện** (event coverage). Độ phủ trả lời câu hỏi đơn giản: trong các âm thật sự có trong bản ghi, hệ tìm ra được bao nhiêu phần trăm. Chỉ cần hộp đúng loại âm và chồng lên ít nhất 10% thời gian của âm đó là tính đã tìm ra, không cần khớp biên.
 
 *Chỉ vào: hình trên, hàng "Nhãn gốc" trước.*
@@ -406,6 +707,22 @@ LBR ứng dụng đi ngược lại: độ phủ **0,8203**.
 
 ## Slide 12 · F1 khoảng 0,30 là cao hay thấp? (khoảng 1 phút 15 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Đặt F1 khoảng 0,30 cạnh hai mốc để thầy thấy nó không thấp như con số trông có vẻ.
+
+**Mốc 1: con người.** DataSED có 8 cặp bản ghi giống hệt nhau mà người gán nhãn hai lần. So hai lần gán với nhau cho biết chính con người khớp nhau đến đâu: chỉ 0,5785 với dung sai 0,2 giây. Nghĩa là ngay nhãn gốc cũng không đặt biên chính xác tới mức 0,2 giây. Máy không thể khớp nhãn tốt hơn nhiều so với việc nhãn tự khớp với chính nó.
+
+**Vì sao F1 theo đoạn lại gần mức người (98%).** F1 theo đoạn chỉ hỏi trong từng giây có âm gì, không quan tâm biên. Hệ gần mức người ở đây, tức là **nhận ra âm gì thì đã ổn, đặt biên chính xác mới khó**. Điều này khớp với chẩn đoán ở slide 8.
+
+**Vì sao không nói "ngang người".** Mẫu chỉ có 8 cặp, quá ít để khẳng định.
+
+**Mốc 2: kết quả đã công bố.** Chỉ để hình dung độ khó: bài toán ghi âm đời thực ở DCASE 2016 cũng có F1 rất thấp. Dữ liệu khác nhau nên không so trực tiếp.
+
+**Dẫn sang slide 13.** Vào phần 3: từ các kết quả SED, nhóm rút ra luận điểm cho mô tả và truy hồi.
+:::
+
 F1 khoảng 0,30 nghe thấp, nên nhóm đặt nó cạnh hai mốc.
 
 *Chỉ vào: đường đứt trong hình, rồi ô 51%.*
@@ -435,6 +752,22 @@ Nhưng với F1 theo đoạn 1 giây (segment-based F1), hệ cơ sở đạt kh
 ---
 
 ## Slide 13 · Độ phủ sự kiện quyết định chất lượng mô tả và truy hồi (khoảng 1 phút 15 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Luận điểm của báo cáo cuối: mô tả và truy hồi tốt lên theo độ phủ, không theo F1.
+
+**Trước đó.** Slide 11 cho thấy F1 và độ phủ có thể đi ngược nhau. Câu hỏi tiếp theo: với phần mô tả và truy hồi phía sau, cái nào quan trọng hơn?
+
+**Đọc bốn biểu đồ.** Biểu đồ đầu (F1) xếp: LBR chính cao nhất. Ba biểu đồ sau (độ phủ, nDCG@10, câu có trả lời) xếp giống nhau: LBR ứng dụng cao nhất, LBR chính gần bằng hệ cơ sở. Tức là thứ tự của mô tả và truy hồi đi theo độ phủ, không theo F1.
+
+**Vì sao như vậy.** Chuỗi ba khối ở dưới slide chính là mục 1 của phần "Học trước": bước 2, 3, 4 chỉ dùng danh sách hộp của bước 1. Âm bị SED sót thì không có trong danh sách; mô tả không được nhắc âm ngoài danh sách; bộ lọc chỉ giữ bản ghi có âm cần tìm. Còn việc biên lệch 1 giây thì gần như không ảnh hưởng: mô tả vẫn nhắc đúng âm, bộ lọc vẫn giữ đúng bản ghi.
+
+**Ý nghĩa thực tế.** Muốn hệ hỏi đáp tốt hơn thì phải tìm ra nhiều âm hơn: ở bước SED (như LBR ứng dụng), hoặc ở bước truy hồi (như chế độ bổ sung ở slide 16).
+
+**Dẫn sang slide 14.** Hai slide sau kiểm luận điểm này, lần lượt cho mô tả và cho truy hồi.
+:::
 
 Sang phần 3, mô tả và truy hồi. Từ các kết quả trên, nhóm rút ra **luận điểm của báo cáo cuối**.
 
@@ -467,6 +800,25 @@ Vì vậy, muốn mô tả và câu trả lời đúng hơn thì phải **tăng 
 ---
 
 ## Slide 14 · Mô tả (caption): không bịa âm, nhưng vẫn bỏ sót (khoảng 1 phút 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Mô tả không bịa âm, nhưng vẫn bỏ sót, và lỗi đó chủ yếu do SED.
+
+**Hai cách so, cần phân biệt rõ.**
+
+- **So với danh sách dự đoán:** đo lỗi của **bộ viết mô tả**. Câu hỏi: nó có nhắc âm ngoài danh sách không? Kết quả đã có từ giữa kỳ: có ràng buộc thì ảo giác bằng 0.
+- **So với nhãn gốc:** đo lỗi của **cả chuỗi** (SED cộng bộ viết). Câu hỏi: mô tả có đúng với âm thật không? Đây là phần mới.
+
+**Đọc biểu đồ.** Ở ba hệ đầu, mô tả quên khoảng một phần ba số loại âm có thật. Lý do không nằm ở bộ viết, vì so với danh sách nó không quên. Lý do là SED không đưa các âm đó vào danh sách. LBR ứng dụng tìm nhiều âm hơn nên bỏ sót giảm mạnh (0,107), nhưng ảo giác so với nhãn gốc tăng (0,178), vì danh sách của nó có cả hộp sai. Lại đúng đánh đổi ở slide 11.
+
+**Ràng buộc là gì, nói đơn giản.** Mô hình ngôn ngữ chỉ được viết theo một khuôn dựng từ danh sách sự kiện, nên không thể viết tên âm ngoài danh sách. Vì vậy "ảo giác bằng 0" là do cách dựng, không phải do mô hình giỏi. Điều đáng đo là cái giá của ràng buộc (bỏ sót) và mức sai của cách viết tự do.
+
+**Vì sao ứng dụng dùng mô tả theo mẫu.** Câu ràng buộc gần giống câu theo mẫu, mà mô tả theo mẫu không có lỗi đo được và không tốn tính toán. Trong ứng dụng, mô hình ngôn ngữ chỉ dùng để đọc câu hỏi.
+
+**Dẫn sang slide 15.** Slide 15 kiểm luận điểm ở phần truy hồi.
+:::
 
 *Chỉ vào: ô "0" ở góc trên.*
 
@@ -510,6 +862,22 @@ Kết luận: lỗi còn lại của mô tả chủ yếu do **SED bỏ sót**, 
 
 ## Slide 15 · Truy hồi: bộ lọc loại mất bản ghi vì SED bỏ sót (khoảng 1 phút 15 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Vì sao truy hồi kết hợp thua chỉ ngữ nghĩa, vấn đề số 3 còn treo từ giữa kỳ.
+
+**Nhắc lại ba chế độ.** Chỉ ngữ nghĩa: xếp mọi bản ghi theo độ gần nghĩa giữa câu hỏi và mô tả, không lọc. Kết hợp: chỉ giữ bản ghi có đủ âm mà câu hỏi đòi (theo danh sách dự đoán), rồi mới xếp. Nhãn "đúng" để chấm lấy từ nhãn gốc.
+
+**Vì sao kết hợp thua.** Bộ lọc chạy trên âm **dự đoán**. Một bản ghi thật sự có tiếng còi, nhưng SED sót tiếng còi, thì bộ lọc loại bản ghi đó, dù nó là đáp án đúng. Chỉ ngữ nghĩa không lọc nên vẫn có cơ hội đưa bản ghi đó lên. Đếm ở kho hệ cơ sở: gần một nửa số cặp (câu hỏi, bản ghi đúng) bị bộ lọc loại.
+
+**Vì sao kho LBR ứng dụng lại thắng.** Độ phủ cao nên ít âm bị sót, bộ lọc ít loại nhầm (chỉ còn 127 cặp), và lợi thế của bộ lọc (kết quả nào cũng đúng điều kiện) mới thể hiện ra. Lại đúng luận điểm ở slide 13.
+
+**Bộ phân tích câu hỏi không phải nguyên nhân chính.** Nó chỉ làm đổi kết quả ở 4 đến 12 câu trên 97, ít hơn nhiều so với phần do SED.
+
+**Dẫn sang slide 16.** Đã biết lỗi nằm ở chỗ bộ lọc để trống, slide 16 là cách lấp chỗ trống đó.
+:::
+
 Ở truy hồi, câu hỏi là: truy hồi kết hợp, tức lọc trước rồi xếp theo nghĩa, có tốt hơn chỉ xếp theo nghĩa không.
 
 *Chỉ vào: biểu đồ cột bên trái.*
@@ -544,6 +912,22 @@ Vì sao? Không phải do xếp sai thứ tự, mà do **bộ lọc loại mất
 
 ## Slide 16 · Chế độ bổ sung (backfill): lọc trước, rồi bù kết quả gần nghĩa (khoảng 1 phút 15 giây)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Chế độ bổ sung: giữ ưu điểm của bộ lọc, bù nhược điểm bỏ sót.
+
+**Ý tưởng.** Kết hợp đúng điều kiện nhưng hay để trống ô vì SED sót. Chỉ ngữ nghĩa lấp đầy ô nhưng không bảo đảm điều kiện. Bổ sung lấy cả hai: kết quả thỏa bộ lọc đứng đầu, ô còn trống lấp bằng kết quả gần nghĩa nhất, và đánh dấu riêng là "gần khớp".
+
+**Vì sao được phép đo trên tập kiểm tra.** Chế độ này nghĩ ra sau khi xem lỗi ở slide 15. Để công bằng, định nghĩa được ghi trước, không có tham số nào để chỉnh, kiểm trên tập phát triển, rồi mới đo trên tập kiểm tra đúng một lần.
+
+**Hiểu kết quả.** Hơn chỉ ngữ nghĩa và hơn kết hợp ở cả 4 kho, khoảng tin cậy đều dương, tức cải thiện thật.
+
+**Cái giá, phải nói rõ.** Chỉ 29 đến 57% kết quả thỏa bộ lọc; phần còn lại chỉ là gợi ý gần nghĩa. Vì vậy câu trả lời chỉ khẳng định dựa trên phần thỏa bộ lọc, còn phần gần nghĩa chỉ hiện như gợi ý để người dùng tự nghe lại.
+
+**Dẫn sang slide 17.** Vào phần 4: các kết quả trên được đưa vào ứng dụng web thế nào.
+:::
+
 Từ phân tích đó, nhóm thêm **chế độ bổ sung** (backfill).
 
 *Chỉ vào: hình minh họa bên trái, từng hàng, rồi danh sách bên phải.*
@@ -575,6 +959,22 @@ Cái giá là chỉ **29 đến 57%** kết quả thỏa bộ lọc; phần còn
 
 ## Slide 17 · Ứng dụng web: thiết kế lại, chạy được trên CPU (khoảng 1 phút)
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Ứng dụng web chạy thật, dùng đúng hệ đã đo.
+
+**Vì sao ứng dụng dùng LBR ứng dụng, không dùng LBR chính.** Người dùng ứng dụng muốn biết "có âm đó không, ở khoảng nào" để nghe lại. Bỏ sót một âm thì họ không bao giờ biết để nghe; còn biên lệch một chút thì họ vẫn tự nghe ra. Theo luận điểm ở slide 13, độ phủ cao cũng giúp truy hồi tốt hơn.
+
+**Vì sao chạy trên CPU.** Để ứng dụng chạy được trên máy thường, không cần card đồ họa. Trung vị 3,89 giây cho một bản ghi là chấp nhận được với việc giám sát không cần tức thời.
+
+**"691 / 692 sự kiện trùng".** Nhóm chạy hệ trong ứng dụng và hệ đã đo trên cùng dữ liệu để chắc ứng dụng không dùng nhầm phiên bản. Kiểm này chạy trên GPU; trên CPU chưa đo, là một giới hạn.
+
+**Bằng chứng bấm được.** Mỗi câu trả lời kèm mốc thời gian, bấm vào là nghe đúng đoạn đó. Đây là cách đề tài làm cho câu trả lời kiểm được bằng tai, đúng tinh thần "trả lời có bằng chứng".
+
+**Dẫn sang slide 18.** Slide 18 nói về báo cáo viết.
+:::
+
 Sang phần 4, ứng dụng và báo cáo. Ứng dụng web được thiết kế lại vào đầu tháng 12.
 
 *Chỉ vào: ảnh lớn bên trái.*
@@ -605,6 +1005,22 @@ Sang phần 4, ứng dụng và báo cáo. Ứng dụng web được thiết k�
 
 ## Slide 18 · Báo cáo: dùng bản gọn làm bản chính (khoảng 1 phút) ⇄ *Phát*
 
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Báo cáo viết đã sửa những gì, và vì sao.
+
+**Vì sao làm bản gọn.** Bản đầy đủ dài và dùng nhiều mã nội bộ. Bản gọn viết câu ngắn, mỗi khái niệm một tên, và được dùng làm bản chính.
+
+**Vì sao viết lại luận điểm.** Luận điểm cũ xoay quanh F1. Sau khi có slide 11 và 13, nhóm thấy độ phủ mới là thứ nối SED với mô tả và truy hồi, nên viết lại cả báo cáo quanh ý đó.
+
+**Vì sao bỏ chữ "lần đầu".** Khi tra lại tài liệu, nhóm thấy đã có công trình gần với một số đóng góp: có bộ đo cho mô tả âm thanh, có công trình đo chuyển giao giữa các bộ dữ liệu, có hệ hỏi đáp âm thanh lưu sự kiện trong cơ sở dữ liệu. Nói "lần đầu" mà hội đồng biết các công trình đó thì mất uy tín, nên nhóm nói là "áp dụng và mở rộng".
+
+**Vì sao nhắc QCVN 26:2025.** Để trả lời câu "đề tài dùng vào việc gì ở Việt Nam". Quy chuẩn quản lý tiếng ồn theo loại nguồn, khung giờ và thời gian phát ra, đúng ba điều hệ thống trả lời. Nhưng hệ không đo mức ồn bằng máy đo chuẩn, nên chỉ là công cụ sàng lọc: chọn khoảng thời gian đáng nghe lại hoặc đo lại, không phải bằng chứng vi phạm.
+
+**Dẫn sang slide 19.** Phần cuối: tổng kết giữa kỳ so với hiện tại.
+:::
+
 *Chỉ vào: hình bên trái, rồi hai ô 134 và 14.*
 
 Về báo cáo, nhóm làm **bản gọn** và dùng nó làm bản chính: **134 trang**, với **14 biểu đồ mới** vẽ từ kết quả đã khóa. Hình bên trái là Hình 1.1, tổng quan hệ thống, vẽ lại.
@@ -631,6 +1047,25 @@ Bốn thay đổi chính:
 ---
 
 ## Slide 19 · Giữa kỳ → hiện tại (khoảng 1 phút 15 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Tổng kết: so giữa kỳ với hiện tại, và mức đạt bảy mục tiêu.
+
+**Đọc bốn biểu đồ.** Mỗi biểu đồ lấy cấu hình hợp với điều nó đo (như slide 2): F1 dùng LBR chính; số hộp, nDCG@10 và câu có trả lời dùng LBR ứng dụng. Số hộp từ 295 lên 668 trên 740 âm thật cho thấy hệ hết "dè dặt".
+
+**Đọc hàng bảy mục tiêu.**
+
+- **Đạt:** làm xong và có số đo tốt.
+- **Âm tính:** đã đo kỹ và kết luận DataSEC không giúp. Đây vẫn là một kết quả.
+- **Một phần:** có tiến bộ nhưng chưa tới đích. SED mới khoảng một nửa mức người; truy hồi kết hợp chưa hơn chỉ ngữ nghĩa ở ba kho.
+- **Có giới hạn:** chạy được nhưng có điều kiện (trên CPU, chưa thử với người dùng thật).
+
+**Vì sao tự nói ra PSDS-2 giảm.** PSDS-2 nghiêng về "có tìm ra không", mà LBR chính không tìm thêm âm (slide 11), nên PSDS-2 giảm là hợp lý. Tự nói trước thì hội đồng thấy nhóm hiểu kết quả của mình, tốt hơn để hội đồng phát hiện.
+
+**Dẫn sang slide 20.** Slide cuối: giới hạn, việc còn lại, và ba điểm xin ý kiến.
+:::
 
 Sang phần cuối, tổng kết.
 
@@ -666,6 +1101,28 @@ Dòng cuối là hai điều nhóm phải nói thẳng: PSDS-2 giảm khi thêm 
 ---
 
 ## Slide 20 · Giới hạn · Việc còn lại · Xin ý kiến (khoảng 1 phút 30 giây)
+
+::: {custom-style="Study Note"}
+**Để hiểu slide này** (đọc khi học, không đọc khi trình bày)
+
+**Slide nói gì.** Giới hạn, việc còn lại, và ba câu xin ý kiến thầy.
+
+**Vì sao liệt kê giới hạn.** Hội đồng sẽ hỏi những điểm này. Mỗi giới hạn đều đã có ở các slide trước, nên khi bị hỏi chỉ cần chỉ lại slide:
+
+- F1 theo đoạn và PSDS-2 giảm → slide 11, 19.
+- Hệ cơ sở chưa chắc hơn hệ mốc → slide 6.
+- Tập kiểm tra nhỏ nên khoảng tin cậy rộng → "Học trước" mục 3, 4.
+- Chưa có bản ghi thu ở Việt Nam → slide 10, 18.
+- Bộ phân tích câu hỏi chưa hoàn hảo → slide 15.
+
+**Vì sao "không huấn luyện lại, không mở thêm tập kiểm tra".** Các số đã khóa và đã đo một lần. Đo thêm bây giờ sẽ làm giảm giá trị các số đó (xem "Học trước" mục 3).
+
+**Ba câu xin ý kiến, và vì sao hỏi.**
+
+1. Cách nêu hai cấu hình LBR: đây là chỗ dễ bị hiểu là "chọn số đẹp", nên cần thầy xác nhận cách trình bày.
+2. Mức chi tiết của khai báo dùng AI: quy định của khoa chưa rõ, nên hỏi thầy.
+3. Thời lượng và số slide: để chuẩn bị bộ slide hội đồng cho vừa.
+:::
 
 *Chỉ vào: cột "Giới hạn".*
 
