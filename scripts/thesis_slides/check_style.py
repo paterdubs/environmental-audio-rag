@@ -40,6 +40,8 @@ class Limits:
     words_frame: int = mid.MAX_WORDS_FRAME
     words_slide: int = mid.MAX_WORDS_SLIDE
     words_appendix: int = mid.MAX_WORDS_APPENDIX
+    # (tiêu đề slide, giới hạn tiếng) cho slide được phép dày hơn, ví dụ bảng thuật ngữ.
+    slide_overrides: tuple[tuple[str, int], ...] = ()
 
 
 def words(text: str) -> int:
@@ -88,6 +90,7 @@ def _slide_problems(index: int, slide, text_slides: frozenset[str], limits: Limi
     if title is None:
         return found
     limit = limits.words_appendix if appendix else limits.words_slide
+    limit = dict(limits.slide_overrides).get(title, limit)
     if total > limit:
         found.append(f"slide {index}: {total} tiếng > {limit} ({title})")
     if not has_visual and title not in text_slides:
@@ -124,9 +127,19 @@ def word_counts(path: Path) -> list[tuple[int, int]]:
 
 
 def known_text_slides() -> frozenset[str]:
-    from scripts.thesis_slides import defense_v3, progress_v3
+    from scripts.thesis_slides import defense_v3, progress_v3, progress_v4
 
-    return defense_v3.TEXT_SLIDES | progress_v3.TEXT_SLIDES
+    return defense_v3.TEXT_SLIDES | progress_v3.TEXT_SLIDES | progress_v4.TEXT_SLIDES
+
+
+def limits_for(path: Path) -> Limits:
+    """Giới hạn theo bộ: bộ GVHD v4 có tên tiếng Anh kèm theo nên được nới (`progress_v4`)."""
+    if "gvhd_v4" not in path.name:
+        return DEFAULT_LIMITS
+    from scripts.thesis_slides import progress_v4
+
+    return Limits(words_frame=progress_v4.WORDS_FRAME, words_slide=progress_v4.WORDS_SLIDE,
+                  slide_overrides=progress_v4.WORD_OVERRIDES)
 
 
 def main() -> None:
@@ -137,7 +150,7 @@ def main() -> None:
     allowed = known_text_slides()
     failed = False
     for path in args.pptx:
-        found = problems(path, allowed)
+        found = problems(path, allowed, limits_for(path))
         failed = failed or bool(found)
         print(f"{path.name}: {len(found)} vi phạm")
         for line in found:

@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 06/12/2026 — Bộ GVHD v4 viết dễ hiểu, slide và kịch bản đọc đồng bộ.** Người dùng thấy bộ GVHD v3 và kịch bản đọc khó hiểu vì trộn thuật ngữ Việt–Anh không rõ; duyệt kế hoạch làm tệp mới, giữ v3. `scripts.build_progress_slides --style v4` → `report/slide_tien_do_gvhd_v4.{pptx,pdf}` (20 slide, thêm slide thuật ngữ); thuật ngữ ghi "tiếng Việt (English)" ở lần đầu mỗi slide, bảng thuật ngữ một nguồn ở `scripts/thesis_slides/glossary.py`. Kịch bản viết tay `report/slide/kich_ban_doc_tien_do_v4.md` là nguồn ghi chú người nói (mỗi slide có khung "Nếu thầy hỏi" không đọc, giải nghĩa khái niệm); bản Word/PDF bằng `scripts.thesis_slides.script_docx` + `update_docx_fields.ps1` (31 trang). Bộ kiểm mới `scripts.thesis_slides.check_sync`: mọi số trên slide có trong lời đọc của đúng slide đó (không tính dòng "Chỉ vào"), thuật ngữ có cặp tiếng Anh, không dùng KTC/OOF, bảng thuật ngữ trùng `glossary`, mọi số trong kịch bản có trong bản gọn. `check_style` nới giới hạn cho tệp `gvhd_v4` (26 tiếng/khung, 125/slide, slide thuật ngữ 260). Không train, không mở test, không số mới. **Còn (người dùng):** đọc thử theo kịch bản v4.
+
 **Cập nhật 05/12/2026 — Bộ slide v3 kiểu trung gian cho cả GVHD và hội đồng.** Người dùng thấy bộ GVHD v2 quá ít chữ, chữ quá to, còn bộ hội đồng v1 quá nhiều chữ; duyệt kế hoạch làm v3 cho cả hai và cho chạy qua đêm. `scripts.build_progress_slides` (mặc định `--style v3`) → `report/slide_tien_do_gvhd_v3.{pptx,pdf}`, 19 slide; `scripts.build_defense_slides` (mặc định v3; `--style v1` dựng lại bản cũ) → `report/slide_bao_ve_hoi_dong_v3.{pptx,pdf}`, 35 slide chính + 9 phụ lục; kịch bản `report/slide/kich_ban_*_v3.md`. Mỗi slide một hoặc hai hình (hình báo cáo, ảnh giao diện, biểu đồ PowerPoint), vài số lớn và 3–5 dòng từ khóa; tiêu đề 26 pt, từ khóa 15–16 pt, chữ không dưới 14 pt, nền `E9EEF3`. Khối trình bày `scripts/thesis_slides/mid.py`; nội dung `progress_v3`, `defense3_{intro,method,results,end}`, `defense_v3`; ba hình minh họa mới `x07–x09` (`scripts.thesis_slides.schematics`; x08 đọc thẳng WAV cặp trùng Sirens-0046/S-0233, x07 và x09 là sơ đồ dựng tay, có ghi trên slide). Bộ kiểm mới `scripts.thesis_slides.check_style`: chữ ≥ 14 pt kể cả trong bảng và biểu đồ, mỗi khung ≤ 18 tiếng, slide chính ≤ 90 tiếng (phụ lục ≤ 110), slide chính có hình trừ slide chữ khai báo; ngưỡng 90 chọn sau khi đo trung vị bộ v1 khoảng 160, bộ v2 khoảng 28; thử ngược trên bộ v1: bắt được. Cả hai bộ v3: 0 số lạ (`check_numbers`), 0 vi phạm phong cách, validate.py đạt. Bộ v1, v2 giữ nguyên tệp. Không train, không mở test, không số mới. **Còn (người dùng):** xem hai bộ v3, tập nói theo ghi chú.
 
 **Cập nhật 04/12/2026 (tiếp) — Bộ GVHD làm lại kiểu tối giản.** Người dùng thấy bộ GVHD nhiều chữ, chữ nhỏ, nền trắng chói; duyệt kế hoạch làm lại. `scripts.build_progress_slides` nay ghi `report/slide_tien_do_gvhd_v2.{pptx,pdf}` (bộ cũ giữ nguyên): 14 slide, tiêu đề từ khóa, mỗi slide một hình hoặc biểu đồ PowerPoint chữ lớn và vài số to, nền xám xanh `E9EEF3`; lời giải thích nằm trong ghi chú (`report/slide/kich_ban_tien_do_v2.md`). Khối trình bày ở `scripts/thesis_slides/big.py` (nhãn số ghi sẵn dấu phẩy, kích thước nhãn qua `c15:layout` để PowerPoint không ngắt "0,2965"); hình S-0009 bản slide `x06_s0009_systems_slide.png`. `check_numbers` đọc thêm chữ trong biểu đồ; test giữ phong cách: chữ ≥ 16 pt (cả trong biểu đồ), mỗi khung chữ ≤ 10 tiếng. Không số mới. **Còn (người dùng):** xem bộ v2; nếu ưng thì áp dụng cùng kiểu cho bộ hội đồng.
@@ -810,6 +812,9 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.thesis_slides.schematics      # hình minh họa x07–x09
 .venv/Scripts/python.exe -m scripts.build_progress_slides          # GVHD v3 (--style v2)
 .venv/Scripts/python.exe -m scripts.build_defense_slides           # hội đồng v3 (--style v1)
+.venv/Scripts/python.exe -m scripts.build_progress_slides --style v4   # GVHD v4, ghi chú từ kich_ban_doc_tien_do_v4.md
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_tien_do_gvhd_v4.pptx
+.venv/Scripts/python.exe -m scripts.thesis_slides.script_docx    # kịch bản v4 → DOCX (rồi update_docx_fields.ps1)
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v3.pptx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
 powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx -Pdf report/slide_bao_ve_hoi_dong_v3.pdf
@@ -857,6 +862,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-06 — Bộ GVHD v4 và kịch bản đọc đồng bộ, viết dễ hiểu
+
+Người dùng: slide và kịch bản v3 khó hiểu, thuật ngữ Việt–Anh lẫn lộn; muốn viết đơn giản, đồng bộ hai tệp, kèm giải nghĩa khái niệm để trả lời khi thầy hỏi. Làm tệp mới, giữ v3. Mọi số trong kịch bản đối chiếu với bản gọn; bộ kiểm bắt một số tự đếm ("3.600 tiếng") không có trong báo cáo, đã bỏ. Bài test của `check_sync` bắt hai chỗ bộ kiểm đếm sót số (khoảng "29–57%", "592 / 3.294" bị đọc thành ngày) và chỗ dòng "Chỉ vào" được tính là đã đọc; đã sửa trước khi dùng. Xem ảnh xuất bằng PowerPoint: sửa tiêu đề mốc thời gian xuống dòng (slide 5), nhãn "Chưng cất tri thức (knowledge distillation)" tràn (slide 7), cột cuối tràn khung (slide 20). Thời lượng ghi theo số đếm: khoảng 21 phút ở 170 tiếng mỗi phút như v3. Không train, không mở test.
 
 ### 2026-12-05 (tối) — Kịch bản đọc cho bộ GVHD v3
 

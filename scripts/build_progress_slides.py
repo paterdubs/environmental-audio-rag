@@ -3,7 +3,8 @@
 Chỉ trình bày kết quả mới từ sau giữa kỳ. Hình đọc từ `report/gon_figures`,
 `report/slide_figures` (sinh bởi `scripts.thesis_slides.figures` và
 `scripts.thesis_slides.schematics`) và `docs/demo_screenshots`; không chạy suy luận hay đánh giá
-nào. `--style v2` dựng lại bản tối giản cũ. Kịch bản lời nói in ra `report/slide/`.
+nào. `--style v2` dựng lại bản tối giản cũ; `--style v4` là bản viết dễ hiểu, ghi chú đọc từ
+`report/slide/kich_ban_doc_tien_do_v4.md`. Kịch bản lời nói in ra `report/slide/`.
 
     .venv/Scripts/python.exe -m scripts.build_progress_slides
     powershell -File scripts/export_pptx.ps1 -Pptx report/slide_tien_do_gvhd_v3.pptx `
@@ -17,9 +18,11 @@ from pathlib import Path
 from types import ModuleType
 
 from scripts.midterm_slides import kit
-from scripts.thesis_slides import output, progress, progress_v3, ui
+from scripts.thesis_slides import output, progress, progress_v3, progress_v4, ui
 
-STYLES: dict[str, ModuleType] = {"v2": progress, "v3": progress_v3}
+STYLES: dict[str, ModuleType] = {"v2": progress, "v3": progress_v3, "v4": progress_v4}
+# Bộ có kịch bản đọc viết tay làm nguồn ghi chú: không sinh lại tệp kịch bản từ ghi chú.
+HAND_SCRIPT = {"v4"}
 DEFAULT_STYLE = "v3"
 
 
@@ -47,6 +50,9 @@ def main() -> None:
     pptx, script = default_paths(args.style)
     pptx, script = args.output or pptx, args.script or script
     build(pptx, args.style)
+    if args.style in HAND_SCRIPT:
+        print(f"Đã ghi {pptx} (ghi chú lấy từ {STYLES[args.style].SCRIPT})")
+        return
     output.write_script(pptx, script, heading="Kịch bản báo cáo tiến độ cho GVHD",
                         builder="scripts.build_progress_slides")
     print(f"Đã ghi {pptx} và {script}")

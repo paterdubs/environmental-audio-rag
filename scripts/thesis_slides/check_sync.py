@@ -1,0 +1,151 @@
+"""Kiểm bộ slide GVHD v4 và kịch bản đọc của nó có nói cùng một điều.
+
+Năm luật, đọc từ tệp .pptx đã dựng và tệp kịch bản .md:
+
+1. Kịch bản có đúng một mục "## Slide N" cho mỗi slide 1..N.
+2. Mọi số hiện trên slide N (chữ, bảng, nhãn biểu đồ; trừ bìa và chân trang) có trong phần được
+   nói của mục "Slide N" (không tính dòng "Chỉ vào"), để người đọc không bỏ qua số nào đang chiếu.
+3. Thuật ngữ có cặp (`glossary.PAIRED`): slide nào có chữ tiếng Việt thì có cả tên tiếng Anh.
+4. Không dùng chữ viết tắt khó hiểu đã bỏ (`BANNED`) trên slide hay trong kịch bản.
+5. Bảng thuật ngữ trong kịch bản trùng `glossary.markdown_table()`, và mọi số trong kịch bản (kể
+   cả phần hỏi đáp không vào ghi chú) có trong bản gọn, theo luật của `check_numbers`.
+
+    .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_tien_do_gvhd_v4.pptx
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+from collections.abc import Iterable
+from pathlib import Path
+
+from pptx import Presentation
+
+from scripts.thesis_slides import check_numbers, glossary
+from scripts.thesis_slides.progress_v4 import SCRIPT, script_sections
+
+# Số cần đọc: thập phân, nghìn, phần trăm, phân số, số nguyên từ 10 trở lên. Không tính số dính
+# chữ cái (SED v1, nDCG@10, PSDS-1), số hiệu hình (Hình 4.3), quy chuẩn (QCVN 26:2025) và ngày
+# tháng (14/10, 08–14/10, 27/11–03/12).
+NUMBER = re.compile(r"(?<![\w@.,:/])[+−-]?\d+(?:[.,]\d+)*(?![\w@:]|[.,/]\d)")
+DATE = re.compile(r"(?<![\d,.])\d{1,2}(?:–\d{1,2})?/(\d{1,2})(?![\d.,])")
+FIGURE_REF = re.compile(r"(?:Hình|Bảng) \d+\.\d+")
+BANNED = ("KTC", "OOF")
+
+
+def slide_texts(path: Path) -> dict[int, str]:
+    """Chữ hiện trên từng slide (không gồm ghi chú, chân trang); slide 1 là bìa mẫu, bỏ qua."""
+    texts: dict[int, list[str]] = {}
+    for index, text in check_numbers.slide_texts(path):
+        texts.setdefault(index, []).append(text)
+    notes = {index: slide.notes_slide.notes_text_frame.text
+             for index, slide in enumerate(Presentation(str(path)).slides, start=1)
+             if slide.has_notes_slide}
+    shown: dict[int, str] = {}
+    for index, parts in texts.items():
+        if index == 1:
+            continue
+        note = notes.get(index)
+        shown[index] = "\n".join(p for p in parts if p != note)
+    return shown
+
+
+def numbers(text: str) -> set[str]:
+    """Các số cần có trong lời đọc, viết không dấu (+0,1159 → 0,1159)."""
+    text = FIGURE_REF.sub(" ", text)
+    text = DATE.sub(lambda m: " " if int(m.group(1)) <= 12 else m.group(), text)
+    text = re.sub(r"(?<=\d)/(?=\d)", " / ", text)
+    found = set()
+    for match in NUMBER.finditer(text):
+        token = match.group().lstrip("+−-")
+        if "," in token or "." in token or int(token) >= 10:
+            found.add(token)
+    return found
+
+
+def _said(token: str, script: str) -> bool:
+    return re.search(r"(?<![\d,.])" + re.escape(token) + r"(?![\d]|[.,]\d)", script) is not None
+
+
+def spoken(section: str) -> str:
+    """Phần được nói của một mục: bỏ dòng chỉ dẫn "Chỉ vào", vì dòng đó không đọc thành tiếng."""
+    return "\n".join(line for line in section.splitlines()
+                     if not line.lstrip("*_ ").startswith("Chỉ vào"))
+
+
+def missing_numbers(shown: dict[int, str], sections: dict[int, str]) -> list[str]:
+    found = []
+    for index, text in sorted(shown.items()):
+        script = spoken(sections.get(index, ""))
+        found += [f"slide {index}: số {token} không có trong lời đọc"
+                  for token in sorted(numbers(text)) if not _said(token, script)]
+    return found
+
+
+def unpaired_terms(shown: dict[int, str]) -> list[str]:
+    found = []
+    for index, text in sorted(shown.items()):
+        lower = text.lower()
+        found += [f"slide {index}: có “{term.vi}” nhưng thiếu “{term.en}”"
+                  for term in glossary.PAIRED
+                  if term.vi.lower() in lower and term.en.lower() not in lower]
+    return found
+
+
+def banned_words(named_texts: Iterable[tuple[str, str]]) -> list[str]:
+    return [f"{name}: dùng chữ viết tắt {word}" for name, text in named_texts
+            for word in BANNED if re.search(rf"\b{word}\b", text)]
+
+
+def unsourced_script_numbers(script: str, reference: str) -> list[str]:
+    found = []
+    for line in script.splitlines():
+        for token, shown in check_numbers.tokens(line):
+            if token in check_numbers.EXTERNAL:
+                continue
+            if "/" in token:
+                ok = check_numbers._fraction_present(*token.split("/"), reference)
+            elif token.endswith("%"):
+                number = token[:-1]
+                ok = re.search(rf"(?<![\d,]){re.escape(number)}(?:–\d+)?%|–{re.escape(number)}%",
+                               reference) is not None
+            else:
+                ok = check_numbers._present(token, reference)
+            if not ok:
+                found.append(f"kịch bản: số {shown} không có trong bản gọn")
+    return sorted(set(found))
+
+
+def problems(pptx: Path, script_path: Path = SCRIPT, reference: str | None = None) -> list[str]:
+    script = script_path.read_text(encoding="utf-8")
+    sections = script_sections(script_path)
+    count = len(Presentation(str(pptx)).slides)
+    found: list[str] = []
+    if sorted(sections) != list(range(1, count + 1)):
+        found.append(f"kịch bản có mục {sorted(sections)}, bộ slide có {count} slide")
+    shown = slide_texts(pptx)
+    found += missing_numbers(shown, sections)
+    found += unpaired_terms(shown)
+    found += banned_words([*((f"slide {i}", t) for i, t in shown.items()), ("kịch bản", script)])
+    if glossary.markdown_table() not in script:
+        found.append("kịch bản: bảng thuật ngữ khác glossary.markdown_table()")
+    found += unsourced_script_numbers(script, check_numbers.corpus() if reference is None
+                                      else reference)
+    return found
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("pptx", type=Path)
+    parser.add_argument("--script", type=Path, default=SCRIPT)
+    args = parser.parse_args()
+    found = problems(args.pptx, args.script)
+    print(f"{args.pptx.name} ↔ {args.script.name}: {len(found)} lệch")
+    for line in found:
+        print("  " + line)
+    raise SystemExit(1 if found else 0)
+
+
+if __name__ == "__main__":
+    main()

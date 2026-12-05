@@ -21,12 +21,15 @@ from scripts.thesis_slides import (  # noqa: E402
     big,
     check_numbers,
     check_style,
+    check_sync,
     defense,
     defense_v3,
     figures,
+    glossary,
     mid,
     progress,
     progress_v3,
+    progress_v4,
     ui,
 )
 
@@ -198,3 +201,56 @@ def _assert_clean_deck(path: Path, expected: int) -> None:
         assert slide.has_notes_slide and slide.notes_slide.notes_text_frame.text.strip(), index
     if SOURCES_READY:
         assert check_numbers.missing(path, check_numbers.corpus()) == []
+
+
+@pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),
+                    reason="cần DOCX nguồn và hình sinh sẵn")
+def test_progress_v4_deck_matches_reading_script(tmp_path: Path):
+    path = tmp_path / "slide_tien_do_gvhd_v4.pptx"
+    build_progress_slides.build(path, "v4")
+
+    _assert_clean_deck(path, progress_v4.TOTAL)
+    assert check_style.problems(path, progress_v4.TEXT_SLIDES, check_style.limits_for(path)) == []
+    assert check_sync.problems(path) == []
+    notes = Presentation(str(path)).slides[9].notes_slide.notes_text_frame.text
+    assert "Nếu thầy hỏi" in notes and "**" not in notes
+
+
+@pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),
+                    reason="cần DOCX nguồn và hình sinh sẵn")
+def test_sync_reports_number_missing_from_script(tmp_path: Path):
+    path = tmp_path / "slide_tien_do_gvhd_v4.pptx"
+    build_progress_slides.build(path, "v4")
+    script = tmp_path / "script.md"
+    text = progress_v4.SCRIPT.read_text(encoding="utf-8")
+    # Bỏ số 1,5 (chỉ xuất hiện một lần trong mục slide 8) khỏi lời đọc.
+    script.write_text(text.replace("khoảng **1,5 giây**", "khoảng hơn một giây"), encoding="utf-8")
+
+    found = check_sync.problems(path, script, reference=check_numbers.corpus())
+
+    assert found == ["slide 8: số 1,5 không có trong lời đọc"]
+
+
+def test_sync_reads_numbers_without_dates_or_names():
+    text = ("SED v1 · nDCG@10 · PSDS-1 · 14/10 · 08–14/10 · 27/11–03/12 · Hình 4.3 · "
+            "QCVN 26:2025 · 592 / 3.294 · 32/97 · +0,1159 · −1,5 s · 7 cách · 29–57%")
+    assert check_sync.numbers(text) == {"592", "3.294", "32", "97", "0,1159", "1,5", "29", "57"}
+
+
+def test_sync_reports_term_without_english():
+    shown = {4: "Độ phủ sự kiện của hệ cơ sở", 5: "độ phủ sự kiện (event coverage)"}
+    assert check_sync.unpaired_terms(shown) == [
+        "slide 4: có “độ phủ sự kiện” nhưng thiếu “event coverage”"]
+
+
+def test_glossary_terms_are_unique_and_slide_table_fits():
+    names = [term.vi for term in glossary.TERMS]
+    assert len(names) == len(set(names))
+    assert len(glossary.SLIDE_TERMS) <= 14
+    assert all(term.vi in glossary.markdown_table() for term in glossary.TERMS)
+
+
+def test_script_sections_cover_every_v4_slide():
+    sections = progress_v4.script_sections()
+    assert sorted(sections) == list(range(1, progress_v4.TOTAL + 1))
+    assert all("Nếu thầy hỏi" in body for number, body in sections.items() if number > 1)
