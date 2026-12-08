@@ -1,0 +1,308 @@
+{
+  "figures": {
+    "n01_s0009_problem.png": {
+      "duration_s": 125.44,
+      "classes": [
+        "birds",
+        "thunder_fireworks_gunshot",
+        "jet_aircrafts",
+        "vehicle_pass_by"
+      ],
+      "n_events": 6,
+      "events": [
+        [
+          "birds",
+          0.0,
+          124.91
+        ],
+        [
+          "thunder_fireworks_gunshot",
+          0.85,
+          10.72
+        ],
+        [
+          "jet_aircrafts",
+          23.55,
+          35.24
+        ],
+        [
+          "vehicle_pass_by",
+          37.98,
+          61.89
+        ],
+        [
+          "thunder_fireworks_gunshot",
+          74.8,
+          100.46
+        ],
+        [
+          "thunder_fireworks_gunshot",
+          107.68,
+          122.4
+        ]
+      ]
+    },
+    "n02_metric_concept.png": {
+      "verdicts": [
+        {
+          "name": "A",
+          "note": "lệch đầu 0,15 s, lệch cuối 0,4 s",
+          "spans": [
+            [
+              2.15,
+              8.4
+            ]
+          ],
+          "event_match": true,
+          "covered": true
+        },
+        {
+          "name": "B",
+          "note": "đầu lệch 0,7 s",
+          "spans": [
+            [
+              2.7,
+              8.1
+            ]
+          ],
+          "event_match": false,
+          "covered": true
+        },
+        {
+          "name": "C",
+          "note": "bị cắt thành hai hộp",
+          "spans": [
+            [
+              2.1,
+              3.0
+            ],
+            [
+              5.0,
+              8.0
+            ]
+          ],
+          "event_match": false,
+          "covered": true
+        },
+        {
+          "name": "D",
+          "note": "không dự đoán",
+          "spans": [],
+          "event_match": false,
+          "covered": false
+        }
+      ]
+    },
+    "n03_duplicate_pair.png": {
+      "duration_s": 35.008,
+      "max_abs_diff": 0.0,
+      "same_sha256": true
+    },
+    "n04_temporal_predicates.png": {
+      "holds": [
+        {
+          "name": "before",
+          "holds": [
+            "before"
+          ]
+        },
+        {
+          "name": "after",
+          "holds": [
+            "after"
+          ]
+        },
+        {
+          "name": "overlaps",
+          "holds": [
+            "overlaps"
+          ]
+        },
+        {
+          "name": "within",
+          "holds": [
+            "overlaps",
+            "within"
+          ]
+        }
+      ]
+    },
+    "n05_backfill_slots.png": {
+      "rows": [
+        [
+          "Kết hợp",
+          [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        ],
+        [
+          "Chỉ ngữ nghĩa",
+          [
+            "B",
+            "E",
+            "A",
+            "F",
+            "G",
+            "H",
+            "C",
+            "I",
+            "J",
+            "K"
+          ]
+        ],
+        [
+          "Bổ sung",
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ]
+        ]
+      ]
+    },
+    "n06_project_history.png": {
+      "generations": [
+        {
+          "name": "SED v1",
+          "micro": 0.09448818897637795,
+          "lower": 0.06386415166137276,
+          "upper": 0.12575447320949734,
+          "macro": 0.0924440419373591
+        },
+        {
+          "name": "SED v2",
+          "micro": 0.14995640802092416,
+          "lower": 0.11189408811873054,
+          "upper": 0.19090952053617458,
+          "macro": 0.13892723746734367
+        },
+        {
+          "name": "Hệ mốc",
+          "micro": 0.1642512077294686,
+          "lower": 0.1102698530945499,
+          "upper": 0.22424874611266796,
+          "macro": 0.12060188619454669
+        },
+        {
+          "name": "Hệ cơ sở",
+          "micro": 0.18064516129032257,
+          "lower": 0.1261071231619777,
+          "upper": 0.23843247398297066,
+          "macro": 0.13659283156040392
+        },
+        {
+          "name": "LBR chính",
+          "micro": 0.29649595687331537,
+          "lower": 0.22927525227784853,
+          "upper": 0.36025632053188694,
+          "macro": 0.2356214895797802
+        }
+      ],
+      "runs": [
+        {
+          "label": "22–25/09",
+          "training": 24,
+          "other": 4
+        },
+        {
+          "label": "26/09",
+          "training": 9,
+          "other": 4
+        },
+        {
+          "label": "27/09–02/10",
+          "training": 27,
+          "other": 16
+        },
+        {
+          "label": "08–14/10",
+          "training": 31,
+          "other": 48
+        },
+        {
+          "label": "07–10/11",
+          "training": 22,
+          "other": 33
+        }
+      ],
+      "human_micro_f1": 0.5785123966942148
+    },
+    "n07_coverage_chain.png": {
+      "systems": [
+        "Hệ cơ sở",
+        "LBR chính",
+        "LBR ứng dụng"
+      ],
+      "panels": [
+        {
+          "title": "F1 theo sự kiện\n(micro)",
+          "decimals": 4,
+          "values": [
+            0.18064516129032257,
+            0.29649595687331537,
+            0.22869318181818182
+          ]
+        },
+        {
+          "title": "Độ phủ\nsự kiện",
+          "decimals": 4,
+          "values": [
+            0.5351351351351351,
+            0.5108108108108108,
+            0.8202702702702702
+          ]
+        },
+        {
+          "title": "nDCG@10\n(chế độ kết hợp)",
+          "decimals": 3,
+          "values": [
+            0.3833842501494071,
+            0.40360291953342864,
+            0.6700280857556261
+          ]
+        },
+        {
+          "title": "Câu truy vấn trả lời\nđược (trên 97 câu)",
+          "decimals": 0,
+          "values": [
+            58.0,
+            62.0,
+            95.0
+          ]
+        }
+      ]
+    }
+  },
+  "illustrations": [
+    "n02_metric_concept.png",
+    "n04_temporal_predicates.png",
+    "n05_backfill_slots.png"
+  ],
+  "sources": {
+    "data/annotations/datased_polyphonic_events.csv": "a9320b34b203f1b12d0764bf1a2ad06aa09f2d9addd7611a7ab4d6de065512ff",
+    "data/raw/datased/extracted/DataSED - DataSED - Dataset for Sound Event Detection of environmental noise/SED_wav/S-0009.wav": "4b64fc19b3b6d4f0e8b96ff4dfafc06ec9057027c8bbc8dcea4669aa853d26d7",
+    "data/raw/datased/extracted/DataSED - DataSED - Dataset for Sound Event Detection of environmental noise/SED_wav/S-0233.wav": "8af42e3f5501357eb146bbebf2cca4046b32298aed2984ec09aaeb2501ef2c5b",
+    "data/raw/datasec/extracted/DATASEC/Sirens and alarms/Sirens/Sirens-0046.wav": "8af42e3f5501357eb146bbebf2cca4046b32298aed2984ec09aaeb2501ef2c5b",
+    "data/splits/datased_polyphonic.csv": "d2924a5e45c2b271bd0c34d21af546317c4e12a1ab14964330672c1b7ec8d4f5",
+    "data/manifests/exclusions.csv": "67e17709d52aac3d9efa0c4936f78f4f76c11bf8afd35060ce7314d883d5f2af",
+    "docs/measurements/s13_test_20261018.json": "5836130dd5b17a865f6391cb21a79aca8ebb859f65a80091bc58fbf62346a451",
+    "docs/measurements/final_numbers_20261110.json": "312992570e216b22b0b8d78f13337013b63fff0d22b970da2787595e4920aa7a",
+    "docs/measurements/calibration_20261123.json": "232560d260324518f238ad5760bc92979978d1852ba0cc0556f3327877bb69df",
+    "docs/measurements/run_registry_20261123.json": "699381400df5fc9db6ec189f1c1b265be0b43c14c4565734a903ea5674bfbcf4"
+  },
+  "style": "scripts/gon_chart_style.py",
+  "git": {
+    "revision": "f713da9348ee24e96a4209be74363d828c4d554f",
+    "dirty": false
+  }
+}
