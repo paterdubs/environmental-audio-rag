@@ -462,6 +462,11 @@ def build_per_class(run_dir: Path, revision: str) -> str:
     )
 
 
+def _selected(name: str, wanted: set[str] | None) -> bool:
+    """Bảng ``name`` có được ghi không; ``wanted`` rỗng (None) nghĩa là ghi mọi bảng."""
+    return wanted is None or name in wanted
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--final-numbers", type=Path, required=True)
@@ -477,7 +482,12 @@ def main() -> None:
     parser.add_argument("--run-registry", type=Path, help="run_registry_*.json")
     parser.add_argument("--run-dir", type=Path, help="run B0 final test (bảng theo lớp)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--only", nargs="+", metavar="TỆP",
+        help="chỉ ghi các bảng này (vd f12_workload.md), để dựng bảng cho một bản báo cáo khác",
+    )
     args = parser.parse_args()
+    wanted = set(args.only) if args.only else None
     source = args.final_numbers.resolve()
     data = json.loads(source.read_text(encoding="utf-8"))
     revision = git_state(ROOT)["revision"]
@@ -491,12 +501,14 @@ def main() -> None:
     }
     args.output.mkdir(parents=True, exist_ok=True)
     for name, builder in builders.items():
+        if not _selected(name, wanted):
+            continue
         text = builder(data, revision, source).replace(
             "scripts.build_thesis_tables", "scripts.build_final_tables"
         )
         (args.output / name).write_text(text, encoding="utf-8", newline="\n")
         print(f"Đã ghi {args.output / name}")
-    if args.run_dir is not None:
+    if args.run_dir is not None and _selected("f09_per_class.md", wanted):
         text = build_per_class(args.run_dir.resolve(), revision).replace(
             "scripts.build_thesis_tables", "scripts.build_final_tables"
         )
@@ -516,7 +528,7 @@ def main() -> None:
         ("f14_run_registry.md", build_run_registry, args.run_registry),
     )
     for name, builder, path in extra:
-        if path is None:
+        if path is None or not _selected(name, wanted):
             continue
         source = path.resolve()
         text = builder(json.loads(source.read_text(encoding="utf-8")), revision, source).replace(

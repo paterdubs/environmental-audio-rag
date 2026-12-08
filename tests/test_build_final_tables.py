@@ -143,3 +143,11 @@ def test_run_registry_table_lists_tasks_and_a_total_row():
     text = bft.build_run_registry(data, "abcdef0", ROOT / "docs" / "measurements" / "r.json")
     assert "| Huấn luyện SED | 3 | 2 | 1 | 1 | 22/09 – 08/11 |" in text
     assert "| Tổng | 5 | 4 | 1 | — | — |" in text
+
+
+def test_only_option_selects_named_tables():
+    from scripts.build_final_tables import _selected
+
+    assert _selected("f12_workload.md", None)
+    assert _selected("f12_workload.md", {"f12_workload.md"})
+    assert not _selected("f01_sed.md", {"f12_workload.md"})

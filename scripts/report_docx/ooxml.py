@@ -204,7 +204,9 @@ def _column_widths(rows: list[list[str]]) -> list[int]:
 
 
 def transform_table(xml: str, percents: list[float] | None = None,
-                    header_fill: str = "E7E6E6") -> str:
+                    header_fill: str = "E7E6E6", splittable: bool = False) -> str:
+    """Định dạng một bảng. ``splittable``: không giữ các hàng dính nhau, để bảng cao gần một
+    trang được ngắt sang trang sau thay vì đẩy cả bảng đi và để lại tiêu đề bảng một mình."""
     rows_xml = re.findall(r"<w:tr>.*?</w:tr>|<w:tr .*?</w:tr>", xml, re.S)
     rows = [
         [text_of(cell) for cell in re.findall(r"<w:tc>.*?</w:tc>", row, re.S)] for row in rows_xml
@@ -254,7 +256,11 @@ def transform_table(xml: str, percents: list[float] | None = None,
             fill = header_fill if header else ("D9D9D9" if used else "")
             shade = f'<w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>' if fill else ""
             # Bảng ngắn: giữ mọi hàng cùng trang với hàng sau (và với tiêu đề bảng ở trên).
-            keep = "<w:keepNext/>" if len(rows_xml) <= KEEP_TABLE_ROWS else ""
+            keep = (
+                "<w:keepNext/>"
+                if len(rows_xml) <= KEEP_TABLE_ROWS and not (splittable and not header)
+                else ""
+            )
             new_cells.append(
                 f'<w:tc><w:tcPr><w:tcW w:w="{widths[col]}" w:type="dxa"/>{shade}'
                 f'<w:vAlign w:val="center"/></w:tcPr>'
@@ -272,11 +278,13 @@ def transform_body(body: str, registry: Registry, handlers: dict[str, Callable[[
     """Áp mọi biến đổi lên dãy phần tử thân bài theo thứ tự."""
     out: list[str] = []
     percents: list[float] | None = None
+    splittable = False
     for element in top_level_elements(body):
         if element.startswith("<w:tbl"):
             out.append(transform_table(replace_inline_refs(element, registry), percents,
-                                       header_fill))
+                                       header_fill, splittable))
             percents = None
+            splittable = False
             continue
         text = text_of(element).strip()
         eqno = _EQNO_ONLY.match(text)
@@ -288,6 +296,9 @@ def transform_body(body: str, registry: Registry, handlers: dict[str, Callable[[
             name, argument = marker.group(1), marker.group(2) or ""
             if name == "COLWIDTHS":
                 percents = [float(v) for v in argument.split(",")]
+                continue
+            if name == "SPLITTABLE":  # bảng kế tiếp được phép ngắt trang
+                splittable = True
                 continue
             if name == "CAP":
                 kind, rest = argument.split(":", 1)

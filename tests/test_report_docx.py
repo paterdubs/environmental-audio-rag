@@ -245,6 +245,26 @@ def test_seventeen_row_table_stays_on_one_page():
     assert keep_with_next(out).count("<w:keepNext/>") == 17
 
 
+def test_splittable_table_keeps_only_header_with_first_row():
+    out = transform_table(_table_with_rows(17), splittable=True)
+    assert out.count("<w:keepNext/>") == 1
+    first_row_end = out.find("</w:tr>")
+    assert out.find("<w:keepNext/>") < first_row_end
+    assert out.count("<w:cantSplit/>") == 17
+
+
+def test_splittable_marker_applies_to_next_table_only():
+    from scripts.report_docx.ooxml import transform_body
+
+    marker = "<w:p><w:r><w:t>@@SPLITTABLE@@</w:t></w:r></w:p>"
+    body = marker + _table_with_rows(5) + _table_with_rows(5)
+    out = transform_body(body, Registry(), {})
+    first, second = out.split("</w:tbl>")[:2]
+    assert "@@SPLITTABLE@@" not in out
+    assert first.count("<w:keepNext/>") == 1
+    assert second.count("<w:keepNext/>") == 5
+
+
 def test_caption_before_source_note_gets_keep_next_once():
     caption = '<w:p><w:pPr><w:pStyle w:val="Caption"/></w:pPr><w:r><w:t>H</w:t></w:r></w:p>'
     kept = keep_with_next(caption)
