@@ -1,4 +1,4 @@
-"""Dựng báo cáo khóa luận giữa kỳ (DOCX) từ `report/src/` theo mẫu khoa.
+"""Dựng báo cáo khóa luận (DOCX) từ nguồn Markdown theo mẫu khoa; mặc định bản nộp v2.
 
 Chỉ đọc nguồn Markdown, bảng/hình đã sinh từ artifact và bibliography; không chạy suy luận hay
 đánh giá nào.
@@ -25,10 +25,10 @@ from scripts.report_docx.ooxml import transform_body
 from scripts.report_docx.package import FrontInfo, assemble, marker_handlers
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "report" / "src"
+SOURCE = ROOT / "report" / "gon2_src"
 TEMPLATE = ROOT / "report" / "Mau bao cao KLTN_DS.docx"
-BIBLIOGRAPHY = ROOT / "docs" / "thesis" / "bibliography.bib"
-OUTPUT = ROOT / "report" / "Bao_cao_KLTN_giua_ky_environmental_audio_rag.docx"
+BIBLIOGRAPHY = SOURCE / "bibliography.bib"
+OUTPUT = ROOT / "report" / "Khoa_luan_environmental_audio_rag_ban_gon_v2.docx"
 BUILD = ROOT / "report" / "build"
 
 
@@ -56,7 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument(
-        "--source", type=Path, default=SOURCE, help="thư mục nguồn (mặc định report/src)"
+        "--source", type=Path, default=SOURCE, help="thư mục nguồn (mặc định report/gon2_src)"
     )
     parser.add_argument(
         "--build-dir", type=Path, default=BUILD, help="thư mục dựng trung gian"
@@ -65,7 +65,7 @@ def parse_args() -> argparse.Namespace:
         "--bibliography",
         type=Path,
         default=BIBLIOGRAPHY,
-        help="tệp BibTeX (mặc định docs/thesis/bibliography.bib)",
+        help="tệp BibTeX (mặc định report/gon2_src/bibliography.bib)",
     )
     return parser.parse_args()
 

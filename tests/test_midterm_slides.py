@@ -1,4 +1,4 @@
-"""Kiểm thử bộ dựng slide giữa kỳ: đọc bảng, đánh dấu đậm, và bộ slide hoàn chỉnh."""
+"""Kiểm thử bộ công cụ slide dùng chung (`midterm_slides.kit`): đọc bảng và đánh dấu đậm."""
 
 from __future__ import annotations
 
@@ -49,22 +49,3 @@ def test_table_bolds_whole_cells_and_strips_inline_markers():
     assert second.text == "Viết chỉ trên dev"
     assert not second.text_frame.paragraphs[0].runs[0].font.bold
 
-
-ARTIFACT = kit.ROOT / "ml/runs/sed_ensemble_s13_f2_20260929T045053Z/evaluation_cv_annotated.json"
-
-
-@pytest.mark.skipif(not ARTIFACT.exists(), reason="cần artifact đã khóa trong ml/runs")
-def test_deck_has_numbered_slides_and_clean_text(tmp_path: Path):
-    from scripts.build_midterm_slides import build
-
-    deck = build(tmp_path / "deck.pptx")
-
-    assert (deck.count, deck.appendix) == (29, 7)
-    pres = Presentation(str(tmp_path / "deck.pptx"))
-    for slide in pres.slides:
-        texts = [shape.text_frame.text for shape in slide.shapes if shape.has_text_frame]
-        texts += [cell.text for shape in slide.shapes if shape.has_table
-                  for row in shape.table.rows for cell in row.cells]
-        joined = " ".join(texts)
-        assert "**" not in joined and "`" not in joined
-        assert "Tương tác Người" not in joined

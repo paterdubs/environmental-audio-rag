@@ -1,7 +1,7 @@
 """Kiểm tra cấu trúc tệp DOCX báo cáo theo quy cách mẫu khoa (L3, bản chính thức giai đoạn F).
 
 Chỉ đọc tệp DOCX, PDF cùng tên (nếu có) và nguồn Markdown; in kết quả dạng Markdown. Mặc định
-kiểm bản chính thức; truyền `--docx` để kiểm bản giữa kỳ.
+kiểm bản nộp v2; truyền `--docx` và `--source` để kiểm bản khác.
 
     .venv/Scripts/python.exe -m scripts.check_midterm_docx
 """
@@ -17,8 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCX = ROOT / "report" / "Khoa_luan_environmental_audio_rag.docx"
-SOURCE = ROOT / "report" / "final_src"
+DOCX = ROOT / "report" / "Khoa_luan_environmental_audio_rag_ban_gon_v2.docx"
+SOURCE = ROOT / "report" / "gon2_src"
 # Ràng buộc dự án: không khẳng định "lần đầu", kể cả trong câu phủ định.
 BANNED_WORDS = re.compile(r"lần đầu|\bfirsts?\b", re.I)
 # Mẫu ¶29/¶39: Abstract và Tóm tắt mỗi bản trình bày trong một trang A4.
