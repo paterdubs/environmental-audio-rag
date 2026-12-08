@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 08/12/2026 — Bản gọn v2 (bản sao, 111 trang).** Người dùng duyệt kế hoạch viết lại bản gọn thành bản sao: gọn còn hơn 100 trang, dễ đọc, ít in đậm, giữ định dạng, thêm hình, kiểm chi tiết. Nguồn `report/gon2_src/` → `report/Khoa_luan_environmental_audio_rag_ban_gon_v2.{docx,pdf}` (134 → 111 trang; bản gốc và `gon_src` giữ nguyên). Bảy hình mới `report/gon2_figures/` (`scripts.build_gon2_figures`, sinh lại trên cây sạch trùng từng byte), bảng khối lượng riêng `report/gon2_tables/` (`build_final_tables --only`), marker `@@SPLITTABLE@@` cho bảng dài ở phụ lục ngắt trang. Số mục Chương 3–6 giữ nguyên nên nhãn trên Hình tổng quan vẫn đúng. Một lượt kiểm chéo độc lập không thấy số sai, nhưng tìm 15 chỗ diễn đạt quá mức; đã sửa. Danh sách lỗi của bản gốc đã sửa và kết quả kiểm ở `report/kiem_tra_ban_gon_v2.md` (gồm Tóm tắt/Abstract bản gốc ghi 0,297 trong khi 0,29649… làm tròn là 0,296). Không train, không mở test. **Còn (người dùng):** đọc bản v2; quyết định có dùng v2 làm bản chính; slide x04 ghi lệch 0,7 s nhưng hình vẽ lệch 0,9 s.
+
 **Cập nhật 06/12/2026 (tiếp) — Kịch bản v4 có phần học.** Người dùng đọc kịch bản vẫn chưa nắm trước sau và lý do. Thêm vào `report/slide/kich_ban_doc_tien_do_v4.md`: phần "Học trước" (bài toán qua ví dụ, hai bộ dữ liệu, ba tập và dự đoán ngoài mẫu, bảng các cách chấm, các thế hệ SED, ba câu hỏi nghiên cứu, tám tuần theo nhân quả) và khung "Để hiểu" nền vàng ở đầu mỗi slide (khối Pandoc `custom-style="Study Note"`). Khung này không vào ghi chú PowerPoint, không tính là lời đọc trong `check_sync`, nhưng số trong đó vẫn phải có trong bản gọn. Sửa câu sai "hai cấu hình LBR dùng chung một bộ học, khác ngưỡng": theo ADR-0045 §11, bộ chấm lại của LBR ứng dụng học nhãn giao nhau. Bản Word/PDF 50 trang. Không train, không mở test, không số mới.
 
 **Cập nhật 06/12/2026 — Bộ GVHD v4 viết dễ hiểu, slide và kịch bản đọc đồng bộ.** Người dùng thấy bộ GVHD v3 và kịch bản đọc khó hiểu vì trộn thuật ngữ Việt–Anh không rõ; duyệt kế hoạch làm tệp mới, giữ v3. `scripts.build_progress_slides --style v4` → `report/slide_tien_do_gvhd_v4.{pptx,pdf}` (20 slide, thêm slide thuật ngữ); thuật ngữ ghi "tiếng Việt (English)" ở lần đầu mỗi slide, bảng thuật ngữ một nguồn ở `scripts/thesis_slides/glossary.py`. Kịch bản viết tay `report/slide/kich_ban_doc_tien_do_v4.md` là nguồn ghi chú người nói (mỗi slide có khung "Nếu thầy hỏi" không đọc, giải nghĩa khái niệm); bản Word/PDF bằng `scripts.thesis_slides.script_docx` + `update_docx_fields.ps1` (31 trang). Bộ kiểm mới `scripts.thesis_slides.check_sync`: mọi số trên slide có trong lời đọc của đúng slide đó (không tính dòng "Chỉ vào"), thuật ngữ có cặp tiếng Anh, không dùng KTC/OOF, bảng thuật ngữ trùng `glossary`, mọi số trong kịch bản có trong bản gọn. `check_style` nới giới hạn cho tệp `gvhd_v4` (26 tiếng/khung, 125/slide, slide thuật ngữ 260). Không train, không mở test, không số mới. **Còn (người dùng):** đọc thử theo kịch bản v4.
@@ -810,6 +812,11 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.build_system_overview     # Hình 1.1 + HTML tương tác (cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.build_operation_chain     # Hình 4.2 chuỗi phép tính (cần Node + Playwright)
 
+# ==== Bản gọn v2 (report/gon2_src; quy trình dựng ở report/kiem_tra_ban_gon_v2.md) ====
+.venv/Scripts/python.exe -m scripts.build_gon2_figures           # bảy hình mới của v2
+.venv/Scripts/python.exe -m scripts.set_docx_image_widths <docx> --width <ảnh>=<cm>
+.venv/Scripts/python.exe -m scripts.check_report_acronyms --source report/gon2_src
+
 # ==== Slide (mặc định bộ v3; --style v2 / v1 dựng lại bộ cũ) ====
 .venv/Scripts/python.exe -m scripts.thesis_slides.schematics      # hình minh họa x07–x09
 .venv/Scripts/python.exe -m scripts.build_progress_slides          # GVHD v3 (--style v2)
@@ -864,6 +871,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-08 — Bản gọn v2: viết gọn, hình mới, kiểm chi tiết
+
+Người dùng duyệt kế hoạch bảy yêu cầu. Rút gọn theo từng chương rồi đo trang sau mỗi lượt dựng; chỗ dư chủ yếu do hình lớn rơi xuống trang sau và các trang cuối chương chỉ còn vài dòng, nên sửa có chủ đích ở đó. Tự bắt: trang chỉ có tiêu đề bảng ở phụ lục (bảng ≤ 24 hàng bị giữ liền một khối), trang trắng sau mục lục (mục lục vừa khít trang), làm tròn 0,297 sai ở Tóm tắt; `report_workload --help` vô tình chạy đo trên cây bẩn (đã đo lại trên worktree sạch, junction tới dữ liệu được gỡ trước khi xóa worktree). Kiểm chéo độc lập (một tác tử): không số sai, 15 chỗ diễn đạt (ví dụ "nhánh C đi tiếp từ nhánh B", độ nhạy dung sai đo trên tập kiểm tra chứ không phải phát triển, độ phủ của hệ mốc chưa đo) — đã sửa và ghi vào nhật ký kiểm tra. check_midterm_docx 30/30, check_doc_claims 0 lỗi, viết tắt 0, 29/29 tài liệu được trích, pytest 1370 pass. Không train, không mở test.
 
 ### 2026-12-06 (tiếp) — Ghi chú học trong kịch bản v4
 
