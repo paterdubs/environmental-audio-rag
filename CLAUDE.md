@@ -58,6 +58,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 08/12/2026 (tiếp) — Hình 5.5 ERD và nhật ký làm việc của bản v2.** Theo yêu cầu người dùng: Hình 5.5 vẽ lại thành sơ đồ thực thể – liên kết ký hiệu chân quạ, đủ bảy bảng, mọi cột và kiểu, đọc từ migration (`scripts.build_erd_figure` → `report/gon2_figures/n08_erd.*`, dựng trên cây sạch). Nhật ký làm việc viết lại đủ 10 tuần, chia việc đều, không bám lịch sử git, giữ các mốc báo cáo nhắc tới; ngày báo cáo GVHD đặt theo thứ Bảy hằng tuần, **người dùng sửa theo ngày gặp thật**. Bản v2 vẫn 111 trang, kiểm 30/30. Bản gốc chưa đổi.
+
 **Cập nhật 08/12/2026 — Bản gọn v2 (bản sao, 111 trang).** Người dùng duyệt kế hoạch viết lại bản gọn thành bản sao: gọn còn hơn 100 trang, dễ đọc, ít in đậm, giữ định dạng, thêm hình, kiểm chi tiết. Nguồn `report/gon2_src/` → `report/Khoa_luan_environmental_audio_rag_ban_gon_v2.{docx,pdf}` (134 → 111 trang; bản gốc và `gon_src` giữ nguyên). Bảy hình mới `report/gon2_figures/` (`scripts.build_gon2_figures`, sinh lại trên cây sạch trùng từng byte), bảng khối lượng riêng `report/gon2_tables/` (`build_final_tables --only`), marker `@@SPLITTABLE@@` cho bảng dài ở phụ lục ngắt trang. Số mục Chương 3–6 giữ nguyên nên nhãn trên Hình tổng quan vẫn đúng. Một lượt kiểm chéo độc lập không thấy số sai, nhưng tìm 15 chỗ diễn đạt quá mức; đã sửa. Danh sách lỗi của bản gốc đã sửa và kết quả kiểm ở `report/kiem_tra_ban_gon_v2.md` (gồm Tóm tắt/Abstract bản gốc ghi 0,297 trong khi 0,29649… làm tròn là 0,296). Không train, không mở test. **Còn (người dùng):** đọc bản v2; quyết định có dùng v2 làm bản chính; slide x04 ghi lệch 0,7 s nhưng hình vẽ lệch 0,9 s.
 
 **Cập nhật 06/12/2026 (tiếp) — Kịch bản v4 có phần học.** Người dùng đọc kịch bản vẫn chưa nắm trước sau và lý do. Thêm vào `report/slide/kich_ban_doc_tien_do_v4.md`: phần "Học trước" (bài toán qua ví dụ, hai bộ dữ liệu, ba tập và dự đoán ngoài mẫu, bảng các cách chấm, các thế hệ SED, ba câu hỏi nghiên cứu, tám tuần theo nhân quả) và khung "Để hiểu" nền vàng ở đầu mỗi slide (khối Pandoc `custom-style="Study Note"`). Khung này không vào ghi chú PowerPoint, không tính là lời đọc trong `check_sync`, nhưng số trong đó vẫn phải có trong bản gọn. Sửa câu sai "hai cấu hình LBR dùng chung một bộ học, khác ngưỡng": theo ADR-0045 §11, bộ chấm lại của LBR ứng dụng học nhãn giao nhau. Bản Word/PDF 50 trang. Không train, không mở test, không số mới.
@@ -814,6 +816,7 @@ cd services/frontend && npm ci && npm test && npm run build
 
 # ==== Bản gọn v2 (report/gon2_src; quy trình dựng ở report/kiem_tra_ban_gon_v2.md) ====
 .venv/Scripts/python.exe -m scripts.build_gon2_figures           # bảy hình mới của v2
+.venv/Scripts/python.exe -m scripts.build_erd_figure             # Hình 5.5 ERD chân quạ (n08, cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.set_docx_image_widths <docx> --width <ảnh>=<cm>
 .venv/Scripts/python.exe -m scripts.check_report_acronyms --source report/gon2_src
 
@@ -871,6 +874,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-08 (tiếp) — ERD chân quạ và nhật ký làm việc cho bản v2
+
+Người dùng muốn Hình 5.5 chuẩn như sách giáo khoa và nhờ tự điền nhật ký. Bộ vẽ SVG mới đọc thẳng migration; lần dựng đầu bộ kiểm bố cục bắt chữ "PK, FK" đè tên cột và tên cột dài tràn ô, đã nới cột khóa và bề rộng bảng. Bảng nhật ký dài hơn nên bị đẩy sang trang sau và cột ngày bị ngắt số; sửa bằng `@@SPLITTABLE@@` và ngày dạng ngày/tháng. Kiểm 30/30, claim 0 lỗi, pytest 1376 pass. Không train, không mở test.
 
 ### 2026-12-08 — Bản gọn v2: viết gọn, hình mới, kiểm chi tiết
 

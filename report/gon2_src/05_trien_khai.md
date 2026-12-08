@@ -71,13 +71,13 @@ Luồng thứ hai là hỏi đáp (⟪fig:queryflow⟫). API gửi câu hỏi ch
 
 ## Kho sự kiện
 
-⟪fig:erd⟫ là sơ đồ bảng của kho, vẽ trực tiếp từ tệp tạo cơ sở dữ liệu. Kho có bảy bảng; xóa một bản ghi thì sự kiện, mô tả và tài liệu của nó bị xóa theo. Có ba quyết định thiết kế đáng nói. Bảng `caption_evidence` nối mỗi mô tả với các sự kiện làm căn cứ cho nó, nên yêu cầu "bám sát sự kiện" được thể hiện ngay ở tầng lưu trữ: một mô tả không có dòng bằng chứng nào bị coi là vi phạm. Bảng tài liệu truy hồi tách khỏi bảng mô tả, và mỗi vector ghi phiên bản mô hình nhúng, nên đổi mô hình nhúng không cần sinh lại mô tả. Bảng sự kiện có một cột cho biết sự kiện đến từ nhãn gốc hay từ dự đoán, nên cùng một kho phục vụ được cả đánh giá lẫn ứng dụng minh họa.
+⟪fig:erd⟫ là sơ đồ thực thể – liên kết của kho, vẽ trực tiếp từ tệp tạo cơ sở dữ liệu theo ký hiệu chân quạ: đầu có hai vạch nằm ở bảng cha (mỗi dòng con thuộc đúng một dòng cha), đầu chân quạ có vòng tròn nằm ở bảng con (một dòng cha có thể không có hoặc có nhiều dòng con). Kho có bảy bảng; sáu bảng nối về `recordings`, riêng `runs` đứng độc lập vì chỉ lưu hồ sơ các lần chạy. Xóa một bản ghi thì sự kiện, mô tả và tài liệu của nó bị xóa theo. Có ba quyết định thiết kế đáng nói. Bảng `caption_evidence` nối mỗi mô tả với các sự kiện làm căn cứ cho nó, nên yêu cầu "bám sát sự kiện" được thể hiện ngay ở tầng lưu trữ: một mô tả không có dòng bằng chứng nào bị coi là vi phạm. Bảng tài liệu truy hồi tách khỏi bảng mô tả, và mỗi vector ghi phiên bản mô hình nhúng, nên đổi mô hình nhúng không cần sinh lại mô tả. Bảng sự kiện có một cột cho biết sự kiện đến từ nhãn gốc hay từ dự đoán, nên cùng một kho phục vụ được cả đánh giá lẫn ứng dụng minh họa.
 
-@@DIAGRAM:erd@@
+![](report/gon2_figures/n08_erd.png){width=15.5cm}
 
-@@CAP:fig:erd|Sơ đồ bảng của kho sự kiện (PostgreSQL 16 và pgvector)@@
+@@CAP:fig:erd|Sơ đồ thực thể – liên kết của kho sự kiện (PostgreSQL 16 và pgvector)@@
 
-@@NOTE:Nguồn: tệp tạo cơ sở dữ liệu db/migrations/001_event_store.sql; bảng có hơn chín cột chỉ hiện chín cột đầu.@@
+@@NOTE:Nguồn: tệp tạo cơ sở dữ liệu db/migrations/001_event_store.sql (đủ bảy bảng, mọi cột và kiểu dữ liệu).@@
 
 ## Giao diện người dùng
 

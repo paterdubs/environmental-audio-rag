@@ -1,0 +1,47 @@
+{
+  "git": {
+    "revision": "5efe9e870c36a01fd237937bc7add07b3afe00da",
+    "dirty": false
+  },
+  "dpi": 400,
+  "source": "db\\migrations\\001_event_store.sql",
+  "size_cm": [
+    15.5,
+    14.46
+  ],
+  "tables": {
+    "recordings": 11,
+    "events": 10,
+    "event_subclass_predictions": 5,
+    "captions": 7,
+    "caption_evidence": 3,
+    "retrieval_documents": 8,
+    "runs": 12
+  },
+  "links": [
+    [
+      "events",
+      "recordings"
+    ],
+    [
+      "event_subclass_predictions",
+      "events"
+    ],
+    [
+      "captions",
+      "recordings"
+    ],
+    [
+      "caption_evidence",
+      "captions"
+    ],
+    [
+      "caption_evidence",
+      "events"
+    ],
+    [
+      "retrieval_documents",
+      "recordings"
+    ]
+  ]
+}

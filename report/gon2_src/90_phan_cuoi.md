@@ -154,17 +154,19 @@ Mô hình Qwen3.5-9B nhắc đến ở Chương 4 là một thành phần của 
 
 **Ngày bắt đầu:** 22/09/2026
 
-@@COLWIDTHS:5,14,14,11,38,18@@
+@@SPLITTABLE@@
+
+@@COLWIDTHS:9,11,11,13,40,16@@
 
 | Tuần | Từ ngày | Đến ngày | Ngày báo cáo GVHD | Tóm tắt công việc đã thực hiện | Nhận xét của GVHD |
 |---|---|---|---|---|---|
-| 1 | 22/09/2026 | 28/09/2026 | 04/10/2026 | Kiểm tệp nén, kiểm kê, tìm bản trùng, khóa tập chia; mô hình phân loại DataSEC; SED ba nhánh và Câu hỏi nghiên cứu 1 với nhiều lần huấn luyện; chỉ số F1 theo sự kiện và PSDS; mô tả bám sát sự kiện (Câu hỏi nghiên cứu 2); kho sự kiện và truy hồi (Câu hỏi nghiên cứu 3); SED v2; dịch vụ suy luận, API, giao diện; bộ phân tích câu hỏi | |
-| 2 | 29/09/2026 | 03/10/2026 | 04/10/2026 | Vòng chọn hệ mốc và đo trên tập kiểm tra; Câu hỏi nghiên cứu 1 với SED v2; chạy lại Câu hỏi nghiên cứu 2, Câu hỏi nghiên cứu 3 trên hệ mốc; hoàn thiện ứng dụng minh họa, khóa artifact, tài liệu tái lập; báo cáo giữa kỳ | |
-| 3 | 04/10/2026 | 10/10/2026 | | Biên tập báo cáo giữa kỳ; lập kế hoạch tối ưu SED; sàng lọc trên tập phát triển: suy luận chồng lấn, sửa dữ liệu huấn luyện; chọn trên dự đoán ngoài mẫu vòng 1 | |
-| 4 | 11/10/2026 | 17/10/2026 | | Chọn trên dự đoán ngoài mẫu vòng 2; chọn hệ cơ sở theo luật ghi trước và đo trên tập kiểm tra (14/10) | |
-| 5 | 18/10/2026 | 24/10/2026 | |  | |
-| 6 | 25/10/2026 | 31/10/2026 | |  | |
-| 7 | 01/11/2026 | 07/11/2026 | |  | |
-| 8 | 08/11/2026 | 14/11/2026 | | Phục vụ hệ cơ sở; bốn hướng thử thêm (đều âm tính); LBR và đo trên tập kiểm tra; Câu hỏi nghiên cứu 2, Câu hỏi nghiên cứu 3 trên LBR; chẩn đoán PSDS; tra văn liệu | |
-| 9 | 15/11/2026 | 21/11/2026 | |  | |
-| 10 | 22/11/2026 | 28/11/2026 | | Rà soát trước khi nộp; sửa nội dung báo cáo; đo độ trễ ứng dụng minh họa; chụp lại ảnh giao diện; bản báo cáo tinh gọn; nộp ngày 28/11 (kế hoạch) | |
+| 1 | 22/09 | 28/09 | 26/09 | Tải và kiểm tệp nén DataSEC, DataSED; kiểm kê và đối chiếu hệ lớp; tìm bản trùng ba tầng, nghe duyệt 35 cặp nghi trùng giữa hai bộ, khóa tập chia; huấn luyện mô hình phân loại DataSEC; SED v1 ba nhánh A, B, C cho Câu hỏi nghiên cứu 1 | |
+| 2 | 29/09 | 03/10 | 04/10 | Cài F1 theo sự kiện, PSDS và bootstrap; mô tả bám sát sự kiện và bộ đo (Câu hỏi nghiên cứu 2); kho sự kiện và truy hồi (Câu hỏi nghiên cứu 3); SED v2; chọn hệ mốc trên tập phát triển, đo một lần trên tập kiểm tra (29/09); dịch vụ suy luận, API, giao diện; báo cáo giữa kỳ | |
+| 3 | 04/10 | 10/10 | 10/10 | Sửa báo cáo giữa kỳ theo góp ý; phân tích lỗi của hệ mốc (bỏ sót, lệch biên, lỗi dữ liệu huấn luyện); lập kế hoạch tối ưu SED; sàng lọc trên tập phát triển: suy luận chồng lấn, sửa dữ liệu huấn luyện, mô hình mới; chọn trên dự đoán ngoài mẫu vòng 1 | |
+| 4 | 11/10 | 17/10 | 17/10 | Chọn trên dự đoán ngoài mẫu vòng 2; chốt hệ cơ sở theo luật ghi trước, đo một lần trên tập kiểm tra (14/10); thử gán nhãn theo thời gian cho DataSEC bằng mô hình (không qua sàng lọc) | |
+| 5 | 18/10 | 24/10 | 24/10 | Phân tích kết quả hệ cơ sở theo lớp và theo loại lỗi; so với hệ mốc bằng bootstrap ghép cặp; tra văn liệu về SED nhiều nguồn và cách chấm theo sự kiện; viết Chương 2 và Chương 3 của báo cáo | |
+| 6 | 25/10 | 31/10 | 31/10 | Chuyển dịch vụ suy luận sang hệ cơ sở (suy luận chồng lấn, gộp năm mô hình); kiểm kết quả phục vụ khớp kết quả đã đo; thêm kiểm thử cho API và kho sự kiện; viết phần SED và hậu xử lý của Chương 4 | |
+| 7 | 01/11 | 07/11 | 07/11 | Thiết kế bốn hướng thử thêm (thêm lần huấn luyện, chưng cất tri thức, cửa sổ 20 s, tăng cường âm lượng và dải tần) và ghi trước luật chọn; chạy sàng lọc trên tập phát triển; viết Chương 5 | |
+| 8 | 08/11 | 14/11 | 14/11 | Đánh giá bốn hướng thử thêm (không hướng nào vượt hệ cơ sở); chẩn đoán lỗi ngoài mẫu, đề xuất LBR, ghi trước và đo một lần trên tập kiểm tra (10/11); chạy lại Câu hỏi nghiên cứu 2, 3 trên LBR; đo lại PSDS; tra văn liệu cho các đóng góp | |
+| 9 | 15/11 | 21/11 | 21/11 | Viết Chương 6 và Chương 7 từ số đã khóa; dựng bảng và hình bằng script; làm slide bảo vệ; đóng băng mô hình và kết quả (18/11); đọc chéo toàn bộ báo cáo | |
+| 10 | 22/11 | 28/11 | 28/11 | Rà soát trước khi nộp; thêm chế độ truy hồi bổ sung và mô tả gộp vào ứng dụng; đo độ trễ ứng dụng minh họa, chụp lại ảnh giao diện; viết bản báo cáo tinh gọn; hoàn thiện bản nộp | |

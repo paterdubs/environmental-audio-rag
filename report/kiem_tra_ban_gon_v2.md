@@ -9,7 +9,7 @@ giữ nguyên.
 - Bảng riêng của v2: `report/gon2_tables/` (hiện chỉ có bảng khối lượng).
 - Kết quả: `report/Khoa_luan_environmental_audio_rag_ban_gon_v2.{docx,pdf}`.
 
-Dựng lại:
+Dựng lại (hình n08 sinh trước bằng `.venv/Scripts/python.exe -m scripts.build_erd_figure`):
 
 ```bash
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon2_src \
@@ -35,6 +35,16 @@ Bảy hình mới (`report/gon2_figures/`): n01 bản ghi S-0009 (Hình 1.1), n0
 sự kiện, n03 cặp trùng S-0233/Sirens-0046, n04 bốn điều kiện thời gian, n05 chế độ bổ sung,
 n06 lịch sử dự án, n07 chuỗi độ phủ. Số trên n06, n07 đọc từ tệp kết quả đã khóa; hộp trong
 n02, n04, n05 được kiểm bằng chính hàm chấm, hàm điều kiện và hàm bổ sung của hệ thống.
+
+Hình 5.5 (sơ đồ thực thể – liên kết của kho sự kiện, `n08_erd`, thêm 08/12/2026) thay sơ đồ
+bằng shape Word: đủ bảy bảng, mọi cột và kiểu dữ liệu, khóa chính và khóa ngoại, liên kết theo
+ký hiệu chân quạ, đọc từ `db/migrations/001_event_store.sql` (`scripts.build_erd_figure`,
+`tests/test_erd_figure.py`).
+
+Nhật ký làm việc (cuối báo cáo) được viết lại theo yêu cầu người dùng ngày 08/12/2026: đủ 10
+tuần, chia việc đều hơn thay vì bám lịch sử git, giữ đúng các mốc báo cáo nhắc tới (đo trên tập
+kiểm tra 29/09, 14/10, 10/11; giữa kỳ 04/10; đóng băng 18/11). Ngày ghi dạng ngày/tháng, bảng
+được ngắt trang.
 
 Cấu trúc mục của Chương 3–6 giữ nguyên số mục, nên nhãn mục trên Hình 1.2 (tổng quan hệ thống)
 vẫn đúng: `section_numbers(report/gon2_src) == section_numbers(report/gon_src)`. Ba mục được
@@ -81,6 +91,8 @@ Mỗi dòng đối chiếu với mã hoặc tệp kết quả trước khi sửa
 
 ## Còn lại cho người dùng
 
+- Nhật ký: cột "Ngày báo cáo GVHD" đang ghi theo lịch thứ Bảy hằng tuần (tuần 2 là 04/10);
+  cần sửa theo ngày gặp thầy thật. Cột nhận xét để trống cho GVHD.
 - Bản gốc (bản chính) vẫn ghi 0,297 trong Tóm tắt và Abstract (xem bảng trên).
 - Slide: hình `x04` (`scripts/thesis_slides/figures.py`) ghi dự đoán B lệch 0,7 s, nhưng khoảng
   (2,9; 8,1) so với sự kiện (2,0; 8,0) lệch 0,9 s. Hình n02 của v2 dùng (2,7; 8,1), đúng 0,7 s.

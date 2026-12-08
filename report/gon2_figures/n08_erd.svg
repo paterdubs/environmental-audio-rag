@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="439.37pt" height="409.9pt" viewBox="0 0 439.37 409.9" font-family="'Times New Roman', Times, serif" role="img" aria-labelledby="t d">
+<title id="t">Sơ đồ thực thể – liên kết của kho sự kiện</title>
+<desc id="d">Bảy bảng của kho sự kiện PostgreSQL 16 và pgvector với đủ cột, kiểu, khóa chính, khóa ngoại; liên kết theo ký hiệu chân quạ.</desc>
+<defs>
+
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<path d="M309.37,66.52 L245.29,66.52 L245.29,144.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M300.37,66.52 L309.37,62.32 M300.37,66.52 L309.37,70.72" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="296.77" cy="66.52" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M248.89,140.50 L241.69,140.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M248.89,137.50 L241.69,137.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M373.37,144.50 L373.37,114.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M373.37,135.50 L377.57,144.50 M373.37,135.50 L369.17,144.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="373.37" cy="131.9" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M369.77,118.50 L376.97,118.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M369.77,121.50 L376.97,121.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M130.00,78.48 L194.09,78.48 L194.09,144.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M139.00,78.48 L130.00,82.68 M139.00,78.48 L130.00,74.28" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="142.6" cy="78.48" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M197.69,140.50 L190.49,140.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M197.69,137.50 L190.49,137.50" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M155.69,35.24 L130.00,35.24" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M146.69,35.24 L155.69,31.04 M146.69,35.24 L155.69,39.44" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="143.09" cy="35.24" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M134.00,38.84 L134.00,31.64" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M137.00,38.84 L137.00,31.64" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M283.69,35.24 L309.37,35.24" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M292.69,35.24 L283.69,39.44 M292.69,35.24 L283.69,31.04" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="296.29" cy="35.24" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M305.37,31.64 L305.37,38.84" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M302.37,31.64 L302.37,38.84" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M130.00,177.74 L155.69,177.74" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M139.00,177.74 L130.00,181.94 M139.00,177.74 L130.00,173.54" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="142.6" cy="177.74" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<path d="M151.69,174.14 L151.69,181.34" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M148.69,174.14 L148.69,181.34" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<rect id="t_recordings" x="155.69" y="144.5" width="128" height="121.7" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="155.69" y="144.5" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="219.69" y="153.7" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_recordings">recordings</text>
+<text x="158.69" y="167.3" font-size="7" font-weight="bold" fill="#595959" data-box="t_recordings">PK</text>
+<text x="182.69" y="167.3" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_recordings">recording_id</text>
+<text x="280.69" y="167.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">text</text>
+<path d="M155.69,171.00 L283.69,171.00" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="182.69" y="178" font-size="7" fill="#1F2328" data-box="t_recordings">source_dataset</text>
+<text x="280.69" y="178" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">text</text>
+<text x="182.69" y="187.2" font-size="7" fill="#1F2328" data-box="t_recordings">source_id</text>
+<text x="280.69" y="187.2" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">text</text>
+<text x="182.69" y="196.4" font-size="7" fill="#1F2328" data-box="t_recordings">duration_s</text>
+<text x="280.69" y="196.4" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">double precision</text>
+<text x="182.69" y="205.6" font-size="7" fill="#1F2328" data-box="t_recordings">sample_rate</text>
+<text x="280.69" y="205.6" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">integer</text>
+<text x="182.69" y="214.8" font-size="7" fill="#1F2328" data-box="t_recordings">channels</text>
+<text x="280.69" y="214.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">smallint</text>
+<text x="182.69" y="224" font-size="7" fill="#1F2328" data-box="t_recordings">sha256</text>
+<text x="280.69" y="224" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">char(64)</text>
+<text x="182.69" y="233.2" font-size="7" fill="#1F2328" data-box="t_recordings">split</text>
+<text x="280.69" y="233.2" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">text</text>
+<text x="182.69" y="242.4" font-size="7" fill="#1F2328" data-box="t_recordings">captured_at</text>
+<text x="280.69" y="242.4" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">timestamptz</text>
+<text x="182.69" y="251.6" font-size="7" fill="#1F2328" data-box="t_recordings">ingested_at</text>
+<text x="280.69" y="251.6" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">timestamptz</text>
+<text x="182.69" y="260.8" font-size="7" fill="#1F2328" data-box="t_recordings">audio_path</text>
+<text x="280.69" y="260.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_recordings">text</text>
+<rect id="t_events" x="309.37" y="2" width="128" height="112.5" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="309.37" y="2" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="373.37" y="11.2" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_events">events</text>
+<text x="312.37" y="24.8" font-size="7" font-weight="bold" fill="#595959" data-box="t_events">PK</text>
+<text x="336.37" y="24.8" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_events">event_id</text>
+<text x="434.37" y="24.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">bigserial</text>
+<path d="M309.37,28.50 L437.37,28.50" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="312.37" y="35.5" font-size="7" font-weight="bold" fill="#595959" data-box="t_events">FK</text>
+<text x="336.37" y="35.5" font-size="7" fill="#1F2328" data-box="t_events">recording_id</text>
+<text x="434.37" y="35.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<text x="336.37" y="44.7" font-size="7" fill="#1F2328" data-box="t_events">class_id</text>
+<text x="434.37" y="44.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<text x="336.37" y="53.9" font-size="7" fill="#1F2328" data-box="t_events">onset_s</text>
+<text x="434.37" y="53.9" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">double precision</text>
+<text x="336.37" y="63.1" font-size="7" fill="#1F2328" data-box="t_events">offset_s</text>
+<text x="434.37" y="63.1" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">double precision</text>
+<text x="336.37" y="72.3" font-size="7" fill="#1F2328" data-box="t_events">score</text>
+<text x="434.37" y="72.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">real</text>
+<text x="336.37" y="81.5" font-size="7" fill="#1F2328" data-box="t_events">label_mode</text>
+<text x="434.37" y="81.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<text x="336.37" y="90.7" font-size="7" fill="#1F2328" data-box="t_events">provenance</text>
+<text x="434.37" y="90.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<text x="336.37" y="99.9" font-size="7" fill="#1F2328" data-box="t_events">model_version</text>
+<text x="434.37" y="99.9" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<text x="336.37" y="109.1" font-size="7" fill="#1F2328" data-box="t_events">taxonomy_version</text>
+<text x="434.37" y="109.1" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_events">text</text>
+<rect id="t_event_subclass_predictions" x="309.37" y="144.5" width="128" height="66.5" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="309.37" y="144.5" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="373.37" y="153.7" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_event_subclass_predictions">event_subclass_predictions</text>
+<text x="312.37" y="167.3" font-size="7" font-weight="bold" fill="#595959" data-box="t_event_subclass_predictions">PK,FK</text>
+<text x="336.37" y="167.3" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_event_subclass_predictions">event_id</text>
+<text x="434.37" y="167.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_event_subclass_predictions">bigint</text>
+<text x="312.37" y="176.5" font-size="7" font-weight="bold" fill="#595959" data-box="t_event_subclass_predictions">PK</text>
+<text x="336.37" y="176.5" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_event_subclass_predictions">subclass_id</text>
+<text x="434.37" y="176.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_event_subclass_predictions">text</text>
+<text x="312.37" y="185.7" font-size="7" font-weight="bold" fill="#595959" data-box="t_event_subclass_predictions">PK</text>
+<text x="336.37" y="185.7" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_event_subclass_predictions">model_version</text>
+<text x="434.37" y="185.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_event_subclass_predictions">text</text>
+<path d="M309.37,189.40 L437.37,189.40" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="336.37" y="196.4" font-size="7" fill="#1F2328" data-box="t_event_subclass_predictions">score</text>
+<text x="434.37" y="196.4" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_event_subclass_predictions">real</text>
+<text x="336.37" y="205.6" font-size="7" fill="#1F2328" data-box="t_event_subclass_predictions">verifiable</text>
+<text x="434.37" y="205.6" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_event_subclass_predictions">boolean</text>
+<rect id="t_captions" x="2" y="2" width="128" height="84.9" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="2" y="2" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="66" y="11.2" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_captions">captions</text>
+<text x="5" y="24.8" font-size="7" font-weight="bold" fill="#595959" data-box="t_captions">PK</text>
+<text x="29" y="24.8" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_captions">caption_id</text>
+<text x="127" y="24.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">bigserial</text>
+<path d="M2.00,28.50 L130.00,28.50" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="5" y="35.5" font-size="7" font-weight="bold" fill="#595959" data-box="t_captions">FK</text>
+<text x="29" y="35.5" font-size="7" fill="#1F2328" data-box="t_captions">recording_id</text>
+<text x="127" y="35.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">text</text>
+<text x="29" y="44.7" font-size="7" fill="#1F2328" data-box="t_captions">language</text>
+<text x="127" y="44.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">char(2)</text>
+<text x="29" y="53.9" font-size="7" fill="#1F2328" data-box="t_captions">text</text>
+<text x="127" y="53.9" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">text</text>
+<text x="29" y="63.1" font-size="7" fill="#1F2328" data-box="t_captions">captioner_version</text>
+<text x="127" y="63.1" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">text</text>
+<text x="29" y="72.3" font-size="7" fill="#1F2328" data-box="t_captions">grounding_mode</text>
+<text x="127" y="72.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">text</text>
+<text x="29" y="81.5" font-size="7" fill="#1F2328" data-box="t_captions">created_at</text>
+<text x="127" y="81.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_captions">timestamptz</text>
+<rect id="t_caption_evidence" x="155.69" y="2" width="128" height="48.1" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="155.69" y="2" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="219.69" y="11.2" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_caption_evidence">caption_evidence</text>
+<text x="158.69" y="24.8" font-size="7" font-weight="bold" fill="#595959" data-box="t_caption_evidence">PK,FK</text>
+<text x="182.69" y="24.8" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_caption_evidence">caption_id</text>
+<text x="280.69" y="24.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_caption_evidence">bigint</text>
+<text x="158.69" y="34" font-size="7" font-weight="bold" fill="#595959" data-box="t_caption_evidence">PK,FK</text>
+<text x="182.69" y="34" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_caption_evidence">event_id</text>
+<text x="280.69" y="34" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_caption_evidence">bigint</text>
+<path d="M155.69,37.70 L283.69,37.70" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="182.69" y="44.7" font-size="7" fill="#1F2328" data-box="t_caption_evidence">mention_span</text>
+<text x="280.69" y="44.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_caption_evidence">int4range</text>
+<rect id="t_retrieval_documents" x="2" y="144.5" width="128" height="94.1" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="2" y="144.5" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="66" y="153.7" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_retrieval_documents">retrieval_documents</text>
+<text x="5" y="167.3" font-size="7" font-weight="bold" fill="#595959" data-box="t_retrieval_documents">PK</text>
+<text x="29" y="167.3" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_retrieval_documents">document_id</text>
+<text x="127" y="167.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">bigserial</text>
+<path d="M2.00,171.00 L130.00,171.00" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="5" y="178" font-size="7" font-weight="bold" fill="#595959" data-box="t_retrieval_documents">FK</text>
+<text x="29" y="178" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">recording_id</text>
+<text x="127" y="178" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">text</text>
+<text x="29" y="187.2" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">text</text>
+<text x="127" y="187.2" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">text</text>
+<text x="29" y="196.4" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">embedding</text>
+<text x="127" y="196.4" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">vector(1024)</text>
+<text x="29" y="205.6" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">embedding_version</text>
+<text x="127" y="205.6" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">text</text>
+<text x="29" y="214.8" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">class_ids</text>
+<text x="127" y="214.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">text[]</text>
+<text x="29" y="224" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">total_events</text>
+<text x="127" y="224" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">integer</text>
+<text x="29" y="233.2" font-size="7" fill="#1F2328" data-box="t_retrieval_documents">max_polyphony</text>
+<text x="127" y="233.2" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_retrieval_documents">smallint</text>
+<rect id="t_runs" x="309.37" y="241" width="128" height="130.9" fill="#FFFFFF" stroke="#595959" stroke-width="0.7" data-frame="1"/>
+<rect x="309.37" y="241" width="128" height="13" fill="#DCE6F2" stroke="#595959" stroke-width="0.7"/>
+<text x="373.37" y="250.2" font-size="7.6" font-weight="bold" fill="#1F2328" text-anchor="middle" data-box="t_runs">runs</text>
+<text x="312.37" y="263.8" font-size="7" font-weight="bold" fill="#595959" data-box="t_runs">PK</text>
+<text x="336.37" y="263.8" font-size="7" font-weight="bold" fill="#1F2328" data-box="t_runs">run_id</text>
+<text x="434.37" y="263.8" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">text</text>
+<path d="M309.37,267.50 L437.37,267.50" fill="none" stroke="#595959" stroke-width="0.5" stroke-linejoin="round"/>
+<text x="336.37" y="274.5" font-size="7" fill="#1F2328" data-box="t_runs">task</text>
+<text x="434.37" y="274.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">text</text>
+<text x="336.37" y="283.7" font-size="7" fill="#1F2328" data-box="t_runs">config_sha256</text>
+<text x="434.37" y="283.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">char(64)</text>
+<text x="336.37" y="292.9" font-size="7" fill="#1F2328" data-box="t_runs">data_manifest_sha256</text>
+<text x="434.37" y="292.9" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">char(64)</text>
+<text x="336.37" y="302.1" font-size="7" fill="#1F2328" data-box="t_runs">split_sha256</text>
+<text x="434.37" y="302.1" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">char(64)</text>
+<text x="336.37" y="311.3" font-size="7" fill="#1F2328" data-box="t_runs">taxonomy_sha256</text>
+<text x="434.37" y="311.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">char(64)</text>
+<text x="336.37" y="320.5" font-size="7" fill="#1F2328" data-box="t_runs">code_revision</text>
+<text x="434.37" y="320.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">text</text>
+<text x="336.37" y="329.7" font-size="7" fill="#1F2328" data-box="t_runs">seed</text>
+<text x="434.37" y="329.7" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">integer</text>
+<text x="336.37" y="338.9" font-size="7" fill="#1F2328" data-box="t_runs">primary_metric</text>
+<text x="434.37" y="338.9" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">text</text>
+<text x="336.37" y="348.1" font-size="7" fill="#1F2328" data-box="t_runs">primary_value</text>
+<text x="434.37" y="348.1" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">real</text>
+<text x="336.37" y="357.3" font-size="7" fill="#1F2328" data-box="t_runs">complete</text>
+<text x="434.37" y="357.3" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">boolean</text>
+<text x="336.37" y="366.5" font-size="7" fill="#1F2328" data-box="t_runs">created_at</text>
+<text x="434.37" y="366.5" font-size="7" font-style="italic" fill="#595959" text-anchor="end" data-box="t_runs">timestamptz</text>
+<rect id="runs_note" x="309.37" y="373.9" width="128" height="11" fill="none" data-frame="1"/>
+<text x="373.37" y="381.9" font-size="7" font-style="italic" fill="#595959" text-anchor="middle" data-box="runs_note">bảng độc lập: hồ sơ lần chạy</text>
+<rect id="legend" x="2" y="392.9" width="435.37" height="15" fill="none" data-frame="1"/>
+<path d="M4.00,400.40 L28.00,400.40" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M24.00,396.80 L24.00,404.00" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M21.00,396.80 L21.00,404.00" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="32" y="402.8" font-size="7" fill="#1F2328" data-box="legend">đúng một</text>
+<path d="M70.64,400.40 L94.64,400.40" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M85.64,400.40 L94.64,396.20 M85.64,400.40 L94.64,404.60" fill="none" stroke="#3A3A3A" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="82.04" cy="400.4" r="2.5" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="0.7"/>
+<text x="98.64" y="402.8" font-size="7" fill="#1F2328" data-box="legend">không hoặc nhiều</text>
+<text x="160.41" y="402.8" font-size="7" font-weight="bold" fill="#595959" data-box="legend">PK</text>
+<text x="173.14" y="402.8" font-size="7" fill="#1F2328" data-box="legend">khóa chính</text>
+<text x="216.05" y="402.8" font-size="7" font-weight="bold" fill="#595959" data-box="legend">FK</text>
+<text x="228.77" y="402.8" font-size="7" fill="#1F2328" data-box="legend">khóa ngoại (xóa bảng cha thì xóa theo)</text>
+<text x="349.83" y="402.8" font-size="7" font-style="italic" fill="#595959" data-box="legend">chữ nghiêng: kiểu dữ liệu</text>
+</svg>
