@@ -9,17 +9,17 @@
 > - **[V3]**: tự đọc trực tiếp, hoặc nguồn đã ở mức V3 trong repo.
 >
 > **Hệ thống của đề tài, đối chiếu repo** (để người viết báo cáo khỏi phải tra lại):
-> - **SED.** B0 dùng Frame-MobileNet `frame_mn10` (khoảng 3M tham số), tiền huấn luyện trên **AudioSet Strong** theo PretrainedSED/EfficientAT, độ phân giải 40 ms (250 bước/10 s) ([04_phuong_phap.md](../../report/final_src/04_phuong_phap.md)).
+> - **SED.** B0 dùng Frame-MobileNet `frame_mn10` (khoảng 3M tham số), tiền huấn luyện trên **AudioSet Strong** theo PretrainedSED/EfficientAT, độ phân giải 40 ms (250 bước/10 s) (`report/final_src/04_phuong_phap.md`).
 >   - Tinh chỉnh toàn bộ, không có mô hình chuỗi.
 >   - 5 mô hình theo fold, suy luận chồng lấn bước 5 s với trọng số tam giác, cuối cùng qua cSEBB.
 >   - LBR gồm hai HistGradientBoosting học trên xác suất OOF: một bộ tinh chỉnh biên, một bộ chấm lại hộp.
 > - **Caption.** Qwen3.5-9B Q4_K_M (llama.cpp, nhiệt độ 0), có ngữ pháp GBNF.
 > - **Retrieval.** BGE-M3 (1024 chiều) + PostgreSQL 16/pgvector; chế độ hybrid lọc cứng trước rồi mới xếp hạng cosine.
-> - **Số test (annotated n = 139, **21 lớp đa âm**; không phải 22 lớp như đề bài viết, vì `wind_turbine` không có trong bản nhãn đa âm, [03_du_lieu.md](../../report/final_src/03_du_lieu.md)):**
+> - **Số test (annotated n = 139, **21 lớp đa âm**; không phải 22 lớp như đề bài viết, vì `wind_turbine` không có trong bản nhãn đa âm, `report/final_src/03_du_lieu.md`):**
 >   - Event-F1 micro: B0 0,1806 [0,1261; 0,2384] → LBR V2 0,2965 [0,2293; 0,3603]. Macro: 0,1366 → 0,2356.
 >   - PSDS trên lưới log: V2 0,3512 / 0,6116; V3 0,3369 / 0,6167; B0 0,3061 / 0,7452.
 >   - nDCG@10 hybrid/EN: 0,383 (B0), 0,404 (V2), 0,670 (V3).
->   - Nguồn: [06_ket_qua.md](../../report/final_src/06_ket_qua.md).
+>   - Nguồn: `report/final_src/06_ket_qua.md`.
 >
 > Collar dùng chung: onset 200 ms, offset max(200 ms, 20% độ dài); "micro" là `overall` của `sed_eval`.
 
@@ -46,7 +46,7 @@ Tính đến 23/11/2026 vẫn **chưa có công bố nào báo event-based F1 ha
   - 4.292 clip, 22 lớp, 654 clip test.
   - CLAP linear probe 97,09% accuracy / 95,34% macro-F1; PANNs CNN14 95,72% / 92,03%; CLAP zero-shot 85,32% / 83,21%; SVM MFCC 85,63% / 75,71%.
   - Tác giả ghi rõ **không dựng được split theo nguồn** vì DataSEC "lacks reliable per-file source IDs".
-- **Số phân loại của khóa luận** [V3, repo] — [06_ket_qua.md](../../report/final_src/06_ket_qua.md); [03_du_lieu.md](../../report/final_src/03_du_lieu.md).
+- **Số phân loại của khóa luận** [V3, repo] — `report/final_src/06_ket_qua.md`; `report/final_src/03_du_lieu.md`.
   - Macro-F1 **0,8466** trên 22 lớp gộp, tập test DataSEC v3.
   - Chia 70/15/15 theo nhóm trùng `leakage_group`, ngưỡng gom 0,93.
 - **Zhang S. & Virtanen T., *Cover First, Disagree Softly…*, arXiv:2607.13571v2** [repo V2] — [docs/RELATED_WORK.md §2.3 (21)](../../docs/RELATED_WORK.md).
@@ -123,7 +123,7 @@ Cùng họ metric (collar onset 200 ms / offset 200 ms–20%), hệ CRNN baselin
 - **Trần người trên DataSED** [V3, repo] — [docs/PAPER_NOTES.md D6](../../docs/PAPER_NOTES.md).
   - Đo trên 8 cặp recording giống từng byte được gán nhãn hai lần: event-F1 người–người **0,5785** (collar 0,2 s) và 0,7603 (collar 1 s).
   - Cùng nguồn: nới collar làm event-F1 của v1-B tăng từ 0,062 (0,2 s) lên 0,185 (1 s) và 0,222 (2 s) ([PAPER_NOTES S8](../../docs/PAPER_NOTES.md)).
-- **Đặc điểm DataSED** [V3, repo] — [03_du_lieu.md](../../report/final_src/03_du_lieu.md).
+- **Đặc điểm DataSED** [V3, repo] — `report/final_src/03_du_lieu.md`.
   - 717 bản ghi, trung bình khoảng 94 s, dài nhất 818,3 s.
   - 4.034 sự kiện đa âm thuộc 21 lớp, phủ 703 bản ghi.
   - Sự kiện dài 0,41–296,5 s, trung vị 5,8 s.
@@ -335,7 +335,7 @@ Một baseline **CLAP retrieval** (không SED) làm được trong khoảng 1 ng
   - TAC (Kumar và cs. 2026): Hal% đo bằng FLAM với τ = 0,25, kèm EvtF1/SegF1.
   - ECHO (Kuan và cs. 2024): ECHO-I/ECHO-S theo kiểu CHAIR.
   - Xie và cs. (2024): quan hệ thời gian trong caption, đang ở V2.
-- **Số RQ3 của khóa luận** [V3, repo] — [06_ket_qua.md](../../report/final_src/06_ket_qua.md); [PAPER_NOTES S37, R4, R5](../../docs/PAPER_NOTES.md).
+- **Số RQ3 của khóa luận** [V3, repo] — `report/final_src/06_ket_qua.md`; [PAPER_NOTES S37, R4, R5](../../docs/PAPER_NOTES.md).
   - Độ đúng bộ lọc 1,000; khẳng định thiếu bằng chứng 0,000.
   - nDCG@10 hybrid/EN với bộ lọc gold: 0,383 (B0), 0,404 (V2), 0,670 (V3; hiệu ứng độ phủ, trích đúng GT 0,712 so với 0,915).
   - Parser: đúng ngữ nghĩa hoàn toàn 0,855 (template) / 0,925 (diễn đạt lại).
@@ -430,8 +430,8 @@ Repo đã làm gần hết các "quick win" chuẩn: θ chung so với θ theo l
 - **CLAP** [V2] — [FLAM](https://arxiv.org/html/2505.05335v2); [GitHub DataSEC](https://github.com/goyumsamuditha/datasec-uncertainty-aware-sound-classification).
   - LAION-CLAP AudioCaps T2A R@1 36,1.
   - CLAP zero-shot 85,32% accuracy trên DataSEC v4.
-- **Ràng buộc của đề tài:** RTX 3070 Laptop 8 GB; chỉ chọn trên dev/OOF; mọi lần chạm test ghi sổ tự động [V3, repo] — [docs/SYSTEM.md](../../docs/SYSTEM.md); [04_phuong_phap.md](../../report/final_src/04_phuong_phap.md).
-- **Đánh đổi của các điểm vận hành LBR** [V3, repo] — [06_ket_qua.md](../../report/final_src/06_ket_qua.md).
+- **Ràng buộc của đề tài:** RTX 3070 Laptop 8 GB; chỉ chọn trên dev/OOF; mọi lần chạm test ghi sổ tự động [V3, repo] — [docs/SYSTEM.md](../../docs/SYSTEM.md); `report/final_src/04_phuong_phap.md`.
+- **Đánh đổi của các điểm vận hành LBR** [V3, repo] — `report/final_src/06_ket_qua.md`.
   - V2 giảm segment-F1 từ 0,7260 xuống 0,5965 và PSDS-2 từ 0,7452 xuống 0,6116.
   - V3 recall_first đạt recall giao nhau 0,8203 với precision 0,7812.
 

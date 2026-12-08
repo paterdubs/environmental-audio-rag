@@ -6,7 +6,7 @@
 ## Context
 
 Rà trước khi Codex chạm D1 (đúng vai "suy luận, lên kế hoạch" ở
-[AGENT_SYNC.md §0](../AGENT_SYNC.md)): `scripts/train_classifier.py` **chưa
+AGENT_SYNC.md §0 (`docs/AGENT_SYNC.md`)): `scripts/train_classifier.py` **chưa
 từng chạy thành công một lần nào** kể từ commit đầu tiên (`c9ccbc6`, scaffold).
 
 Bằng chứng — hai file nó đọc **chưa từng tồn tại** trong lịch sử git:

@@ -59,9 +59,9 @@ tên đề tài tiếng Anh, viết lời cảm ơn, rút gọn 85 → 63 trang 
 in đậm giá trị tốt nhất trong cột và tô nền xám cấu hình đang dùng (tuỳ chọn trình bày ở
 `@@INCLUDE@@`, số vẫn do script sinh). Kết quả âm tính/kém đi và quy tắc n<10 giữ nguyên. DOCX/PDF
 dựng lại, `check_midterm_docx` đạt, mục lục khớp trang thật 7/7 chương; pytest 747 pass, 4 skip, ruff
-sạch. Không train, không chạy đánh giá test. Chi tiết: [report/kiem_tra_bao_cao.md](../report/kiem_tra_bao_cao.md).
+sạch. Không train, không chạy đánh giá test. Chi tiết: `report/kiem_tra_bao_cao.md`.
 
-**Rà soát L3, 03/10/2026:** [Nhận xét từng chương/mục](../report/danh_gia_bao_cao_20261003.md)
+**Rà soát L3, 03/10/2026:** Nhận xét từng chương/mục (`report/danh_gia_bao_cao_20261003.md`)
 và [bằng chứng kiểm tra DOCX/PDF](measurements/midterm_report_review_20261003.json) đã được lập
 theo yêu cầu người dùng. Định dạng chính khớp mẫu, số chính được đối chiếu khớp artifact; còn lỗi
 trang trắng/nhãn lặp và diễn giải cần sửa. Chưa biên tập lại nguồn hoặc DOCX/PDF. Bộ kiểm tra cấu
@@ -77,16 +77,16 @@ REF; Word COM cập nhật field (`scripts/update_docx_fields.ps1`). Kiểm cấ
 Văn liệu nâng 10 nguồn lên V3 (tổng 14) và **đính chính tên tác giả sai** trong bibliography cũ.
 Còn 18 placeholder `[CẦN ĐIỀN]` (thông tin sinh viên, GVHD, tên tiếng Anh, lời cảm ơn). Không
 train, không chạy đánh giá test, không đọc `predictions/test.npz`. Pytest 744 pass, 4 skip; ruff
-sạch. Chi tiết: [report/kiem_tra_bao_cao.md](../report/kiem_tra_bao_cao.md),
-[report/doi_chieu_bang_chung.md](../report/doi_chieu_bang_chung.md).
+sạch. Chi tiết: `report/kiem_tra_bao_cao.md`,
+`report/doi_chieu_bang_chung.md`.
 
 **Cập nhật:** 2026-10-02 — **L3 đã có bộ khung, tài nguyên và bản nháp Chương 1–4**.
-Tên đề tài trong [outline](thesis/outline.md) giữ đúng nguyên văn đã chốt. Mẫu khoa được lưu tại
+Tên đề tài trong outline (`docs/thesis/outline.md`) giữ đúng nguyên văn đã chốt. Mẫu khoa được lưu tại
 `report/Mau bao cao KLTN_DS.docx` (SHA-256 `9d3bc276…`); 12 bảng trong
 [thesis/tables](thesis/tables/) được sinh từ JSON/manifest có dòng nguồn, 7 hình trong
-[thesis/figures](thesis/figures/) là PNG 300 dpi có manifest provenance. Bibliography hiện chỉ
-gồm 4 nguồn đạt V3 trong RELATED_WORK; nguồn V2 chưa được đưa vào. [Chương 1](thesis/ch1.md) đến
-[Chương 4](thesis/ch4.md) dùng tiếng Việt học thuật, liên kết lựa chọn thiết kế với ADR và có mục
+thesis/figures (`docs/thesis/figures`) là PNG 300 dpi có manifest provenance. Bibliography hiện chỉ
+gồm 4 nguồn đạt V3 trong RELATED_WORK; nguồn V2 chưa được đưa vào. Chương 1 (`docs/thesis/ch1.md`) đến
+Chương 4 (`docs/thesis/ch4.md`) dùng tiếng Việt học thuật, liên kết lựa chọn thiết kế với ADR và có mục
 “Cần người dùng kiểm” ở cuối mỗi chương. Không chạy lại metric test, không đọc
 `predictions/test.npz`; ví dụ timeline dùng recording dev S-0009.
 

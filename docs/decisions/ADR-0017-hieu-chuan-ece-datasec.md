@@ -12,7 +12,7 @@ trước khi Codex chạm D5, tránh lặp lại kiểu thiếu đặc tả đã
 
 Không có code ECE nào trong `ml/evaluation/` — viết mới hoàn toàn theo đặc tả
 dưới đây (Codex triển khai, đúng nguyên tắc phân việc ở
-[AGENT_SYNC.md §0](../AGENT_SYNC.md)).
+AGENT_SYNC.md §0 (`docs/AGENT_SYNC.md`)).
 
 ## Decision
 

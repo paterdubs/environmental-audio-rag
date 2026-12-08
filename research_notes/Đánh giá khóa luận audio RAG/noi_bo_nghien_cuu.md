@@ -1,6 +1,6 @@
 # Đánh giá nội bộ phía nghiên cứu: KLTN environmental-audio-rag (dữ liệu, mô hình, thí nghiệm, kết quả, claim)
 
-> Ngày 23/11/2026; hạn nộp 28/11/2026. Chỉ đọc repo (HEAD `49dbbb8`): không train, không đánh giá, không đọc thêm dự đoán test. Cách dẫn nguồn: `[đường-dẫn Lxx](../../đường-dẫn)`, đường dẫn tính từ gốc repo, link tương đối tính từ thư mục ghi chú này. "(tính lại)" là số người viết ghi chú tự tính từ số đã ghi sẵn trong artifact (cộng/chia/xếp hạng), **không** phải lượt đánh giá mới. Tầng: T0 = làm được trước 28/11 bằng artifact sẵn có hoặc ≤ vài GPU-giờ, không train lại hệ chính; T1 = sau khi nộp, trước bảo vệ (slide/Q&A/thí nghiệm trình bày miệng); T2 = hướng phát triển/paper.
+> Ngày 23/11/2026; hạn nộp 28/11/2026. Chỉ đọc repo (HEAD `49dbbb8`): không train, không đánh giá, không đọc thêm dự đoán test. Cách dẫn nguồn: `đường-dẫn Lxx (`đường-dẫn`)`, đường dẫn tính từ gốc repo, link tương đối tính từ thư mục ghi chú này. "(tính lại)" là số người viết ghi chú tự tính từ số đã ghi sẵn trong artifact (cộng/chia/xếp hạng), **không** phải lượt đánh giá mới. Tầng: T0 = làm được trước 28/11 bằng artifact sẵn có hoặc ≤ vài GPU-giờ, không train lại hệ chính; T1 = sau khi nộp, trước bảo vệ (slide/Q&A/thí nghiệm trình bày miệng); T2 = hướng phát triển/paper.
 
 ## 1. Kiểm kê: đã làm gì, quy mô bao nhiêu, có xứng tầm KLTN không?
 
@@ -11,7 +11,7 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
 **Mã nguồn và lịch sử làm việc**
 - 397 commit từ 22/09 đến 11/11/2026 (tháng 9: 201, tháng 10: 112, tháng 11: 84). Theo loại: 136 feat, 125 docs, 58 exp, 45 fix. Nguồn: `git log` đọc-only trên master `49dbbb8`.
 - Python khoảng 54,5 nghìn dòng: `ml/` 13.602 dòng trong 108 tệp, `scripts/` 27.069/139, `services/` 639/11, `tests/` 13.199/144. Frontend (TS/JS/CSS/HTML trong `services/`, không tính node_modules) 1.753 dòng. Đếm bằng `find | wc -l`.
-- Có 873 hàm `test_*`. Lần kiểm cuối 11/11: pytest 1.192 đạt, 4 skip, 1 xfail; ruff sạch; có CI GitHub Actions — [report/final_src/05_trien_khai.md L43](../../report/final_src/05_trien_khai.md).
+- Có 873 hàm `test_*`. Lần kiểm cuối 11/11: pytest 1.192 đạt, 4 skip, 1 xfail; ruff sạch; có CI GitHub Actions — report/final_src/05_trien_khai.md L43 (`report/final_src/05_trien_khai.md`).
 - 48 ADR (ADR-0001…ADR-0048) cộng README — [docs/decisions/](../../docs/decisions/).
 - `docs/measurements/` có 488 tệp: 270 báo cáo .md, phần còn lại là .json/.png đi kèm.
 - PAPER_NOTES ghi 70 phát hiện có artifact (S1–S69 và S64b), kể cả kết quả âm tính — [docs/PAPER_NOTES.md §2–§3](../../docs/PAPER_NOTES.md).
@@ -22,17 +22,17 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
 - Thời gian chạy ước lượng khoảng 117,5 giờ cho 98 run có mốc thời gian hợp lệ (tính lại: bắt đầu = timestamp trong tên thư mục, kết thúc = mtime của `metrics.json`). Đây chỉ là ước lượng; manifest không ghi thời lượng.
 - Có 7.090 dòng mô tả sinh ra, nằm trong 36 tệp JSONL `ml/runs/*/captions/`, và 11 run chỉ mục truy hồi.
 - Các vòng chọn hệ thống:
-  - S13 có 11 ứng viên ghi trước — [06_ket_qua.md L50](../../report/final_src/06_ket_qua.md).
-  - Giai đoạn O chọn hai tầng S/C trên 564 bản ghi ngoài mẫu (OOF) — [04_phuong_phap.md L59](../../report/final_src/04_phuong_phap.md).
-  - Giai đoạn P thử bốn hướng (thêm seed, KD, cửa sổ 20 s, gain/EQ) — [06 L74](../../report/final_src/06_ket_qua.md).
+  - S13 có 11 ứng viên ghi trước — 06_ket_qua.md L50 (`report/final_src/06_ket_qua.md`).
+  - Giai đoạn O chọn hai tầng S/C trên 564 bản ghi ngoài mẫu (OOF) — 04_phuong_phap.md L59 (`report/final_src/04_phuong_phap.md`).
+  - Giai đoạn P thử bốn hướng (thêm seed, KD, cửa sổ 20 s, gain/EQ) — 06 L74 (`report/final_src/06_ket_qua.md`).
   - Có 6 báo cáo tầng C dạng `docs/measurements/oof_selection_*`.
 - Sổ test ghi 42 lượt đánh giá SED trên test, gồm 33 run/ensemble khác nhau (tính lại từ bảng) và ba điểm vận hành LBR. Ngoài ra có 84 artifact khác chạm test: 35 caption RQ2, 5 caption lớp gộp/wiring, 18 truy hồi, 13 ablation/chẩn đoán SED v1, 3 LBR, 2 phân loại, 8 parity — [docs/measurements/test_ledger_20261111.md L7, L60–67](../../docs/measurements/test_ledger_20261111.md).
-- Đóng băng 129 run/ensemble, 5 checkpoint ngoài và 8 tệp đầu vào cố định; không thiếu tệp nào. Ba bộ kiểm tài liệu: 87 số trong 157 chỗ nhắc, 96 lệnh, 370 liên kết — [05_trien_khai.md L41](../../report/final_src/05_trien_khai.md); [artifact_freeze_20261111.md](../../docs/measurements/artifact_freeze_20261111.md).
+- Đóng băng 129 run/ensemble, 5 checkpoint ngoài và 8 tệp đầu vào cố định; không thiếu tệp nào. Ba bộ kiểm tài liệu: 87 số trong 157 chỗ nhắc, 96 lệnh, 370 liên kết — 05_trien_khai.md L41 (`report/final_src/05_trien_khai.md`); [artifact_freeze_20261111.md](../../docs/measurements/artifact_freeze_20261111.md).
 
 **Dữ liệu**
-- Kiểm trùng ba tầng: byte, tín hiệu 16 kHz, fingerprint MFCC hiệu chuẩn bằng 24 cặp dương và 5.000 cặp âm. Kết quả: 3 nhóm trùng xuyên bộ; 35 cặp được duyệt tay bằng tai (10 trùng, 1 không chắc, 24 khác). Bị loại: 11 đoạn DataSEC (0,2179%) cộng 119 bản sao nội bộ, tổng 130 — [03_du_lieu.md L40–48](../../report/final_src/03_du_lieu.md).
-- Chia tập theo `leakage_group`. Cổng D4 đạt 5/5 và được chứng minh "không đạt rỗng" bằng phép thử ngược — [03 L50, L56](../../report/final_src/03_du_lieu.md).
-- Phát hiện 14 bản ghi thiếu nhãn đa âm, từ đó tạo tập `annotated` (dev 134, test 139) — [03 L60](../../report/final_src/03_du_lieu.md). 8 cặp được gán nhãn hai lần cho event-F1 người–người 0,5785 — [03 L62](../../report/final_src/03_du_lieu.md).
+- Kiểm trùng ba tầng: byte, tín hiệu 16 kHz, fingerprint MFCC hiệu chuẩn bằng 24 cặp dương và 5.000 cặp âm. Kết quả: 3 nhóm trùng xuyên bộ; 35 cặp được duyệt tay bằng tai (10 trùng, 1 không chắc, 24 khác). Bị loại: 11 đoạn DataSEC (0,2179%) cộng 119 bản sao nội bộ, tổng 130 — 03_du_lieu.md L40–48 (`report/final_src/03_du_lieu.md`).
+- Chia tập theo `leakage_group`. Cổng D4 đạt 5/5 và được chứng minh "không đạt rỗng" bằng phép thử ngược — 03 L50, L56 (`report/final_src/03_du_lieu.md`).
+- Phát hiện 14 bản ghi thiếu nhãn đa âm, từ đó tạo tập `annotated` (dev 134, test 139) — 03 L60 (`report/final_src/03_du_lieu.md`). 8 cặp được gán nhãn hai lần cho event-F1 người–người 0,5785 — 03 L62 (`report/final_src/03_du_lieu.md`).
 
 ### Inferences
 - Kết luận về quy mô: đủ và vượt chuẩn. Phần SED đi sâu theo chuỗi chẩn đoán → v2 → Track 2 → giao thức OOF hai tầng → LBR. Phần hạ tầng tái lập (ledger, freeze, bộ kiểm số liệu) hiếm thấy ở KLTN.
@@ -59,9 +59,9 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
 
 ### Cited Findings
 **Phân loại DataSEC (câu hỏi phụ về lớp con)**
-- Kết quả test: macro-F1 22 lớp 0,8466. Macro-F1 lớp con 0,6266 trên 28 nút, 0,8453 trên 5 nút có n ≥ 10. Nhất quán cha–con 0,9526. Hai lớp yếu nhất: vehicle_idling 0,6154, vehicle_pass_by 0,6538 — [06 L12](../../report/final_src/06_ket_qua.md).
+- Kết quả test: macro-F1 22 lớp 0,8466. Macro-F1 lớp con 0,6266 trên 28 nút, 0,8453 trên 5 nút có n ≥ 10. Nhất quán cha–con 0,9526. Hai lớp yếu nhất: vehicle_idling 0,6154, vehicle_pass_by 0,6538 — 06 L12 (`report/final_src/06_ket_qua.md`).
 - Accuracy test = 676/740 = **0,9135** (tính lại từ cột Correct/Total) — [per_class_metrics_datasec_20260923.md](../../docs/measurements/per_class_metrics_datasec_20260923.md). Báo cáo không nêu accuracy.
-- Temperature scaling làm ECE trên test tăng từ 0,0332 lên 0,0564 — [06 L18](../../report/final_src/06_ket_qua.md).
+- Temperature scaling làm ECE trên test tăng từ 0,0332 lên 0,0564 — 06 L18 (`report/final_src/06_ket_qua.md`).
 - Quét λ của số hạng nhất quán (1 seed mỗi giá trị, đo trên dev):
 
   | λ | macro dev | nhất quán dev | Ghi chú |
@@ -71,12 +71,12 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   | 0,5 | 0,8230 | 0,9583 | được chọn theo luật "tối đa nhất quán trong rào −0,02" |
   | 1 | — | — | bị loại |
 
-  Nguồn: [consistency_sweep_datasec_20260923.md](../../docs/measurements/consistency_sweep_datasec_20260923.md). Báo cáo lại viết "chọn bằng quét trên dev với điều kiện không làm giảm macro-F1" — [04 L38](../../report/final_src/04_phuong_phap.md). Câu này **không khớp**: macro dev đã giảm 0,0145. Hiệu ứng của λ nằm trong nhiễu.
+  Nguồn: [consistency_sweep_datasec_20260923.md](../../docs/measurements/consistency_sweep_datasec_20260923.md). Báo cáo lại viết "chọn bằng quét trên dev với điều kiện không làm giảm macro-F1" — 04 L38 (`report/final_src/04_phuong_phap.md`). Câu này **không khớp**: macro dev đã giảm 0,0145. Hiệu ứng của λ nằm trong nhiễu.
 - Mốc ngoài từ chính nhóm tác giả bộ dữ liệu (Artuso và cs., Forum Acusticum 2025): CLAP zero-shot đạt tốt nhất 72,93%, CLAP cộng lớp tuyến tính đạt 91,83% accuracy. Cả hai đo trên **validation**, 21 lớp (có Airplane/Helicopter thay cho jet/propeller), đoạn 4 s, chia 500/100/100/100 mẫu cho mỗi phiên bản dữ liệu — [FA2025 PDF tr. 2292–2293](https://dael.euracoustics.org/confs/fa2025/data/articles/000340.pdf). Repo mới ghi bài này ở mức V2 và chưa trích số — [docs/RELATED_WORK.md L458–461](../../docs/RELATED_WORK.md).
 
 **RQ1: huấn luyện thêm trên DataSEC có giúp SED không?**
 - Công thức v1 (test all, 3 B so với 4 C, cây sạch): C − B = −0,0071 [−0,0164; +0,0021]. Welch p lần lượt 0,234 / 0,913 / 0,181 cho event-F1 / PSDS-1 / PSDS-2.
-- Công thức v2 (test annotated, 3 so với 3, ghi trước, mở test sau khi khóa hệ cuối): C − B = −0,0029 [−0,0254; +0,0199], p 0,696 / 0,439 / 0,019. Nguồn cho cả hai: [report/final_tables/f03_rq1.md](../../report/final_tables/f03_rq1.md); [06 L22–30](../../report/final_src/06_ket_qua.md).
+- Công thức v2 (test annotated, 3 so với 3, ghi trước, mở test sau khi khóa hệ cuối): C − B = −0,0029 [−0,0254; +0,0199], p 0,696 / 0,439 / 0,019. Nguồn cho cả hai: [report/final_tables/f03_rq1.md](../../report/final_tables/f03_rq1.md); 06 L22–30 (`report/final_src/06_ket_qua.md`).
 - Đọc theo kiểu "loại trừ": cận trên của CI loại được lợi ích > +0,0021 ở v1 (khoảng 3,4% tương đối) và > +0,0199 ở v2 (khoảng 15%) (tính lại).
 - Cơ chế (dev in-sample, 9 cặp run v2). C − B theo từng chỉ số:
   - segment-F1 1 s: +0,0268, C cao hơn ở 9/9 cặp;
@@ -87,7 +87,7 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   C dẫn mAP ở epoch 1 (khoảng 0,51 so với 0,39) rồi mất lợi thế sau vài epoch — [rq1_mechanism_20261008_lf.md](../../docs/measurements/rq1_mechanism_20261008_lf.md); [PAPER_NOTES L96 (S48)](../../docs/PAPER_NOTES.md).
 - RQ1b: dùng DataSEC với nhãn mạnh giả từ teacher (giữ 1.952/2.846 clip) không qua được tầng S (0,2151 so với 0,2330) — [PAPER_NOTES L116 (S57)](../../docs/PAPER_NOTES.md).
 - S48 và S57 **không có trong** `report/final_src` (grep không thấy).
-- Kết quả PSDS-2 v2 p = 0,019 chưa hiệu chỉnh cho so sánh bội — [06 L28–30](../../report/final_src/06_ket_qua.md).
+- Kết quả PSDS-2 v2 p = 0,019 chưa hiệu chỉnh cho so sánh bội — 06 L28–30 (`report/final_src/06_ket_qua.md`).
 - Bản DataSEC đang dùng là v3 (5.048 tệp). Bản v4 (02/10/2026, 4.292 tệp) sửa lỗi số tệp Music — [RELATED_WORK L462–467](../../docs/RELATED_WORK.md).
 
 **SED từ v1 đến LBR (không phải RQ nhưng là phần nặng nhất)**
@@ -96,7 +96,7 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   - onset-only 0,2325, offset-only 0,4975, segment 0,6542;
   - 886 sự kiện tham chiếu chia thành 112 khớp, 417 lệch biên, 357 bỏ sót.
 
-  Nguồn: [06 L36](../../report/final_src/06_ket_qua.md); [sed_ceilings_20260926.md](../../docs/measurements/sed_ceilings_20260926.md).
+  Nguồn: 06 L36 (`report/final_src/06_ket_qua.md`); [sed_ceilings_20260926.md](../../docs/measurements/sed_ceilings_20260926.md).
 - Tiến triển trên test annotated:
 
   | Hệ | v1 | v2 | f2 | B0 | LBR V2 |
@@ -105,8 +105,8 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   | Macro | 0,0924 | 0,1389 | 0,1206 | 0,1366 | 0,2356 |
 
   Từ v1 đến LBR V2, micro tăng 3,1 lần; từ B0 đến V2, micro tăng 64% và macro tăng 72% tương đối (tính lại). Nguồn: [docs/thesis/tables/04_sed_progress.md](../../docs/thesis/tables/04_sed_progress.md); [report/final_tables/f01_sed.md](../../report/final_tables/f01_sed.md).
-- S13: tương quan hạng Spearman giữa CV dev và test micro là ρ = 0,62 trên 11 ứng viên, 0,49 nếu bỏ ứng viên a (tính lại từ [06_s13_ranking_test.md](../../docs/thesis/tables/06_s13_ranking_test.md)). f1 đứng thứ 4 trên dev nhưng có micro test cao nhất — [06 L56](../../report/final_src/06_ket_qua.md).
-- Giai đoạn O: cả 3 ứng viên qua tầng S đều đảo chiều ở tầng C — [PAPER_NOTES L115 (S56)](../../docs/PAPER_NOTES.md). B0 − f2 trên test = +0,0164 [−0,0128; +0,0495] — [06 L72](../../report/final_src/06_ket_qua.md).
+- S13: tương quan hạng Spearman giữa CV dev và test micro là ρ = 0,62 trên 11 ứng viên, 0,49 nếu bỏ ứng viên a (tính lại từ [06_s13_ranking_test.md](../../docs/thesis/tables/06_s13_ranking_test.md)). f1 đứng thứ 4 trên dev nhưng có micro test cao nhất — 06 L56 (`report/final_src/06_ket_qua.md`).
+- Giai đoạn O: cả 3 ứng viên qua tầng S đều đảo chiều ở tầng C — [PAPER_NOTES L115 (S56)](../../docs/PAPER_NOTES.md). B0 − f2 trên test = +0,0164 [−0,0128; +0,0495] — 06 L72 (`report/final_src/06_ket_qua.md`).
 - LBR trên OOF (564 bản ghi):
   - B0 0,2342; V1 (chỉ tinh chỉnh biên) 0,3043; V2 0,3332, Δ +0,0990 [+0,0761; +0,1200];
   - kiểm chuyển sang P1×3: 0,3505 — [oof_selection_20261109_LBR.md](../../docs/measurements/oof_selection_20261109_LBR.md).
@@ -119,7 +119,7 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   - trung vị lệch onset −1,47 s ở jet và train, −1,06 s ở vehicle_pass_by.
 
   Nguồn: [lbr_diagnosis_20261109.md](../../docs/measurements/lbr_diagnosis_20261109.md).
-- Đánh đổi của LBR: V2 làm segment-F1 giảm 0,7260 → 0,5965 và recall giao nhau giảm 0,5351 → 0,5108. V3 ở điểm recall_first đạt R 0,8203 / P 0,7812 với 668 sự kiện dự đoán trên 740 tham chiếu — [f02_intersection.md](../../report/final_tables/f02_intersection.md). PSDS trên lưới log: B0 0,3061/0,7452; V2 0,3512/0,6116; V3 0,3369/0,6167 — [06 L102](../../report/final_src/06_ket_qua.md).
+- Đánh đổi của LBR: V2 làm segment-F1 giảm 0,7260 → 0,5965 và recall giao nhau giảm 0,5351 → 0,5108. V3 ở điểm recall_first đạt R 0,8203 / P 0,7812 với 668 sự kiện dự đoán trên 740 tham chiếu — [f02_intersection.md](../../report/final_tables/f02_intersection.md). PSDS trên lưới log: B0 0,3061/0,7452; V2 0,3512/0,6116; V3 0,3369/0,6167 — 06 L102 (`report/final_src/06_ket_qua.md`).
 - Ngưỡng của LBR chạm biên lưới: điểm recall_first của V2/V3 nằm ở 0,005 (đáy lưới) ở 5/5 fold; điểm f1 của V3 nằm ở 0,85 (trần lưới) — [ADR-0045 L124–128, L165–167](../../docs/decisions/ADR-0045-lbr-tinh-chinh-bien-va-cham-lai-box.md). Báo cáo không nhắc chi tiết này.
 - Thước nới có sẵn trong JSON test đã đóng băng (không phải lượt đánh giá mới): event-F1 collar 1 s micro B0 0,3889 → V2 0,5157 (macro 0,3185 → 0,4496) — khóa `application_metrics` trong `ml/runs/sed_ensemble_B0_final_test_20261014T085016Z/evaluation_phase_{o,lbr}_annotated.json`.
 - Đồng thuận người–người (8 cặp): collar 0,2 s 0,5785; collar 1 s 0,7603; segment 1 s 0,7425; F1 giao nhau 0,9173 — [oof_selection_20261109_LBR.md, dòng "Người–người"](../../docs/measurements/oof_selection_20261109_LBR.md).
@@ -128,7 +128,7 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
   - segment-F1 của B0 bằng khoảng 0,98 mức người (0,726/0,7425);
   - V3 recall_first bằng khoảng 1,05 mức người (0,7821/0,7425).
 - Bối cảnh ngoài:
-  - DCASE 2016 T3 (ghi âm đời thực): event-F1 4,7–6,3% — [02 L39](../../report/final_src/02_co_so_ly_thuyet.md).
+  - DCASE 2016 T3 (ghi âm đời thực): event-F1 4,7–6,3% — 02 L39 (`report/final_src/02_co_so_ly_thuyet.md`).
   - DCASE 2019 T4 (DESED, 10 lớp trong nhà): baseline event-based F-score 23,7 (dev) / 25,8 (eval); segment 53,7 (eval); hệ tốt nhất 42,7 (eval) — [DCASE 2019 Task 4 results](https://dcase.community/challenge2019/task-sound-event-detection-in-domestic-environments-results).
 - Chưa có bài nào công bố event-F1 trên DataSED trong phạm vi đã tra (09/11):
   - arXiv 2607.13571 có dùng DataSED nhưng chia ngẫu nhiên đoạn 10 s và đo frame mAP 0,660;
@@ -142,15 +142,15 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
 - Constrained và constrained-cover: 0 ở cả bốn chỉ số trên, trên cả bốn hệ SED.
 - Bỏ sót của constrained: 0,007–0,013 với f2/B0/V2, nhưng 0,081 [0,051; 0,112] với V3. Constrained-cover bỏ sót 0.
 - Nguồn: [rq2_llm_systems_20261110_test_annotated.md](../../docs/measurements/rq2_llm_systems_20261110_test_annotated.md); [f04_rq2.md](../../report/final_tables/f04_rq2.md).
-- Template đạt 0 ở mọi chỉ số — [06 L120](../../report/final_src/06_ket_qua.md).
+- Template đạt 0 ở mọi chỉ số — 06 L120 (`report/final_src/06_ket_qua.md`).
 - So với caption template của cùng timeline: constrained đạt BLEU-4 0,3584 / CIDEr 3,60; cover 0,3639 / 3,63; unconstrained chỉ 0,0147 / 0,116. Tức là constrained gần như template — [caption_ngram_sed_lbr_B0_20261109T172809Z_test_annotated.md](../../docs/measurements/caption_ngram_sed_lbr_B0_20261109T172809Z_test_annotated.md).
 - Kiểm chứng bộ đo bằng người: 60 caption unconstrained của hệ v1 B, một người đọc mù.
   - Mức mention: P 0,896, R 0,936.
   - Cờ "caption có bịa": lexicon có & người có = 0; lexicon có & người không = 2; lexicon không & người có = 2; cả hai không = 56. Kappa khoảng −0,03 (tính lại).
   - Recall của lexicon cho lỗi gọi tên quá cụ thể: 0,568.
 
-  Nguồn: [caption_mention_agreement_20260925.md](../../docs/measurements/caption_mention_agreement_20260925.md). Báo cáo chỉ nêu P/R — [06 L130](../../report/final_src/06_ket_qua.md).
-- Giao diện tiếng Việt dùng mô tả template — [04 L90](../../report/final_src/04_phuong_phap.md). Báo cáo vẫn viết "bộ sinh không thể bịa…" — [04 L75](../../report/final_src/04_phuong_phap.md), mâu thuẫn với tỷ lệ ảo giác của unconstrained.
+  Nguồn: [caption_mention_agreement_20260925.md](../../docs/measurements/caption_mention_agreement_20260925.md). Báo cáo chỉ nêu P/R — 06 L130 (`report/final_src/06_ket_qua.md`).
+- Giao diện tiếng Việt dùng mô tả template — 04 L90 (`report/final_src/04_phuong_phap.md`). Báo cáo vẫn viết "bộ sinh không thể bịa…" — 04 L75 (`report/final_src/04_phuong_phap.md`), mâu thuẫn với tỷ lệ ảo giác của unconstrained.
 
 **RQ3: truy hồi và câu trả lời có bằng chứng** (test, bộ lọc gold, tiếng Anh)
 - nDCG@10 và độ trả lời:
@@ -173,18 +173,18 @@ Về khối lượng và độ chặt, đề tài **vượt rõ** mức thông t
 
   Lọc cứng thắng ở nhóm duration và single_class trên mọi kho; trên kho V3, structured thắng cả nhóm temporal (0,530). Nguồn: cùng các tệp trên.
 - Filter exactness của vector_only chỉ 0,27 (0,49 với V3), so với 1,000 của hybrid.
-- Chương 6–7 **không nhắc vector_only lần nào** (grep "vector" trong 06/07: 0 kết quả). RQ3 được viết lại thành "bộ lọc có cấu trúc đóng góp gì?" — [07 L21](../../report/final_src/07_ket_luan.md), trong khi RQ3 gốc hỏi so sánh ba chế độ — [01 L43](../../report/final_src/01_gioi_thieu.md).
-- Câu trả lời được sinh tất định bằng template; LLM chỉ dùng để phân tích câu hỏi — [ml/retrieval/answer.py L1–7](../../ml/retrieval/answer.py); [04 L119](../../report/final_src/04_phuong_phap.md). Parser: hợp lược đồ 240/240; đúng hoàn toàn 0,855 (template) và 0,925 (paraphrase); đúng điều kiện thời gian 0,767 — [06 L151](../../report/final_src/06_ket_qua.md).
+- Chương 6–7 **không nhắc vector_only lần nào** (grep "vector" trong 06/07: 0 kết quả). RQ3 được viết lại thành "bộ lọc có cấu trúc đóng góp gì?" — 07 L21 (`report/final_src/07_ket_luan.md`), trong khi RQ3 gốc hỏi so sánh ba chế độ — 01 L43 (`report/final_src/01_gioi_thieu.md`).
+- Câu trả lời được sinh tất định bằng template; LLM chỉ dùng để phân tích câu hỏi — [ml/retrieval/answer.py L1–7](../../ml/retrieval/answer.py); 04 L119 (`report/final_src/04_phuong_phap.md`). Parser: hợp lược đồ 240/240; đúng hoàn toàn 0,855 (template) và 0,925 (paraphrase); đúng điều kiện thời gian 0,767 — 06 L151 (`report/final_src/06_ket_qua.md`).
 
 **Độ chặt của quy trình test**
-- 42 lượt SED đã chạy trên test, 10 lượt có cờ dirty. ADR-0045 tự nhận đây là "lần tái sử dụng thích nghi" — [test_ledger L7](../../docs/measurements/test_ledger_20261111.md); [06 L168](../../report/final_src/06_ket_qua.md); [ADR-0045 L211](../../docs/decisions/ADR-0045-lbr-tinh-chinh-bien-va-cham-lai-box.md).
-- Các ablation hậu xử lý v1 (A2/A3/A5) đã đo trên test. Về sau, θ chung và g_max p25 được chọn lại bằng CV trên dev, nhưng PLAN ghi rõ lựa chọn này "cùng hướng A5 đã thấy trên test" — [test_ledger L63](../../docs/measurements/test_ledger_20261111.md); [docs/PLAN.md L470](../../docs/PLAN.md); [04 L67](../../report/final_src/04_phuong_phap.md).
+- 42 lượt SED đã chạy trên test, 10 lượt có cờ dirty. ADR-0045 tự nhận đây là "lần tái sử dụng thích nghi" — [test_ledger L7](../../docs/measurements/test_ledger_20261111.md); 06 L168 (`report/final_src/06_ket_qua.md`); [ADR-0045 L211](../../docs/decisions/ADR-0045-lbr-tinh-chinh-bien-va-cham-lai-box.md).
+- Các ablation hậu xử lý v1 (A2/A3/A5) đã đo trên test. Về sau, θ chung và g_max p25 được chọn lại bằng CV trên dev, nhưng PLAN ghi rõ lựa chọn này "cùng hướng A5 đã thấy trên test" — [test_ledger L63](../../docs/measurements/test_ledger_20261111.md); [docs/PLAN.md L470](../../docs/PLAN.md); 04 L67 (`report/final_src/04_phuong_phap.md`).
 - Hai câu tuyệt đối trong báo cáo:
-  - "Tập test… một lần" — [04 L123](../../report/final_src/04_phuong_phap.md);
-  - "cây bẩn… không dùng cho số chính thức" — [05 L39](../../report/final_src/05_trien_khai.md).
+  - "Tập test… một lần" — 04 L123 (`report/final_src/04_phuong_phap.md`);
+  - "cây bẩn… không dùng cho số chính thức" — 05 L39 (`report/final_src/05_trien_khai.md`).
 
   Trong khi đó, số mốc v1 ensemble C (0,0945/0,0941) lấy từ lượt có cờ dirty — [test_ledger, dòng sed_ensemble_C_clean](../../docs/measurements/test_ledger_20261111.md).
-- Protocol yêu cầu "macro trước, micro kèm" — [evaluation_protocol.md L130–141](../../docs/evaluation_protocol.md). Abstract và kết luận lại dẫn micro trước, và CI chỉ có cho Δ micro — [00 L9](../../report/final_src/00_phan_dau.md); [07 L10](../../report/final_src/07_ket_luan.md).
+- Protocol yêu cầu "macro trước, micro kèm" — [evaluation_protocol.md L130–141](../../docs/evaluation_protocol.md). Abstract và kết luận lại dẫn micro trước, và CI chỉ có cho Δ micro — 00 L9 (`report/final_src/00_phan_dau.md`); 07 L10 (`report/final_src/07_ket_luan.md`).
 
 ### Inferences
 Bảng mức bảo vệ:
@@ -229,13 +229,13 @@ Nhiều mốc đơn giản thật ra **đã có trong docs nhưng không vào b�
 - Nhãn thiếu và nhãn đôi: bỏ 8 bản ghi thiếu nhãn khỏi tập train và gộp 4 cặp gán đôi không làm đổi event-F1 (0,2330 so với 0,2327) — [PAPER_NOTES L98 (S50)](../../docs/PAPER_NOTES.md).
 - Đường cong theo epoch của RQ1 có sẵn ở dạng PNG — [rq1_mechanism_20261008_lf.png](../../docs/measurements/rq1_mechanism_20261008_lf.png).
 - Bảng theo lớp có trong Phụ lục C ([f09_per_class.md](../../report/final_tables/f09_per_class.md)): V2 có 3 lớp F1 = 0, trong đó vehicle_pass_by có 70 sự kiện tham chiếu.
-- Ablation v2 chỉ có 1 seed — [06 L42](../../report/final_src/06_ket_qua.md).
+- Ablation v2 chỉ có 1 seed — 06 L42 (`report/final_src/06_ket_qua.md`).
 
 **Thiếu hẳn**
 - Grep "zero-shot", "linear probe", "learning curve", "BM25/tf-idf" trong docs/measurements, docs/decisions, final_src, ml và scripts: 0 tệp có nội dung (các "khớp" khác chỉ là tệp nhị phân).
-- Không có số thời gian huấn luyện hay GPU-giờ trong báo cáo (grep "GPU-giờ", "phút": 0). Có một số đo độ trễ demo từ một lượt chạy (3,7 s / 0,27 s) — [05 L33](../../report/final_src/05_trien_khai.md).
-- Kiểm định: dùng bootstrap ghép cặp và Welch; không có hiệu chỉnh Holm/Bonferroni (báo cáo có tự nhận ở [06 L30](../../report/final_src/06_ket_qua.md)).
-- Ví dụ lỗi cụ thể: chỉ có một timeline dev S-0009 trên hệ f2 — [04 L92](../../report/final_src/04_phuong_phap.md). Không có ví dụ trước/sau LBR.
+- Không có số thời gian huấn luyện hay GPU-giờ trong báo cáo (grep "GPU-giờ", "phút": 0). Có một số đo độ trễ demo từ một lượt chạy (3,7 s / 0,27 s) — 05 L33 (`report/final_src/05_trien_khai.md`).
+- Kiểm định: dùng bootstrap ghép cặp và Welch; không có hiệu chỉnh Holm/Bonferroni (báo cáo có tự nhận ở 06 L30 (`report/final_src/06_ket_qua.md`)).
+- Ví dụ lỗi cụ thể: chỉ có một timeline dev S-0009 trên hệ f2 — 04 L92 (`report/final_src/04_phuong_phap.md`). Không có ví dụ trước/sau LBR.
 
 ### Inferences
 - Thứ tự ưu tiên theo "tác động trên hội đồng ÷ công sức":
@@ -258,26 +258,26 @@ Nhiều mốc đơn giản thật ra **đã có trong docs nhưng không vào b�
 Bảng đóng góp C1–C4 vẫn là của đề cương. Can thiệp tốt nhất về số liệu (LBR, +64%) và giao thức đánh giá không nằm trong danh sách đóng góp, trong khi C1–C4 đều đã bị hạ xuống "áp dụng và mở rộng". Kết quả là hội đồng dễ đọc thành "nhiều thí nghiệm rời rạc, không có gì mới". Ngoài ra còn tồn đọng nhiều lỗi diễn giải từ lần tự rà soát 03/10.
 
 ### Cited Findings
-- Đóng góp C1–C4 giữ nguyên từ đề cương ("Đề cương nêu bốn đóng góp"); không có LBR hay giao thức đánh giá — [01_gioi_thieu.md L57–66](../../report/final_src/01_gioi_thieu.md). ADR-0021 dời trọng tâm sang C1/C2/C4 từ 24/09 — [ADR-0021](../../docs/decisions/ADR-0021-rq1-ket-qua-am-tinh.md).
-- Mục tiêu (3) có nhắc "tinh chỉnh biên sự kiện" — [01 L33](../../report/final_src/01_gioi_thieu.md), nhưng không có RQ hay đóng góp nào tương ứng. Chương 2 không định vị LBR so với văn liệu hồi quy biên; repo thì đã có Schmid và cs. 2026 về RED/EPN — [RELATED_WORK L378–395](../../docs/RELATED_WORK.md).
-- Báo cáo có 786 dòng nguồn, chỉ 5 hình (một hình kết quả là f01) và 22 bảng (đếm `@@CAP:tbl` và `![]` trong final_src). Kịch bản bảo vệ dài 145 dòng, không có ngân hàng câu hỏi phản biện — [report/slide/kich_ban_bao_ve.md](../../report/slide/kich_ban_bao_ve.md).
+- Đóng góp C1–C4 giữ nguyên từ đề cương ("Đề cương nêu bốn đóng góp"); không có LBR hay giao thức đánh giá — 01_gioi_thieu.md L57–66 (`report/final_src/01_gioi_thieu.md`). ADR-0021 dời trọng tâm sang C1/C2/C4 từ 24/09 — [ADR-0021](../../docs/decisions/ADR-0021-rq1-ket-qua-am-tinh.md).
+- Mục tiêu (3) có nhắc "tinh chỉnh biên sự kiện" — 01 L33 (`report/final_src/01_gioi_thieu.md`), nhưng không có RQ hay đóng góp nào tương ứng. Chương 2 không định vị LBR so với văn liệu hồi quy biên; repo thì đã có Schmid và cs. 2026 về RED/EPN — [RELATED_WORK L378–395](../../docs/RELATED_WORK.md).
+- Báo cáo có 786 dòng nguồn, chỉ 5 hình (một hình kết quả là f01) và 22 bảng (đếm `@@CAP:tbl` và `![]` trong final_src). Kịch bản bảo vệ dài 145 dòng, không có ngân hàng câu hỏi phản biện — `report/slide/kich_ban_bao_ve.md`.
 - Phần **hiện ra** với người đọc:
-  - ledger, freeze, bộ kiểm số liệu, 1.192 kiểm thử — [05 L39–43](../../report/final_src/05_trien_khai.md);
-  - tầng S/C — [04 L59](../../report/final_src/04_phuong_phap.md);
-  - RQ1 âm tính, ECE tăng, giai đoạn P âm tính (gói trong một đoạn), S13 đổi hạng, cSEBB chỉ thắng có điều kiện — [06](../../report/final_src/06_ket_qua.md).
+  - ledger, freeze, bộ kiểm số liệu, 1.192 kiểm thử — 05 L39–43 (`report/final_src/05_trien_khai.md`);
+  - tầng S/C — 04 L59 (`report/final_src/04_phuong_phap.md`);
+  - RQ1 âm tính, ECE tăng, giai đoạn P âm tính (gói trong một đoạn), S13 đổi hạng, cSEBB chỉ thắng có điều kiện — 06 (`report/final_src/06_ket_qua.md`).
 - Phần **không hiện**: S10, S48, S55, S57, chi tiết đảo chiều ở S56, mốc LBR, κ của bộ đo caption, hybrid so với vector, accuracy của bộ phân loại, chi phí tính toán, 70 phát hiện trong PAPER_NOTES.
-- Lỗi diễn giải trong tự rà 03/10 ([report/danh_gia_bao_cao_20261003.md L54–71](../../report/danh_gia_bao_cao_20261003.md)) **vẫn còn** trong final_src:
-  - **K02** suy diễn giấy phép mô hình — [03 L7](../../report/final_src/03_du_lieu.md);
-  - **K03** "gán nhãn độc lập", "người với người", "cải thiện nhỏ hơn… không phân biệt được" — [03 L62](../../report/final_src/03_du_lieu.md); [06 L36](../../report/final_src/06_ket_qua.md);
-  - **K04** "cross-entropy… không phạt" — [04 L38](../../report/final_src/04_phuong_phap.md);
-  - **K07** "không thể bịa" — [04 L75](../../report/final_src/04_phuong_phap.md);
-  - **K09** "hiệu số… là một cận dưới" — [04 L131](../../report/final_src/04_phuong_phap.md);
-  - **K11** "349 lỗi là bỏ sót" — [06 L66](../../report/final_src/06_ket_qua.md);
-  - **K12** "không phải nhận dạng lớp" — [06 L36](../../report/final_src/06_ket_qua.md), [04 L61](../../report/final_src/04_phuong_phap.md); trong khi lbr_diagnosis có 482 FN loại miss_other_class_overlap;
-  - **K13** "tuyệt đối" — [06 L161](../../report/final_src/06_ket_qua.md), [07 L21](../../report/final_src/07_ket_luan.md);
-  - **K16** "một lần" và "cây bẩn" — [04 L123](../../report/final_src/04_phuong_phap.md), [05 L39](../../report/final_src/05_trien_khai.md).
-  - Đã xử lý: K14 ([02 L75](../../report/final_src/02_co_so_ly_thuyet.md)) và K15 ([07 L17](../../report/final_src/07_ket_luan.md)).
-- Lỗi mới phát hiện: câu λ "không làm giảm macro-F1" — [04 L38](../../report/final_src/04_phuong_phap.md) so với [consistency_sweep](../../docs/measurements/consistency_sweep_datasec_20260923.md).
+- Lỗi diễn giải trong tự rà 03/10 (report/danh_gia_bao_cao_20261003.md L54–71 (`report/danh_gia_bao_cao_20261003.md`)) **vẫn còn** trong final_src:
+  - **K02** suy diễn giấy phép mô hình — 03 L7 (`report/final_src/03_du_lieu.md`);
+  - **K03** "gán nhãn độc lập", "người với người", "cải thiện nhỏ hơn… không phân biệt được" — 03 L62 (`report/final_src/03_du_lieu.md`); 06 L36 (`report/final_src/06_ket_qua.md`);
+  - **K04** "cross-entropy… không phạt" — 04 L38 (`report/final_src/04_phuong_phap.md`);
+  - **K07** "không thể bịa" — 04 L75 (`report/final_src/04_phuong_phap.md`);
+  - **K09** "hiệu số… là một cận dưới" — 04 L131 (`report/final_src/04_phuong_phap.md`);
+  - **K11** "349 lỗi là bỏ sót" — 06 L66 (`report/final_src/06_ket_qua.md`);
+  - **K12** "không phải nhận dạng lớp" — 06 L36 (`report/final_src/06_ket_qua.md`), 04 L61 (`report/final_src/04_phuong_phap.md`); trong khi lbr_diagnosis có 482 FN loại miss_other_class_overlap;
+  - **K13** "tuyệt đối" — 06 L161 (`report/final_src/06_ket_qua.md`), 07 L21 (`report/final_src/07_ket_luan.md`);
+  - **K16** "một lần" và "cây bẩn" — 04 L123 (`report/final_src/04_phuong_phap.md`), 05 L39 (`report/final_src/05_trien_khai.md`).
+  - Đã xử lý: K14 (02 L75 (`report/final_src/02_co_so_ly_thuyet.md`)) và K15 (07 L17 (`report/final_src/07_ket_luan.md`)).
+- Lỗi mới phát hiện: câu λ "không làm giảm macro-F1" — 04 L38 (`report/final_src/04_phuong_phap.md`) so với [consistency_sweep](../../docs/measurements/consistency_sweep_datasec_20260923.md).
 
 ### Inferences
 - Nên viết lại mạch truyện thành **một luận điểm** (xem cuối mục 2) và thêm hai đóng góp, đều ở mức "áp dụng và mở rộng", không dùng chữ "lần đầu":
@@ -304,8 +304,8 @@ Thí nghiệm mới (ablation LBR trên OOF, mốc zero-shot, đánh giá ngư�
 ### Cited Findings
 - Dữ liệu per-query của truy hồi đã có trong JSON (khóa `per_query`, `paired_ndcg@10`) — [retrieval_benchmark_test_lbrv2_gold_20261110.json](../../docs/measurements/retrieval_benchmark_test_lbrv2_gold_20261110.json).
 - Dự đoán OOF của B0 và sự kiện LBR cross-fit (dev) đã nằm trong freeze: `sed_oof_B0_h5_20261008T130849Z`, `sed_filtered_B0_oof_dev_20261107T181008Z`, `sed_lbr_oofevents_*` — [artifact_freeze_20261111.md L9–26](../../docs/measurements/artifact_freeze_20261111.md).
-- Các script vẽ bảng/hình đã có sẵn: `scripts.build_final_tables`, `scripts.build_final_figures` — [CLAUDE.md §3](../../CLAUDE.md); [06 L92](../../report/final_src/06_ket_qua.md).
-- Luật dự án: không chọn gì trên test; mọi lượt test mới phải ghi trước và vào ledger — [CLAUDE.md §5](../../CLAUDE.md); [04 L123](../../report/final_src/04_phuong_phap.md).
+- Các script vẽ bảng/hình đã có sẵn: `scripts.build_final_tables`, `scripts.build_final_figures` — [CLAUDE.md §3](../../CLAUDE.md); 06 L92 (`report/final_src/06_ket_qua.md`).
+- Luật dự án: không chọn gì trên test; mọi lượt test mới phải ghi trước và vào ledger — [CLAUDE.md §5](../../CLAUDE.md); 04 L123 (`report/final_src/04_phuong_phap.md`).
 
 ### Inferences
 **T0: trước 28/11, không chạm test mới**

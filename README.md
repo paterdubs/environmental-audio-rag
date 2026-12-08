@@ -3,10 +3,10 @@
 Khóa luận Khoa học dữ liệu (IUH K18): **"Xây dựng hệ thống phát hiện, sinh mô tả và truy vấn sự kiện
 âm thanh môi trường dựa trên RAG"**.
 
-> **Trạng thái (24/11/2026):** hệ thống hoàn chỉnh, mọi số đã khóa và báo cáo chính thức đã dựng
-> ([PDF](report/Khoa_luan_environmental_audio_rag.pdf)). Chỉ còn field test bằng clip điện thoại và
-> đọc lại trước hạn nộp 28/11. Không train lại, không mở thêm test. Tiến độ chi tiết:
-> [CLAUDE.md §3](CLAUDE.md).
+> **Trạng thái (08/12/2026):** hệ thống hoàn chỉnh, mọi số đã khóa. Bản nộp là bản gọn v2
+> ([PDF](report/Khoa_luan_environmental_audio_rag_ban_gon_v2.pdf), 111 trang); slide bảo vệ là
+> [report/slide_bao_ve_hoi_dong_v3.pptx](report/slide_bao_ve_hoi_dong_v3.pptx). Không train lại, không mở thêm test.
+> Tiến độ chi tiết: [CLAUDE.md §3](CLAUDE.md).
 
 ## 0. Người mới: đọc theo thứ tự này
 
@@ -15,7 +15,7 @@ Mục tiêu là trong khoảng nửa ngày nắm được hệ thống làm gì,
 | Bước | Đọc | Để hiểu |
 |---|---|---|
 | 1 | README này (mục 1–3) | Bài toán, kết quả chính, hệ thống cuối |
-| 2 | [Báo cáo khóa luận (PDF)](report/Khoa_luan_environmental_audio_rag.pdf): tóm tắt, Chương 1, Chương 7 | Câu hỏi nghiên cứu và kết luận, đọc trước để biết đích |
+| 2 | [Báo cáo khóa luận (PDF)](report/Khoa_luan_environmental_audio_rag_ban_gon_v2.pdf): tóm tắt, Chương 1, Chương 7 | Câu hỏi nghiên cứu và kết luận, đọc trước để biết đích |
 | 3 | Báo cáo Chương 3–5 | Dữ liệu, phương pháp, triển khai |
 | 4 | Báo cáo Chương 6 | Kết quả RQ1–RQ3 và cách đọc từng bảng |
 | 5 | [docs/evaluation_protocol.md](docs/evaluation_protocol.md) | Số nào có nghĩa, số nào **không** được diễn giải |
@@ -23,7 +23,7 @@ Mục tiêu là trong khoảng nửa ngày nắm được hệ thống làm gì,
 | 7 | [docs/SYSTEM.md](docs/SYSTEM.md) | Đặc tả kỹ thuật đầy đủ khi cần chi tiết |
 | 8 | [docs/decisions/](docs/decisions/) (ADR) | Vì sao chọn mỗi quyết định; ADR mới nhất là 0041–0050 |
 | 9 | [docs/PAPER_NOTES.md](docs/PAPER_NOTES.md) | Mọi thí nghiệm, kể cả kết quả âm tính, kèm file bằng chứng |
-| 10 | [report/slide/kich_ban_bao_ve.md](report/slide/kich_ban_bao_ve.md), [report/slide_bao_ve.pptx](report/slide_bao_ve.pptx) | Kịch bản bảo vệ (bản 11/11, chưa có backfill và mô tả gộp) |
+| 10 | [report/slide/kich_ban_bao_ve_hoi_dong_v3.md](report/slide/kich_ban_bao_ve_hoi_dong_v3.md), [report/slide_bao_ve_hoi_dong_v3.pptx](report/slide_bao_ve_hoi_dong_v3.pptx) | Kịch bản và slide bảo vệ trước hội đồng |
 
 Câu hỏi hội đồng hay hỏi và chỗ trả lời: hybrid có hơn vector không (Chương 6, mục backfill, ADR-0049);
 "0 ảo giác" có phải do cấu tạo không (Chương 6, mục mô tả so với nhãn gốc); vì sao RQ1 âm tính
