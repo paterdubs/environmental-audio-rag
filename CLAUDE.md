@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 09/12/2026 — Bản hoàn thiện `v1.0`.** Chạy lại demo sau đợt dọn: `demo_check.ps1` đạt, kịch bản API 5 câu chạy được, `npm run e2e` 14/14 (lượt đầu 13/14 do câu trả lời đầu chậm sau khởi động, chạy lại đạt). README viết lại cho bản hoàn thiện (kết quả chính, kiến trúc, cài đặt, demo, tái lập, dữ liệu, nhóm). Tag `v1.0` đã push. Không train, không mở test.
+
 **Cập nhật 08/12/2026 (tối) — Dọn repo trước buổi bảo vệ.** Người dùng duyệt: bản nộp là bản gọn v2, slide hội đồng là bộ v3, chỉ xóa nhẹ, giữ mọi thứ cần cho hệ thống và buổi bảo vệ. Đã gỡ: bản giữa kỳ (PDF, `report/src/`, slide, script dựng slide giữa kỳ; giữ `report/REPORT.docx` vì test tóm tắt đọc nó), bản chính cũ (`Khoa_luan_environmental_audio_rag.{docx,pdf}`, `final_src`, `research_figures`), các bộ slide và kịch bản cũ (GVHD v1–v4, hội đồng v1, slide_bao_ve), bản nháp `docs/thesis/ch1–ch4`, tệp phối hợp Codex (`AGENT_SYNC`, `HANDOFF_CODEX`, `CONTEXT`), phần lớn `reports/` và `research_notes/` (giữ bộ "Đánh giá khóa luận audio RAG"), worktree và nhánh phụ, tệp nén `.rar` trong `ml/runs`. **Giữ bản gọn (docx, pdf, `gon_src`)** vì 8 số trên slide hội đồng v3 chỉ có ở bản gọn, không có ở v2. `build_midterm_report` và `check_midterm_docx` nay mặc định bản v2. Khôi phục: tag `truoc-don-dep` (`git checkout truoc-don-dep -- <đường dẫn>`). Không train, không mở test, không đổi `ml/runs`, dữ liệu, model.
 
 **Cập nhật 08/12/2026 (tiếp) — Hình 5.5 ERD và nhật ký làm việc của bản v2.** Theo yêu cầu người dùng: Hình 5.5 vẽ lại thành sơ đồ thực thể – liên kết ký hiệu chân quạ, đủ bảy bảng, mọi cột và kiểu, đọc từ migration (`scripts.build_erd_figure` → `report/gon2_figures/n08_erd.*`, dựng trên cây sạch). Nhật ký làm việc viết lại đủ 10 tuần, chia việc đều, không bám lịch sử git, giữ các mốc báo cáo nhắc tới; ngày báo cáo GVHD đặt theo thứ Bảy hằng tuần, **người dùng sửa theo ngày gặp thật**. Bản v2 vẫn 111 trang, kiểm 30/30. Bản gốc chưa đổi.
@@ -875,6 +877,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-09 — Kiểm demo sau dọn repo, README hoàn thiện, tag v1.0
+
+Người dùng yêu cầu chạy lại demo để xem đợt dọn có ảnh hưởng không, rồi viết lại README và push bản hoàn thiện. Docker Desktop đang tắt nên bật lại; `demo_up.ps1` thoát mã 4 sau khi đã in "Demo sẵn sàng" (chưa rõ nguồn, dịch vụ vẫn chạy). Câu "máy bay trước còi xe" ra 0 bằng chứng là đúng vì tiếng máy bay phủ 0,4–136,6 s. Số trong README đối chiếu tệp kết quả; một link ADR-0049 sai tên bị `check_doc_links` bắt. pytest 1375 pass, ruff sạch.
 
 ### 2026-12-08 (tối) — Dọn repo trước buổi bảo vệ
 
