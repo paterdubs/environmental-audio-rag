@@ -195,7 +195,8 @@ def test_defense_v4_short_deck_matches_its_script(tmp_path: Path):
 V5_FIGURES = sorted({
     *[ui.SLIDE_FIG / f"{name}.png" for name in (
         "y01_sed_pipeline", "y02_transfer", "y03_rag_grammar", "y07_lbr_mechanism",
-        "y08_duplicate_pair", "x01_s0009_problem", "x03_coverage_chain", "x04_metric_concept")],
+        "y08_duplicate_pair", "y09_contribution_map", "x01_s0009_problem", "x03_coverage_chain",
+        "x04_metric_concept")],
     *[ui.GON / f"{name}.png" for name in (
         "o01_system_overview", "r01_data_profile", "r04_sed_journey", "r05_fn_breakdown")],
     *[ui.SLIDE_FIG / f"{name}.png" for name in (
@@ -205,24 +206,41 @@ V5_FIGURES = sorted({
 })
 
 
+def _title(slide) -> str:
+    return next((sh.text_frame.text for sh in slide.shapes if sh.name == "Title"), "")
+
+
+def _kicker(slides, title: str) -> str:
+    """Dòng tên phần (chữ PHẦN …) của slide có tiêu đề `title`."""
+    slide = next(s for s in slides if _title(s) == title)
+    return next(sh.text_frame.text for sh in slide.shapes
+                if sh.has_text_frame and sh.text_frame.text.startswith("PHẦN "))
+
+
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V5_FIGURES)),
                     reason="cần DOCX nguồn và hình sinh sẵn")
 def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
     path = tmp_path / "slide_bao_ve_hoi_dong_v5.pptx"
     build_defense_slides.build(path, "v5")
 
-    assert defense_v5.TOTAL == 23
+    assert defense_v5.TOTAL == 26
     _assert_clean_deck(path, defense_v5.TOTAL)
-    assert check_style.problems(path, defense_v5.TEXT_SLIDES) == []
+    assert check_style.problems(path, defense_v5.TEXT_SLIDES, check_style.limits_for(path)) == []
     assert check_sync.problems(path, defense_v5.SCRIPT, main=defense_v5.TOTAL,
                                glossary_rules=False) == []
     slides = list(Presentation(str(path)).slides)
     first = slides[0].notes_slide.notes_text_frame.text
     assert "25 phút" not in first and "**" not in first
     # Kiểu đơn giản: không slide nội dung nào quá 80 tiếng trên mặt slide (gồm dòng tên phần và
-    # câu ý chính dưới tiêu đề, thêm 15/12 khi người dùng thấy bộ v5 quá trống).
+    # câu ý chính dưới tiêu đề, thêm 15/12 khi người dùng thấy bộ v5 quá trống); riêng slide so
+    # sánh với văn liệu theo `WORD_OVERRIDES` vì mỗi dòng có tên tác giả và năm.
+    titles = {n: _title(s) for n, s in enumerate(slides, start=1)}
+    limits = dict(defense_v5.WORD_OVERRIDES)
     counts = dict(check_style.word_counts(path))
-    assert max(counts[n] for n in range(2, defense_v5.TOTAL)) <= 80
+    assert all(counts[n] <= limits.get(titles[n], 80) for n in range(2, defense_v5.TOTAL))
+    # Nhãn mức đóng góp: LBR là phần nhóm đề xuất, các slide lý thuyết là phần dùng lại.
+    assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "5.3 Phương pháp cải thiện: LBR")
+    assert "DÙNG LẠI" in _kicker(slides, "3.2 Học chuyển giao")
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),

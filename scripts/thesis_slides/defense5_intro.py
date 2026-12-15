@@ -10,20 +10,23 @@ from __future__ import annotations
 from scripts.midterm_slides import kit
 from scripts.midterm_slides.deck import Deck
 from scripts.thesis_slides import plain, ui
+from scripts.thesis_slides.defense5_end import ADVISORS
 from scripts.thesis_slides.plain import BLUE, INK, LEFT, MUTED, NAVY, RED, Num, Word
 
 GON, SLIDE_FIG, SHOTS = ui.GON, ui.SLIDE_FIG, ui.SHOTS
 AGENDA_TITLE = "Nội dung"
 QUESTIONS_TITLE = "1.2 Câu hỏi nghiên cứu"
-# Bảy phần theo bố cục người dùng duyệt, kèm các mục con (không ghi số mục để khỏi phải đọc số).
+# Bảy phần theo bố cục người dùng duyệt, thêm phần 8 đóng góp (15/12, thầy dặn tách rõ cái của
+# nhóm), kèm các mục con (không ghi số mục để khỏi phải đọc số).
 AGENDA = [
     ("Giới thiệu bài toán", "Bài toán · Câu hỏi nghiên cứu"),
     ("Tổng quan hệ thống", "Kiến trúc · Giao diện"),
     ("Cơ sở lý thuyết", "SED · Học chuyển giao · RAG"),
-    ("Dữ liệu", "Hai bộ dữ liệu · Kiểm trùng, chia tập"),
-    ("Phương pháp", "Các phiên bản · Chỗ cần cải thiện · LBR"),
+    ("Dữ liệu", "Hai bộ dữ liệu · Kiểm trùng"),
+    ("Phương pháp", "Các phiên bản · Chỗ cần sửa · LBR"),
     ("Độ đo", "F1 theo sự kiện · Độ phủ · nDCG@10"),
-    ("Kết quả", "Ba câu hỏi · LBR · Kết luận"),
+    ("Kết quả", "Ba câu hỏi · LBR · Độ phủ"),
+    ("Đóng góp và kết luận", "Của nhóm, dùng lại · So sánh"),
 ]
 SKETCH = "Sơ đồ dựng tay"
 
@@ -48,9 +51,8 @@ def cover(deck: Deck) -> None:
             [kit.Run("Phạm Hoàng Phát", bold=True, color=NAVY), kit.Run("  22703861", color=MUTED)],
             [kit.Run("Thân Trọng Tính", bold=True, color=NAVY), kit.Run("  22665711", color=MUTED)],
         ]),
-        (x + 3.75, w - 3.75, "Giảng viên hướng dẫn", [
-            [kit.Run("TS. Huỳnh Công Bằng", bold=True, color=NAVY)],
-        ]),
+        (x + 3.75, w - 3.75, "Giảng viên hướng dẫn",
+         [[kit.Run(name, bold=True, color=NAVY)] for name in ADVISORS]),
     ]
     for left, width, label, lines in people:
         kit.text(slide, left, 5.15, width, 0.32, label, size=14, color=MUTED)
@@ -124,7 +126,8 @@ def interface(deck: Deck) -> None:
 
 def theory_sed(deck: Deck) -> None:
     slide = plain.page(deck, 3, "3.1 Phát hiện sự kiện âm thanh (SED)",
-                       "Từ sóng âm đến hộp sự kiện có giây bắt đầu và giây kết thúc")
+                       "Từ sóng âm đến hộp sự kiện có giây bắt đầu và giây kết thúc",
+                       tags=("reuse",))
     plain.figure_row(slide, SLIDE_FIG / "y01_sed_pipeline.png", [
         Word("**Nhãn mạnh:** biết lúc bắt đầu, kết thúc", 19),
         Word("**Nhãn yếu:** chỉ biết có lớp nào", 19),
@@ -134,7 +137,8 @@ def theory_sed(deck: Deck) -> None:
 
 def theory_transfer(deck: Deck) -> None:
     slide = plain.page(deck, 3, "3.2 Học chuyển giao",
-                       "Học trước trên dữ liệu lớn, rồi chuyển sang bài toán có ít nhãn")
+                       "Học trước trên dữ liệu lớn, rồi chuyển sang bài toán có ít nhãn",
+                       tags=("reuse",))
     plain.figure_side(slide, SLIDE_FIG / "y02_transfer.png", [
         Num("527 lớp", "AudioSet, hơn 5.000 giờ"),
         Word("PANNs CNN14 · BEATs", 20),
@@ -145,7 +149,8 @@ def theory_transfer(deck: Deck) -> None:
 
 def theory_language(deck: Deck) -> None:
     slide = plain.page(deck, 3, "3.3 RAG và giải mã có ràng buộc",
-                       "Lọc cứng trước, xếp theo nghĩa sau; ngữ pháp chặn từ ngoài danh sách")
+                       "Lọc cứng trước, xếp theo nghĩa sau; ngữ pháp chặn từ ngoài danh sách",
+                       tags=("reuse", "extend"))
     plain.figure_row(slide, SLIDE_FIG / "y03_rag_grammar.png", [
         Word("**Ảo giác:** nhắc điều không có trong nguồn", 19),
         Word("**Lọc trước:** điều kiện cứng luôn đúng", 19),
@@ -155,7 +160,8 @@ def theory_language(deck: Deck) -> None:
 
 def datasets(deck: Deck) -> None:
     slide = plain.page(deck, 4, "4.1 Hai bộ dữ liệu: DataSEC và DataSED",
-                       "Một bộ nhãn yếu để học thêm, một bộ nhãn mạnh để đo kết quả")
+                       "Một bộ nhãn yếu để học thêm, một bộ nhãn mạnh để đo kết quả",
+                       tags=("reuse",))
     plain.figure_side(slide, GON / "r01_data_profile.png", [
         Num("5.048", "đoạn DataSEC · 23,71 giờ · nhãn yếu"),
         Num("717", "bản ghi DataSED · 18,68 giờ · nhãn mạnh"),
@@ -164,7 +170,8 @@ def datasets(deck: Deck) -> None:
 
 def dedup(deck: Deck) -> None:
     slide = plain.page(deck, 4, "4.2 Kiểm trùng và chia tập",
-                       "Kiểm trùng giữa hai bộ dữ liệu trước khi chia tập, để không rò dữ liệu")
+                       "Kiểm trùng giữa hai bộ dữ liệu trước khi chia tập, để không rò dữ liệu",
+                       tags=("extend", "found"))
     plain.figure_side(slide, SLIDE_FIG / "y08_duplicate_pair.png", [
         Num("1,000000", "độ giống trên 35 s", RED),
         Num("11", "đoạn DataSEC bị loại"),

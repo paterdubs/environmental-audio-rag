@@ -1,13 +1,14 @@
 # Kịch bản bảo vệ khóa luận trước hội đồng (bộ slide v5)
 
-Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 23 slide (bìa, nội dung, 21 slide của bảy phần), bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint. Bản Word để cầm đọc: `scripts.thesis_slides.script_docx --source report/slide/kich_ban_bao_ve_hoi_dong_v5.md`.
+Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 26 slide (bìa, nội dung, 24 slide của tám phần), tám phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả, đóng góp và kết luận). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint. Bản Word để cầm đọc: `scripts.thesis_slides.script_docx --source report/slide/kich_ban_bao_ve_hoi_dong_v5.md`.
 
 **Cách dùng**
 
 - Chữ thường: đọc thành tiếng, giọng nói chuyện với thầy, không cần thuộc từng chữ. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
-- Thời lượng: khoảng 20 phút (slide 5 dài nhất, khoảng 3 phút, vì giải thích từng ô của hình). Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
-- Hai người trình bày: Phát đọc slide 1–11 (phần 1–4: bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 12–23 (phần 5–7: phương pháp, độ đo, kết quả). Chỗ đổi người có dấu ⇄.
+- Thời lượng: khoảng 23 phút (slide 5 dài nhất, khoảng 3 phút, vì giải thích từng ô của hình; phần 8 về đóng góp thêm khoảng 3 phút). Nếu bị giới hạn 20 phút, rút slide 5 còn khoảng 1 phút (chỉ đọc hai luồng, bỏ phần giải thích từng ô). Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
+- Hai người trình bày: Phát đọc slide 1–11 (phần 1–4: bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 12–26 (phần 5–8: phương pháp, độ đo, kết quả, đóng góp và kết luận). Chỗ đổi người có dấu ⇄.
 - Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, nói ý trước rồi mới đọc số, đọc chậm.
+- Nhãn màu sau tên phần ở góc trên (dùng lại, phát triển thêm, nhóm tìm ra, nhóm đề xuất) cho biết phần đó thuộc mức đóng góp nào. Không cần đọc ở từng slide: giới thiệu một câu ở slide 2, giải thích đủ ở slide 22.
 - Bộ này không có phụ lục. Khi thầy hỏi sâu (chia tập, PSDS, kiến trúc, so với nhãn gốc…), mở bộ v3 `report/slide_bao_ve_hoi_dong_v3.pptx` làm dự phòng.
 
 ---
@@ -22,9 +23,11 @@ Em sẽ trình bày phần đầu, gồm bài toán, hệ thống, cơ sở lý 
 
 ## Slide 2 · Nội dung (khoảng 20 giây, Phát)
 
-*Chỉ vào: danh sách bảy phần.*
+*Chỉ vào: danh sách tám phần.*
 
-Bài trình bày của nhóm em gồm bảy phần như thầy thấy trên màn hình: giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo và cuối cùng là kết quả. Riêng phần phương pháp, nhóm em kể theo đúng quá trình làm: hệ thống đã cải thiện qua các phiên bản ra sao, nhóm em tìm ra chỗ cần cải thiện bằng cách nào, và đã cải thiện bằng phương pháp gì.
+Bài trình bày của nhóm em gồm tám phần như thầy thấy trên màn hình: giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả, và cuối cùng là đóng góp và kết luận. Riêng phần phương pháp, nhóm em kể theo đúng quá trình làm: hệ thống đã cải thiện qua các phiên bản ra sao, nhóm em tìm ra chỗ cần cải thiện bằng cách nào, và đã cải thiện bằng phương pháp gì.
+
+Ở góc trên mỗi slide, nhóm em ghi rõ phần đó là dùng lại của người khác, phát triển thêm, điều nhóm em tìm ra, hay phần nhóm em đề xuất, để thầy dễ phân biệt.
 
 ---
 
@@ -360,7 +363,63 @@ Lý do là bộ sinh mô tả và bộ lọc chỉ làm việc trên những s�
 
 ---
 
-## Slide 22 · 7.6 Kết luận (khoảng 1 phút, Tính)
+## Slide 22 · 8.1 Dùng lại, phát triển thêm và đề xuất (khoảng 1 phút, Tính)
+
+Phần cuối, nhóm em xin nói rõ đâu là đóng góp của nhóm em và đâu là phần dùng lại của người khác. Sơ đồ này có năm cột theo các khâu của hệ thống, và bốn hàng theo bốn mức.
+
+*Chỉ vào: hàng xám dưới cùng.*
+
+Hàng dưới cùng là phần nhóm em dùng lại: các bộ dữ liệu DataSEC, DataSED và AudioSet; các mô hình PANNs, BEATs, Frame-MobileNet cùng cách đặt biên cSEBB; mô hình ngôn ngữ Qwen chạy bằng llama.cpp; BGE-M3 với PostgreSQL và pgvector; và hai thư viện tính chỉ số. Với các thành phần này nhóm em chỉ chọn, cấu hình và so sánh, nên không tính là đóng góp.
+
+*Chỉ vào: hàng viền cam.*
+
+Hàng thứ hai là phần nhóm em phát triển thêm từ ý đã có, trong báo cáo ghi là áp dụng và mở rộng: kiểm trùng giữa hai bộ dữ liệu, ngữ pháp riêng cho từng bản ghi khi sinh mô tả, điều kiện trước, sau giữa hai sự kiện cùng chế độ bổ sung khi truy hồi, và chỉ số bám sát có xét thời gian.
+
+*Chỉ vào: hàng viền đỏ.*
+
+Hàng thứ ba là những điều nhóm em tìm ra khi đo: hai bộ dữ liệu chung bản ghi gốc; hộp sự kiện đúng bị loại ở bước ghép; độ phủ sự kiện quyết định mô tả và truy hồi; và kết quả SED trên DataSED, bộ mà bài công bố chưa có mô hình cơ sở.
+
+*Chỉ vào: ô xanh lá.*
+
+Ô duy nhất tô đặc là phần nhóm em đề xuất: LBR. Nhãn màu ở góc trên các slide trước cũng theo đúng bốn mức này.
+
+---
+
+## Slide 23 · 8.2 So với nghiên cứu gần nhất (khoảng 1 phút 15 giây, Tính)
+
+Với mỗi phần phát triển thêm, nhóm em đặt cạnh công trình gần nhất mà nhóm em đã đọc, để thầy thấy nhóm em làm thêm được gì.
+
+*Chỉ vào: dòng Biên sự kiện.*
+
+Về biên sự kiện, Ebbers và cộng sự năm 2024 đặt biên bằng một luật cố định, chính là cSEBB nhóm em đang dùng; Schmid và cộng sự năm 2026 đưa phần học biên vào trong mô hình, nên muốn dùng phải huấn luyện lại. LBR của nhóm em học sau mô hình, nên không phải huấn luyện lại.
+
+*Chỉ vào: các dòng còn lại.*
+
+Về ảo giác của mô tả, ECHO năm 2024 và TAC năm 2026 đo lỗi sau khi mô tả đã sinh ra, và ECHO không xét thời gian. Nhóm em chặn ngay lúc sinh bằng ngữ pháp, và kiểm cả thời gian lẫn thứ tự.
+
+Về kiểm trùng, Weck và Serra năm 2023 tìm bản trùng giữa các tập của một bộ dữ liệu, còn Wijngaard và cộng sự năm 2025 đo mức chồng lấn giữa nhiều bộ. Nhóm em áp vào cặp DataSEC và DataSED, và nghe lại 35 cặp nghi ngờ trước khi loại.
+
+Về RAG, LA-RAG năm 2026 lưu sự kiện trong cơ sở dữ liệu SQL và lọc theo cửa sổ thời gian; nhóm em thêm điều kiện quan hệ giữa hai sự kiện, để hỏi được câu như "tiếng còi xe sau tiếng chó sủa".
+
+Cuối cùng, bài công bố DataSED của Fredianelli và cộng sự năm 2025 chưa có mô hình cơ sở, và trong phạm vi nhóm em tra cứu thì chưa thấy ai báo kết quả SED trên bộ này. Vì vậy kết quả của nhóm em, có kèm khoảng tin cậy, có thể làm mốc cho người làm sau.
+
+---
+
+## Slide 24 · 8.3 Đóng góp chính của nhóm (khoảng 1 phút, Tính)
+
+Nếu phải nói gọn phần thật sự của nhóm em, thì đó là một phương pháp nhóm em đề xuất và ba điều nhóm em tìm ra.
+
+*Chỉ vào: cột trái.*
+
+Phương pháp là LBR. Trên tập kiểm tra, F1 theo sự kiện tăng từ 0,1806 lên 0,2965; khoảng tin cậy 95% của hiệu từ +0,0741 đến +0,1593, không chứa 0. Bên trong LBR là cây tăng cường gradient có sẵn; phần của nhóm em là tìm đúng chỗ hỏng rồi sửa ở đó, không phải huấn luyện lại SED.
+
+*Chỉ vào: cột phải.*
+
+Ba điều nhóm em tìm ra. Thứ nhất, 11 đoạn DataSEC trùng với bản ghi DataSED, nhóm em đã loại trước khi chia tập. Thứ hai, 789 sự kiện bị bỏ dù mô hình đã nghe ra với xác suất từ 0,9 trở lên, và đó là lý do nhóm em làm LBR. Thứ ba, độ phủ sự kiện, chứ không phải F1, quyết định mô tả và truy hồi đúng đến đâu.
+
+---
+
+## Slide 25 · 8.4 Kết luận (khoảng 1 phút, Tính)
 
 Em xin tóm tắt lại kết luận.
 
@@ -372,6 +431,6 @@ Hạn chế lớn nhất là tập kiểm tra còn nhỏ, chỉ 139 bản ghi, v
 
 ---
 
-## Slide 23 · Cảm ơn (khoảng 15 giây, Tính)
+## Slide 26 · Cảm ơn (khoảng 15 giây, Tính)
 
 Tóm lại trong một câu: mô tả và câu trả lời đúng đến đâu là do bước phát hiện tìm ra được bao nhiêu sự kiện. Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin cảm ơn thầy đã lắng nghe, và rất mong nhận được câu hỏi và góp ý của thầy ạ.

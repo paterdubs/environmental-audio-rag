@@ -15,7 +15,10 @@ không còn slide dồn lên nửa trên. Màu số theo nghĩa: xanh đậm là
 đỏ là chỗ lỗi tìm ra.
 
 Đầu slide (`page`): dòng tên phần nhỏ phía trên, tiêu đề đánh số, một câu ý chính màu xám bên dưới,
-và vạch tiến độ bảy phần (phần đang trình bày tô đậm), để thầy luôn biết đang ở đâu.
+và vạch tiến độ tám phần (phần đang trình bày tô đậm), để thầy luôn biết đang ở đâu.
+
+Nhãn mức đóng góp (`tags`, thầy dặn tách rõ cái của nhóm và cái dùng lại): ghi ngay sau tên phần,
+mỗi mức một màu, cùng màu với sơ đồ đóng góp ở slide 8.1 (`LEVELS`).
 
 Nền (người dùng thấy nền trắng quá trống): nền xám xanh nhạt, nội dung đặt trong một khung trắng bo
 góc có bóng mờ, và họa tiết góc phải trên lấy từ bìa IUH (tam giác xanh đậm, vạch vàng chéo).
@@ -49,7 +52,7 @@ CONTENT_H = CONTENT_BOTTOM - CONTENT_TOP
 TITLE_PT = 28
 KICKER_PT = 14
 LEAD_PT = 17
-SECTIONS = 7
+SECTIONS = 8
 TRACK_DONE, TRACK_TODO = "9DB2CE", "D5DCE5"
 PAGE_BG = "EEF2F7"
 PANEL_LINE = "DCE3EC"
@@ -61,6 +64,15 @@ VALUE_PT = 36
 CAPTION_PT = 14
 CAPTION_H = 0.42
 COLUMN_GAP = 0.6
+KICKER_W = 6.9            # dòng tên phần dừng trước vạch tiến độ
+AMBER, REUSE = "B45309", MUTED
+# Bốn mức đóng góp: nhãn trên dòng tên phần và màu trong sơ đồ 8.1 (figures_v5.LEVEL_COLORS).
+LEVELS = {
+    "propose": ("NHÓM ĐỀ XUẤT", GREEN),
+    "extend": ("PHÁT TRIỂN THÊM", AMBER),
+    "found": ("NHÓM TÌM RA", RED),
+    "reuse": ("DÙNG LẠI", REUSE),
+}
 
 
 @dataclass(frozen=True)
@@ -84,11 +96,12 @@ Block = Num | Word
 
 
 def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
-         chrome: bool = True):
+         chrome: bool = True, tags: Sequence[str] = ()):
     """Slide nội dung: nền xám xanh nhạt, khung trắng chứa nội dung, tiêu đề đánh số theo mục.
 
     Bỏ ô số phần ("05") của khung chung: số mục đã nằm trong tiêu đề. `chrome` thêm dòng tên phần
-    và vạch tiến độ; `lead` là câu ý chính xám dưới tiêu đề (không chứa số cần đọc).
+    và vạch tiến độ; `lead` là câu ý chính xám dưới tiêu đề (không chứa số cần đọc); `tags` là các
+    khóa của `LEVELS`, ghi sau tên phần.
     """
     slide = deck.content(section, heading)
     fill = slide.background.fill
@@ -106,12 +119,21 @@ def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
     panel(slide, 1.78 if chrome else 1.25)
     corner(slide)
     if chrome:
-        kit.text(slide, LEFT, 0.3, 8.0, 0.32, f"PHẦN {section} · {deck.sections[section].upper()}",
+        kit.text(slide, LEFT, 0.3, KICKER_W, 0.32, kicker(section, deck.sections[section], tags),
                  size=KICKER_PT, bold=True, color=BLUE)
         tracker(slide, section)
     if lead:
         kit.text(slide, LEFT, 1.24, WIDTH - 1.5, 0.42, lead, size=LEAD_PT, color=MUTED)
     return slide
+
+
+def kicker(section: int, name: str, tags: Sequence[str] = ()) -> list[kit.Run]:
+    """Dòng tên phần, rồi mỗi nhãn mức đóng góp một ô vuông màu và chữ cùng màu."""
+    runs = [kit.Run(f"PHẦN {section} · {name.upper()}", bold=True, color=BLUE)]
+    for key in tags:
+        label, color = LEVELS[key]
+        runs.append(kit.Run(f"     ■ {label}", bold=True, color=color))
+    return runs
 
 
 def panel(slide, top: float) -> None:
@@ -149,8 +171,8 @@ def corner(slide, *, dark: bool = False) -> None:
              "Corner yellow")
 
 
-def tracker(slide, section: int, *, w: float = 0.36, h: float = 0.08, gap: float = 0.07) -> None:
-    """Bảy vạch ngắn ở góc phải trên: phần đã qua xanh nhạt, phần đang trình bày xanh đậm."""
+def tracker(slide, section: int, *, w: float = 0.34, h: float = 0.08, gap: float = 0.07) -> None:
+    """Tám vạch ngắn ở góc phải trên: phần đã qua xanh nhạt, phần đang trình bày xanh đậm."""
     x = TRACK_RIGHT - SECTIONS * w - (SECTIONS - 1) * gap
     for index in range(1, SECTIONS + 1):
         color = NAVY if index == section else TRACK_DONE if index < section else TRACK_TODO
@@ -313,6 +335,6 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
     return y
 
 
-__all__ = ["BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "Num", "RED", "TOP",
-           "WIDTH", "Word", "column", "figure", "figure_row", "figure_side", "fit", "page",
-           "corner", "panel", "picture", "row", "text_rows", "tracker", "words"]
+__all__ = ["AMBER", "BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "LEVELS", "MUTED", "NAVY", "Num",
+           "RED", "TOP", "WIDTH", "Word", "column", "corner", "figure", "figure_row", "figure_side",
+           "fit", "kicker", "page", "panel", "picture", "row", "text_rows", "tracker", "words"]

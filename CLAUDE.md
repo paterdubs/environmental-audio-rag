@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 15/12/2026 (đêm) — Slide v5 có phần đóng góp.** Theo ý thầy (tách rõ cái của nhóm, cái phát triển thêm, cái dùng lại; đặt cạnh văn liệu), bộ v5 thêm phần 8 "Đóng góp và kết luận", nay 26 slide: 8.1 sơ đồ bốn mức đóng góp theo năm khâu hệ thống (`report/slide_figures/y09_contribution_map.png`, `figures_v5.contribution_map_figure`), 8.2 so với công trình gần nhất (Ebbers 2024, Schmid 2026, ECHO, TAC, Weck & Serra, Wijngaard, LA-RAG, Fredianelli; cách tả theo Chương 2 bản gọn), 8.3 đóng góp chính (LBR là phần nhóm đề xuất; ba điều nhóm tìm ra: 11 đoạn trùng, 789 sự kiện bị bỏ, độ phủ), 8.4 kết luận (chuyển từ 7.6). Slide cũ có nhãn mức đóng góp sau tên phần (`plain.LEVELS`, tham số `tags` của `plain.page`). Nội dung phần 8 ở `defense5_end`. Bìa và slide cảm ơn giữ giảng viên thứ hai người dùng tự thêm vào pptx (`defense5_end.ADVISORS`). Slide 8.2 được 105 tiếng (`WORD_OVERRIDES`, `check_style.limits_for`). Kịch bản thêm slide 22–24, khoảng 23 phút. Không số mới: check_sync, check_numbers, check_style 0 lỗi.
+
 **Cập nhật 15/12/2026 (khuya, tiếp) — Nền và khung cho slide v5.** Người dùng thấy nền trắng quá trống, muốn có nền và hình khối. Slide nội dung nay có nền xám xanh nhạt `EEF2F7`, nội dung đặt trong một khung trắng bo góc có bóng mờ, góc phải trên có họa tiết lấy từ bìa IUH (tam giác xanh đậm, dải xanh, vạch vàng chéo; slide cảm ơn dùng bản màu đảo). Chỉ đổi `plain.page` (`panel`, `corner`); nội dung, số, kịch bản không đổi.
 
 **Cập nhật 15/12/2026 (khuya) — Kịch bản v5 giọng nói tự nhiên, bản Word; slide v5 bớt trống.** Kịch bản `kich_ban_bao_ve_hoi_dong_v5.md` viết lại theo giọng nói với thầy (xưng nhóm em, em), giữ đủ mọi số; bản Word/PDF `report/slide/kich_ban_bao_ve_hoi_dong_v5.{docx,pdf}` (24 trang, `script_docx --source` + `update_docx_fields.ps1`). Người dùng thấy slide vẫn "đơn giản quá": bìa bố cục lại (dòng loại khóa luận, tên đề tài 26 pt, hai cột sinh viên/GVHD), slide Nội dung thành lưới hai cột có mục con, mỗi slide nội dung có dòng tên phần phía trên tiêu đề, một câu ý chính xám dưới tiêu đề và vạch tiến độ bảy phần ở góc phải; slide cảm ơn viết lại theo thầy. Giới hạn chữ của test bộ v5 nâng 60 → 80 tiếng/slide. Biểu đồ z10/z12/z13 cắt khung theo chữ (Arial làm cụt tiêu đề z12). Không số mới; check_sync, check_numbers, check_style 0 lỗi.
@@ -843,9 +845,9 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v3.pptx
 .venv/Scripts/python.exe -m scripts.build_defense_slides --style v4   # hội đồng rút gọn, ghi chú từ kich_ban_bao_ve_hoi_dong_v4.md
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v4.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v4.md --main 16 --no-glossary
-.venv/Scripts/python.exe -m scripts.thesis_slides.figures_v5        # hình nền trắng y01–y08 của bộ v5
-.venv/Scripts/python.exe -m scripts.build_defense_slides --style v5   # hội đồng 23 slide kiểu đơn giản, ghi chú từ kich_ban_bao_ve_hoi_dong_v5.md
-.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v5.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v5.md --main 23 --no-glossary
+.venv/Scripts/python.exe -m scripts.thesis_slides.figures_v5        # hình nền trắng y01–y09 của bộ v5
+.venv/Scripts/python.exe -m scripts.build_defense_slides --style v5   # hội đồng 26 slide kiểu đơn giản, ghi chú từ kich_ban_bao_ve_hoi_dong_v5.md
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v5.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v5.md --main 26 --no-glossary
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
 powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx -Pdf report/slide_bao_ve_hoi_dong_v3.pdf
 ```
@@ -892,6 +894,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-15 (đêm) — Phần đóng góp trong slide v5
+
+Người dùng: thể hiện trên slide cái nhóm đóng góp, cái dùng lại, cái phát hiện và phát triển thêm, rồi nhấn phần thật sự của nhóm. Thêm phần 8 (ba slide đóng góp, kết luận chuyển xuống 8.4) và nhãn mức đóng góp trên slide cũ. Trước khi dựng lại, so chữ pptx đang có với bản ở HEAD: người dùng đã tự thêm "TS. Nguyễn Minh Hạnh" vào bìa, nên đưa vào mã (bìa và slide cảm ơn) để không mất. Mức gán theo bảng sáu đóng góp Chương 1; đổi tên mức "phát hiện" thành "nhóm tìm ra" vì trùng chữ với "phát hiện sự kiện"; slide 3.3 mang cả nhãn dùng lại và phát triển thêm cho khớp sơ đồ 8.1. Xem 26 slide trên PDF xuất bằng PowerPoint: sửa hàng bảng 8.2 cao không đều và hai ô chữ sát mép trong sơ đồ. Gỡ hai tệp kịch bản `_moi` (bản tạm lúc tệp chính bị khóa). Gate: ruff sạch, pytest 1378 pass.
 
 ### 2026-12-15 (khuya, tiếp 2) — Chuẩn bị hỏi đáp theo ý thầy
 

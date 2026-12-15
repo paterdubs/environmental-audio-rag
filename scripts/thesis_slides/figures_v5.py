@@ -6,6 +6,10 @@
 - `y03_rag_grammar.png`: hai kỹ thuật của phần ngôn ngữ: RAG lọc trước rồi xếp theo vector, và
   giải mã có ràng buộc bằng ngữ pháp sinh từ danh sách sự kiện.
 - `y07_lbr_mechanism.png`, `y08_duplicate_pair.png`: hình x07, x08 của v3 vẽ lại trên nền trắng.
+- `y09_contribution_map.png`: sơ đồ đóng góp (slide 8.1). Hàng là bốn mức (nhóm đề xuất, phát
+  triển thêm, nhóm tìm ra, dùng lại), cột là năm khâu của hệ thống; nội dung theo bảng sáu đóng
+  góp của Chương 1 và phần văn liệu Chương 2 bản gọn. Màu trùng nhãn mức trên slide
+  (`plain.LEVELS`).
 - `z10_backfill_paired.png`, `z12_rq1_seeds.png`, `z13_rq2_errors.png`: biểu đồ c10, c12, c13 của
   bản gọn vẽ lại bằng phông không chân (Arial) cho đồng bộ với slide; cùng hàm vẽ và cùng tệp đo
   của `scripts.build_gon_charts`, chỉ đổi phông.
@@ -149,6 +153,70 @@ def rag_grammar_figure(path: Path) -> None:
     _save(fig, path)
 
 
+AMBER = "#B45309"
+REUSE_FILL, REUSE_TEXT = "#EEF1F5", "#475467"
+STAGES = ["Dữ liệu", "SED", "Mô tả", "Truy hồi", "Đánh giá"]
+# (nhãn hàng, màu, tâm theo trục y, chiều cao ô); thứ tự từ trên xuống.
+LEVEL_ROWS = {
+    "propose": ("Nhóm đề xuất", GREEN, 3.42, 0.74),
+    "extend": ("Phát triển thêm", AMBER, 2.52, 0.82),
+    "found": ("Nhóm tìm ra", RED, 1.6, 0.82),
+    "reuse": ("Dùng lại", GRAY, 0.6, 1.0),
+}
+# (mức, cột đầu, số cột, chữ). Chỉ ghi điều báo cáo đã viết; không có số liệu trên hình.
+CONTRIBUTIONS = [
+    ("propose", 1, 1, "LBR: sửa biên,\nchấm lại hộp"),
+    ("extend", 0, 1, "Kiểm trùng\ngiữa hai bộ"),
+    ("extend", 2, 1, "Ngữ pháp riêng\ncho từng bản ghi"),
+    ("extend", 3, 1, "Quan hệ trước/sau\nchế độ bổ sung"),
+    ("extend", 4, 1, "Chỉ số bám sát\ncó thời gian"),
+    ("found", 0, 1, "Hai bộ chung\nbản ghi gốc"),
+    ("found", 1, 1, "Hộp đúng bị loại\nở bước ghép"),
+    ("found", 2, 2, "Độ phủ sự kiện quyết định\nmô tả và truy hồi"),
+    ("found", 4, 1, "Mốc kết quả SED\ncho DataSED"),
+    ("reuse", 0, 1, "DataSEC · DataSED\nAudioSet"),
+    ("reuse", 1, 1, "PANNs · BEATs\nFrame-MobileNet\ncSEBB"),
+    ("reuse", 2, 1, "Qwen3.5-9B\nllama.cpp"),
+    ("reuse", 3, 1, "BGE-M3\nPostgreSQL\npgvector"),
+    ("reuse", 4, 1, "sed_eval\npsds_eval"),
+]
+
+
+def contribution_map_figure(path: Path) -> None:
+    """Ma trận mức đóng góp × khâu hệ thống; ô đặc xanh lá là phần nhóm đề xuất."""
+    label_w, col_w, step = 2.3, 2.02, 2.14
+    with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"]}):
+        fig = plt.figure(figsize=(13.0, 4.75), facecolor=BG)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_xlim(0, 13.0)
+        ax.set_ylim(0, 4.75)
+        ax.axis("off")
+        right = label_w + 4 * step + col_w
+        for index, stage in enumerate(STAGES):
+            ax.text(label_w + index * step + col_w / 2, 4.36, stage, ha="center", va="baseline",
+                    fontsize=18, fontweight="bold", color=NAVY)
+        ax.annotate("", xy=(right, 4.13), xytext=(label_w, 4.13),
+                    arrowprops={"arrowstyle": "-|>", "color": LINE, "lw": 1.6,
+                                "mutation_scale": 16})
+        for label, color, y, _ in LEVEL_ROWS.values():
+            ax.text(0.05, y, f"■ {label}", ha="left", va="center", fontsize=16,
+                    fontweight="bold", color=color)
+        for level, first, span, text in CONTRIBUTIONS:
+            _, color, y, h = LEVEL_ROWS[level]
+            x = label_w + first * step
+            w = col_w + (span - 1) * step
+            face, edge, ink, weight, size = {
+                "propose": (GREEN, GREEN, BG, "bold", 16),
+                "reuse": (REUSE_FILL, REUSE_FILL, REUSE_TEXT, "normal", 14.5),
+            }.get(level, (BG, color, color, "normal", 14.5))
+            ax.add_patch(FancyBboxPatch((x + 0.04, y - h / 2), w - 0.08, h,
+                                        boxstyle="round,pad=0,rounding_size=0.1",
+                                        facecolor=face, edgecolor=edge, linewidth=1.8))
+            ax.text(x + w / 2, y, text, ha="center", va="center", fontsize=size,
+                    fontweight=weight, color=ink, linespacing=1.25)
+        _save(fig, path)
+
+
 def report_charts_sans(out: Path = OUT) -> None:
     """Biểu đồ kết quả của bản gọn, vẽ lại bằng Arial (bản in dùng Times New Roman)."""
     from scripts import build_gon_charts as gon
@@ -178,6 +246,7 @@ def main() -> None:
     rag_grammar_figure(OUT / "y03_rag_grammar.png")
     schematics.lbr_mechanism_figure(OUT / "y07_lbr_mechanism.png", bg=BG)
     schematics.duplicate_pair_figure(OUT / "y08_duplicate_pair.png", bg=BG)
+    contribution_map_figure(OUT / "y09_contribution_map.png")
     report_charts_sans(OUT)
     print(f"Đã ghi hình v5 vào {OUT}")
 

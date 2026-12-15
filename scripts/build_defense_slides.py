@@ -6,7 +6,7 @@
 (`report/slide_bao_ve_hoi_dong.pptx`); không ghi đè `report/slide_bao_ve.pptx` cũ hơn nữa.
 Kịch bản lời nói in ra `report/slide/`. `--style v4` dựng bản rút gọn 16 slide cho buổi 15–20 phút;
 ghi chú của nó đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v4.md`, nên lệnh này
-không ghi đè kịch bản đó. `--style v5` dựng bộ 23 slide kiểu đơn giản (hình lớn, từ khóa),
+không ghi đè kịch bản đó. `--style v5` dựng bộ 26 slide kiểu đơn giản (hình lớn, từ khóa),
 ghi chú đọc từ `kich_ban_bao_ve_hoi_dong_v5.md`.
 
     .venv/Scripts/python.exe -m scripts.build_defense_slides
