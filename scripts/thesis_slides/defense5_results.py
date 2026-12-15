@@ -15,7 +15,7 @@ from scripts.thesis_slides.plain import BLUE, GREEN, LEFT, MUTED, NAVY, RED, WHI
 
 GON, SLIDE_FIG, SHOTS = ui.GON, ui.SLIDE_FIG, ui.SHOTS
 CONCLUSION_TITLE = "7.6 Kết luận"
-CHART_W, CHART_H = 7.4, 4.8
+CHART_W, CHART_H = 7.4, 4.6
 
 
 def journey(deck: Deck) -> None:
@@ -142,6 +142,7 @@ def conclusion(deck: Deck) -> None:
 def closing(deck: Deck) -> None:
     """Slide cảm ơn nền tối: một câu tóm tắt lớn ở giữa, tên nhóm và GVHD phía dưới."""
     slide = deck.dark()
+    plain.corner(slide, dark=True)
     kit.text(slide, 0.9, 1.9, 11.5, 0.45, "CẢM ƠN THẦY ĐÃ LẮNG NGHE", size=18, bold=True,
              color=mid.YELLOW)
     kit.text(slide, 0.9, 2.5, 11.5, 1.7, "Mô tả và câu trả lời đúng đến đâu là do SED tìm ra bao "

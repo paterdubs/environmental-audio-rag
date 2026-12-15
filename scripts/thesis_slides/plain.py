@@ -15,7 +15,10 @@ không còn slide dồn lên nửa trên. Màu số theo nghĩa: xanh đậm là
 đỏ là chỗ lỗi tìm ra.
 
 Đầu slide (`page`): dòng tên phần nhỏ phía trên, tiêu đề đánh số, một câu ý chính màu xám bên dưới,
-và vạch tiến độ bảy phần ở góc phải (phần đang trình bày tô đậm), để thầy luôn biết đang ở đâu.
+và vạch tiến độ bảy phần (phần đang trình bày tô đậm), để thầy luôn biết đang ở đâu.
+
+Nền (người dùng thấy nền trắng quá trống): nền xám xanh nhạt, nội dung đặt trong một khung trắng bo
+góc có bóng mờ, và họa tiết góc phải trên lấy từ bìa IUH (tam giác xanh đậm, vạch vàng chéo).
 """
 
 from __future__ import annotations
@@ -24,8 +27,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from lxml import etree
 from PIL import Image
 from pptx.enum.text import MSO_ANCHOR
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 from scripts.midterm_slides import kit
@@ -38,14 +43,18 @@ MUTED = "667085"
 LEFT, WIDTH = ui.LEFT, ui.WIDTH
 RIGHT = LEFT + WIDTH
 TOP = 1.9           # dưới tiêu đề và câu ý chính
-CONTENT_TOP = 1.85
-CONTENT_BOTTOM = 6.85
+CONTENT_TOP = 1.98
+CONTENT_BOTTOM = 6.72
 CONTENT_H = CONTENT_BOTTOM - CONTENT_TOP
 TITLE_PT = 28
 KICKER_PT = 14
 LEAD_PT = 17
 SECTIONS = 7
-TRACK_DONE, TRACK_TODO = "9DB2CE", "E4E7EC"
+TRACK_DONE, TRACK_TODO = "9DB2CE", "D5DCE5"
+PAGE_BG = "EEF2F7"
+PANEL_LINE = "DCE3EC"
+PANEL_X, PANEL_RIGHT, PANEL_BOTTOM = 0.27, 13.06, 6.88
+TRACK_RIGHT = 10.95       # vạch tiến độ dừng trước họa tiết góc
 WORD_PT = 20
 LABEL_PT = 15
 VALUE_PT = 36
@@ -76,7 +85,7 @@ Block = Num | Word
 
 def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
          chrome: bool = True):
-    """Slide nội dung nền trắng; tiêu đề đánh số theo mục ("5.2 Tìm chỗ cần cải thiện").
+    """Slide nội dung: nền xám xanh nhạt, khung trắng chứa nội dung, tiêu đề đánh số theo mục.
 
     Bỏ ô số phần ("05") của khung chung: số mục đã nằm trong tiêu đề. `chrome` thêm dòng tên phần
     và vạch tiến độ; `lead` là câu ý chính xám dưới tiêu đề (không chứa số cần đọc).
@@ -84,7 +93,7 @@ def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
     slide = deck.content(section, heading)
     fill = slide.background.fill
     fill.solid()
-    fill.fore_color.rgb = kit.rgb("FFFFFF")
+    fill.fore_color.rgb = kit.rgb(PAGE_BG)
     for shape in list(slide.shapes):
         if shape.name == "Title":
             shape.left, shape.top = Inches(LEFT), Inches(0.62 if chrome else 0.42)
@@ -94,18 +103,55 @@ def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
                     run.font.size = Pt(TITLE_PT)
         elif shape.has_text_frame and shape.text_frame.text == f"0{section}":
             shape._element.getparent().remove(shape._element)
+    panel(slide, 1.78 if chrome else 1.25)
+    corner(slide)
     if chrome:
         kit.text(slide, LEFT, 0.3, 8.0, 0.32, f"PHẦN {section} · {deck.sections[section].upper()}",
                  size=KICKER_PT, bold=True, color=BLUE)
         tracker(slide, section)
     if lead:
-        kit.text(slide, LEFT, 1.24, WIDTH, 0.42, lead, size=LEAD_PT, color=MUTED)
+        kit.text(slide, LEFT, 1.24, WIDTH - 1.5, 0.42, lead, size=LEAD_PT, color=MUTED)
     return slide
+
+
+def panel(slide, top: float) -> None:
+    """Khung trắng bo góc nhẹ, viền mảnh, bóng mờ phía dưới; chứa toàn bộ nội dung slide."""
+    shape = kit.box(slide, PANEL_X, top, PANEL_RIGHT - PANEL_X, PANEL_BOTTOM - top,
+                    fill="FFFFFF", line=PANEL_LINE, rounded=True, name="Panel")
+    shape.adjustments[0] = 0.025
+    sp_pr = shape._element.spPr
+    for old in sp_pr.findall(qn("a:effectLst")):
+        sp_pr.remove(old)
+    sp_pr.append(etree.fromstring(
+        '<a:effectLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<a:outerShdw blurRad="88900" dist="19050" dir="5400000" algn="t" rotWithShape="0">'
+        '<a:srgbClr val="1B2A41"><a:alpha val="14000"/></a:srgbClr></a:outerShdw></a:effectLst>'))
+
+
+def _polygon(slide, points: Sequence[tuple[float, float]], color: str, name: str) -> None:
+    builder = slide.shapes.build_freeform(Inches(points[0][0]), Inches(points[0][1]))
+    builder.add_line_segments([(Inches(x), Inches(y)) for x, y in points[1:]], close=True)
+    shape = builder.convert_to_shape()
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = kit.rgb(color)
+    shape.line.fill.background()
+    shape.shadow.inherit = False
+    shape.name = name
+
+
+def corner(slide, *, dark: bool = False) -> None:
+    """Họa tiết góc phải trên theo bìa IUH: tam giác xanh đậm, dải xanh, vạch vàng song song."""
+    edge = 13.333
+    _polygon(slide, [(11.95, 0), (edge, 0), (edge, 1.1)], BLUE if dark else NAVY, "Corner navy")
+    _polygon(slide, [(11.55, 0), (11.8, 0), (edge, 1.22), (edge, 1.42)],
+             NAVY if dark else BLUE, "Corner blue")
+    _polygon(slide, [(11.3, 0), (11.38, 0), (edge, 1.56), (edge, 1.62)], kit.YELLOW,
+             "Corner yellow")
 
 
 def tracker(slide, section: int, *, w: float = 0.36, h: float = 0.08, gap: float = 0.07) -> None:
     """Bảy vạch ngắn ở góc phải trên: phần đã qua xanh nhạt, phần đang trình bày xanh đậm."""
-    x = RIGHT - SECTIONS * w - (SECTIONS - 1) * gap
+    x = TRACK_RIGHT - SECTIONS * w - (SECTIONS - 1) * gap
     for index in range(1, SECTIONS + 1):
         color = NAVY if index == section else TRACK_DONE if index < section else TRACK_TODO
         kit.box(slide, x + (index - 1) * (w + gap), 0.42, w, h, fill=color, line=None)
@@ -269,4 +315,4 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
 
 __all__ = ["BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "Num", "RED", "TOP",
            "WIDTH", "Word", "column", "figure", "figure_row", "figure_side", "fit", "page",
-           "picture", "row", "text_rows", "tracker", "words"]
+           "corner", "panel", "picture", "row", "text_rows", "tracker", "words"]
