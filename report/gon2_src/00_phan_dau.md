@@ -24,7 +24,7 @@ Kết quả chính là độ đúng của mô tả và câu trả lời phụ th
 
 @@TITLE:LỜI CẢM ƠN@@
 
-Nhóm xin gửi lời cảm ơn chân thành đến TS. Huỳnh Công Bằng, người đã hướng dẫn, góp ý và định hướng cho nhóm trong suốt quá trình thực hiện khóa luận.
+Nhóm xin gửi lời cảm ơn chân thành đến TS. Huỳnh Công Bằng và TS. Nguyễn Minh Hạnh, những người đã hướng dẫn, góp ý và định hướng cho nhóm trong suốt quá trình thực hiện khóa luận.
 
 Nhóm cảm ơn quý thầy cô Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh đã truyền đạt kiến thức nền tảng để nhóm có thể thực hiện đề tài này.
 

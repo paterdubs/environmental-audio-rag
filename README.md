@@ -196,6 +196,6 @@ Repo không chứa audio, đặc trưng, checkpoint hay vector index. Tải dữ
 
 - Phạm Hoàng Phát (22703861)
 - Thân Trọng Tính (22665711)
-- Giảng viên hướng dẫn: TS. Huỳnh Công Bằng
+- Giảng viên hướng dẫn: TS. Huỳnh Công Bằng, TS. Nguyễn Minh Hạnh
 
 Lớp KHDL18A, Trường Đại học Công nghiệp TP.HCM.

@@ -150,7 +150,7 @@ Mô hình Qwen3.5-9B nhắc đến ở Chương 4 là một thành phần của 
 
 **Đề tài:** Xây dựng hệ thống phát hiện, sinh mô tả và truy vấn sự kiện âm thanh môi trường dựa trên RAG
 
-**Giảng viên hướng dẫn (GVHD):** TS. Huỳnh Công Bằng
+**Giảng viên hướng dẫn (GVHD):** TS. Huỳnh Công Bằng, TS. Nguyễn Minh Hạnh
 
 **Ngày bắt đầu:** 22/09/2026
 
