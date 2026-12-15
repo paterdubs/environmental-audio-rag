@@ -2,7 +2,7 @@
 
 Tệp này chuẩn bị cho năm ý thầy dặn (theo ghi chép của nhóm): (1) đóng góp nào thật sự mới, cái nào cải biên, cái nào tham khảo; (2) so sánh với tài liệu của người khác để trả lời "vì sao dùng cái này mà không dùng cái khác"; (3) nhóm chia việc thế nào, mỗi người làm phần gì; (4) hạn chế và khó khăn khi làm đề tài; (5) nhóm có câu hỏi gì thêm không.
 
-Mọi số dưới đây lấy từ bản gọn v2 hoặc nhật ký dự án; không có số mới. Câu trả lời mẫu viết theo giọng nói, mỗi câu khoảng 30–60 giây; không cần học thuộc, chỉ cần nắm ý.
+Mọi số dưới đây lấy từ bản gọn v2 hoặc nhật ký dự án; không có số mới. Tên và năm tài liệu tham khảo đúng như danh mục của bản gọn v2. Câu trả lời mẫu viết theo giọng nói, mỗi câu khoảng 30–60 giây; không cần học thuộc, chỉ cần nắm ý.
 
 **Nguyên tắc chung khi trả lời**
 
@@ -14,33 +14,201 @@ Mọi số dưới đây lấy từ bản gọn v2 hoặc nhật ký dự án; k
 
 ## Phần 1 · Đóng góp: cái nào mới, cái nào cải biên, cái nào tham khảo
 
-### Câu trả lời mẫu (khoảng 1 phút)
+Thầy dặn hai ý gắn với nhau: (a) tách rõ cái thật sự của nhóm, cái cải biên, cái tham khảo; (b) đặt cạnh tài liệu của người khác, để khi bị hỏi "sao dùng cái này mà không dùng cái khác" thì đã có câu trả lời. Phần này làm cả hai: mỗi đóng góp có một khối gồm người khác đã làm gì, nhóm làm khác ở đâu, kết quả của nhóm, và kết quả đó so với người khác thế nào.
 
-Dạ thưa thầy, nhóm em chia đóng góp làm ba mức.
+### 1.1 Bốn mức, định nghĩa trước để nói cho thống nhất
 
-Phần nhóm em tự đề xuất là bước LBR, tức học sửa biên và chấm lại hộp sự kiện sau mô hình. Ý tưởng đến từ việc nhóm em đếm lỗi: có 789 sự kiện mô hình đã cho xác suất từ 0,9 trở lên nhưng hộp vẫn bị loại ở bước ghép. LBR nâng F1 theo sự kiện trên tập kiểm tra từ 0,1806 lên 0,2965, khoảng tin cậy không chứa 0. Các viên gạch bên trong LBR, như cây tăng cường gradient và học chéo, là kỹ thuật có sẵn; phần của nhóm em là cách ghép và cách đặt bài toán. Ngoài ra, trong phạm vi nhóm em tra cứu, nhóm em chưa thấy công trình nào báo kết quả phát hiện sự kiện theo sự kiện trên DataSED, nên các con số này có thể làm mốc so sánh. Và nhóm em rút ra một nhận xét từ thực nghiệm: độ đúng của mô tả và câu trả lời phụ thuộc vào độ phủ sự kiện chứ không phải F1.
+| Mức | Nghĩa là | Thuộc mức này |
+|---|---|---|
+| **Mới (nhóm đề xuất)** | Ý tưởng và cách đặt bài toán xuất phát từ nhóm; các viên gạch bên trong có thể là kỹ thuật có sẵn | LBR (Đóng góp 5) |
+| **Kết quả mới** | Số đo hoặc nhận xét mà trong phạm vi tra cứu nhóm chưa thấy ai báo; không phải phương pháp mới | Kết quả SED theo sự kiện trên DataSED; nhận xét về độ phủ sự kiện |
+| **Cải biên (áp dụng và mở rộng)** | Ý gốc đã có công trình; nhóm đổi phạm vi, thêm thành phần, hoặc áp vào dữ liệu và bài toán mới | Đóng góp 1, 2, 3, 4 |
+| **Tham khảo (dùng nguyên)** | Mô hình, thuật toán, thư viện của người khác; nhóm chỉ chọn, cấu hình, so sánh | PANNs, BEATs, Frame-MobileNet, cSEBB, BGE-M3, Qwen, llama.cpp, pgvector, sed_eval, psds_eval… |
 
-Phần cải biên là ba thứ: bộ chỉ số đo ảo giác của mô tả, mở rộng từ ECHO và TAC thêm thời gian và thứ tự; truy hồi trên kho sự kiện, mở rộng từ LA-RAG thêm bốn điều kiện quan hệ giữa hai sự kiện; và kiểm trùng giữa hai bộ dữ liệu, áp dụng ý của Weck và Serra cho cặp DataSEC và DataSED.
+Đóng góp 6 (giao thức đánh giá) là quy trình làm việc, báo cáo đã ghi rõ không phải phương pháp mới.
 
-Phần tham khảo, dùng nguyên của người khác: các bộ mã hóa PANNs, Frame-MobileNet, BEATs; hậu xử lý cSEBB; mô hình nhúng BGE-M3; mô hình ngôn ngữ Qwen chạy bằng llama.cpp; và thư viện tính chỉ số sed_eval, psds_eval.
+### 1.2 Câu trả lời mẫu (khoảng 1,5 phút)
 
-### Bảng phân loại (để nhìn khi ôn)
+Dạ thưa thầy, nhóm em chia đóng góp làm bốn mức.
 
-| Mức | Thành phần | Nguồn gốc | Phần nhóm làm thêm |
+Phần thật sự của nhóm em là bước LBR, tức học sửa biên và chấm lại hộp sự kiện sau mô hình. Nó không đến từ bài báo nào mà từ việc nhóm em đếm lỗi của chính hệ thống: có 789 sự kiện mô hình đã cho xác suất từ 0,9 trở lên nhưng hộp vẫn bị loại ở bước ghép. Người khác cũng thấy biên là nút thắt: Ebbers và cộng sự sửa bằng một luật cố định là cSEBB, Schmid và cộng sự năm 2026 thì đưa phần học biên vào trong mô hình, nên phải huấn luyện lại. LBR học sau mô hình, trên xác suất đã có, nên gắn được vào hệ đang chạy mà không huấn luyện lại. Trên tập kiểm tra, F1 theo sự kiện tăng từ 0,1806 lên 0,2965, khoảng tin cậy không chứa 0. Cây tăng cường gradient và học chéo bên trong là kỹ thuật có sẵn; phần của nhóm em là cách đặt bài toán và cách ghép.
+
+Phần kết quả mới là các con số trên DataSED: bài công bố bộ dữ liệu không báo mô hình cơ sở, và trong phạm vi nhóm em tra cứu, nhóm em chưa thấy ai báo F1 theo sự kiện trên bộ này. Kèm theo là một nhận xét rút từ thực nghiệm: mô tả và câu trả lời đúng đến đâu phụ thuộc vào độ phủ sự kiện, chứ không phải F1.
+
+Phần cải biên có bốn thứ, mỗi thứ đều có công trình gần: sinh mô tả có ràng buộc dùng cơ chế ngữ pháp có sẵn của llama.cpp, nhóm em sinh ngữ pháp riêng cho từng bản ghi; bộ chỉ số ảo giác mở rộng từ ECHO và TAC thêm thời gian và thứ tự; kiểm trùng dữ liệu áp dụng ý của Weck và Serra cho cặp DataSEC và DataSED; truy hồi trên kho sự kiện mở rộng từ LA-RAG thêm bốn quan hệ giữa hai sự kiện.
+
+Còn lại là tham khảo, dùng nguyên của người khác: các bộ mã hóa PANNs, BEATs, Frame-MobileNet, hậu xử lý cSEBB, mô hình nhúng BGE-M3, mô hình ngôn ngữ Qwen, và thư viện tính chỉ số.
+
+### 1.3 Từng đóng góp, đặt cạnh tài liệu của người khác
+
+#### A. LBR: học sửa biên và chấm lại hộp (Đóng góp 5) · MỚI
+
+- **Người khác đã làm gì**
+  - Ebbers và cs. (Interspeech 2024), cSEBB: luật cố định, đặt biên tại điểm xác suất đổi hướng, ngưỡng chỉ quyết định giữ hay bỏ. Trên 13 hệ của DCASE 2023, tăng trung bình 4,1 điểm PSDS-1 và 3,4 điểm F1 so với lọc trung vị.
+  - Schmid và cs. (IEEE Signal Processing Letters 2026): thêm vào mô hình các bộ phận học riêng lúc bắt đầu và lúc kết thúc; PSDS-1 của một mô hình CRNN trên AudioSet Strong tăng từ 41,1 lên 48,0. Phải huấn luyện lại mô hình.
+- **Nhóm làm khác ở đâu**
+  - Xuất phát từ chẩn đoán lỗi trên dự đoán ngoài mẫu của chính hệ cơ sở, không từ bài báo: 789 sự kiện bị bỏ dù xác suất ≥ 0,9.
+  - Học *sau* mô hình, nối tiếp cSEBB chứ không thay nó: bước 1 dời biên từng hộp theo đường xác suất quanh biên; bước 2 chấm lại hộp để quyết định giữ hay bỏ.
+  - Không huấn luyện lại mô hình SED, nên gắn được vào hệ đang chạy.
+  - Học trên 564 bản ghi ngoài mẫu, học chéo lồng nhau theo nhóm bản ghi trùng để chống rò nhãn; tập kiểm tra mở một lần sau khi khóa cấu hình.
+- **Viên gạch tham khảo bên trong**: cây tăng cường gradient (`HistGradientBoosting` của scikit-learn), học chéo, bootstrap ghép cặp.
+- **Kết quả của nhóm**
+
+| Đo trên | Hệ cơ sở | LBR chính | Hiệu [KTC 95%] |
+|---|---:|---:|---|
+| Dự đoán ngoài mẫu (564 bản ghi), F1 micro | 0,2342 | 0,3332 | +0,0990 [+0,0761; +0,1200] |
+| Tập kiểm tra (139 bản ghi), F1 micro | 0,1806 | 0,2965 | +0,1159 [+0,0741; +0,1593] |
+| Tập kiểm tra, F1 macro | — | 0,2356 | — |
+
+- **So với cách đơn giản hơn (cùng dữ liệu ngoài mẫu)**: ngưỡng riêng từng lớp 0,2335; dịch thời điểm bắt đầu đồng loạt 0,2469; LBR 0,3332. Trần nếu sửa đúng biên mọi hộp trong ±1 s là 0,4641, nên LBR đi được khoảng 43% quãng đường. Học trên một mô hình rồi áp lên tổ hợp 3 hạt giống vẫn tăng +0,1160.
+- **So với kết quả của người khác**: không so số trực tiếp được, vì Ebbers đo trên DCASE 2023, Schmid đo trên AudioSet Strong, cả hai dùng PSDS-1. Điểm chung: cả ba công trình đều cho thấy biên là nút thắt. Điểm khác về cách làm: LBR không đụng tới mô hình. Nhóm chưa chạy cách của Schmid trên DataSED để so cùng điều kiện; đó là hạn chế.
+- **Cái giá (phải tự nói ra)**: PSDS-2 giảm 0,7452 → 0,6116; độ phủ sự kiện 0,5351 → 0,5108; F1 theo đoạn 0,7260 → 0,5965. Chưa thử trên bộ dữ liệu khác.
+
+#### B. Kết quả SED trên DataSED · KẾT QUẢ MỚI (không phải phương pháp mới)
+
+- **Người khác đã làm gì**: Fredianelli và cs. (Scientific Data 2025) công bố DataSEC và DataSED nhưng không báo mô hình cơ sở nào cho DataSED. Trong phạm vi nhóm tra cứu, chưa thấy công trình nào báo F1 theo sự kiện trên DataSED.
+- **Nhóm làm gì**: năm thế hệ hệ thống, chọn bằng luật ghi trước, tập kiểm tra chỉ mở cho cấu hình đã khóa.
+
+| Thế hệ | F1 theo sự kiện micro, tập kiểm tra |
+|---|---:|
+| SED v1 (CNN14) | 0,0941 |
+| SED v2 (CNN14 giảm nén thời gian, BiGRU) | 0,1476 |
+| Hệ mốc (3 mô hình Frame-MobileNet, cSEBB) | 0,1643 |
+| Hệ cơ sở (5 mô hình, cửa sổ chồng nhau, cSEBB) | 0,1806 |
+| Hệ cơ sở + LBR chính | 0,2965 |
+
+- **So với người khác**: không có số của ai trên cùng dữ liệu, nên nhóm đặt cạnh hai mốc *chỉ để hình dung độ khó*, ghi rõ không so trực tiếp:
+  - Đồng thuận giữa hai lần gán nhãn trên chính DataSED (8 cặp bản ghi gán nhãn hai lần): F1 theo sự kiện 0,5785. LBR chính đạt khoảng 51% mức này; theo đoạn 1 s, hệ cơ sở đạt 0,7260, khoảng 98% mức đồng thuận 0,7425.
+  - DCASE: năm 2016 nhiệm vụ 3 (ghi âm đời thực), F1 theo sự kiện chỉ xét lúc bắt đầu 0,015 đến 0,081 trên 16 hệ; DCASE 2023 nhiệm vụ 4A trên DESED, PSDS-1 hệ cơ sở 0,327, có BEATs 0,510. PSDS-1 của đề tài 0,3061 đến 0,3512. DESED là đoạn 10 s, 10 lớp, phần lớn tổng hợp; DataSED trung bình 94 s, 21 lớp, nên không viết "tương đương DESED".
+
+#### C. Nhận xét về độ phủ sự kiện · KẾT QUẢ MỚI về hiểu biết
+
+- **Nguồn gốc**: rút từ chính thực nghiệm của đề tài, không cải biên từ ai.
+- **Nội dung**: bộ sinh có ràng buộc không tự thêm nguồn âm, bộ lọc chỉ trả bản ghi có sự kiện đã lưu, nên cái gì SED bỏ sót thì mô tả và câu trả lời cũng bỏ sót.
+- **Bằng chứng**: LBR chính có F1 gấp khoảng 1,6 lần hệ cơ sở mà nDCG@10 kết hợp gần như không đổi (0,383 so với 0,404), vì độ phủ không tăng (0,5351 → 0,5108). LBR ứng dụng có độ phủ 0,8203 thì nDCG@10 lên 0,670, trả lời được 95/97 câu truy vấn, và mô tả bỏ sót so với nhãn gốc chỉ 0,107; đổi lại ảo giác so với nhãn gốc tăng (0,022 → 0,178).
+- **Vì sao đáng nói**: nó chỉ ra hướng cải tiến là tăng độ phủ, không chỉ tăng F1.
+
+#### D. Sinh mô tả bám sát sự kiện (Đóng góp 1) · CẢI BIÊN
+
+- **Người khác đã làm gì**: giải mã có ràng buộc bằng ngữ pháp GBNF là tính năng có sẵn của llama.cpp. TAC (Kumar và cs., 2026) sinh mô tả kèm mốc thời gian trực tiếp từ âm thanh bằng mô hình âm thanh–ngôn ngữ lớn.
+- **Nhóm làm khác ở đâu**: không sinh từ âm thanh mà từ danh sách sự kiện đã phát hiện. Ngữ pháp được sinh lại cho *từng bản ghi*: chỉ một câu, tên nguồn âm lấy từ từ điển, thời điểm lấy đúng từ sự kiện, theo thứ tự thời gian. Mô hình chỉ còn chọn nhắc sự kiện nào và dừng ở đâu. Thêm biến thể "ràng buộc + phủ" buộc nhắc đủ mọi sự kiện.
+- **Kết quả (tập kiểm tra, 139 bản ghi, bốn hệ SED)**
+
+| Cách sinh | Ảo giác nguồn âm | Thêm bối cảnh | Gọi tên quá cụ thể | Bỏ sót |
+|---|---|---|---|---|
+| Viết tự do (Qwen3.5-9B) | 0,005 đến 0,022 | 0,259 đến 0,403 | 0,126 đến 0,140 | 0,000 đến 0,023 |
+| Có ràng buộc | 0 | 0 | 0 | 0,007 đến 0,081 |
+| Ràng buộc + phủ | 0 | 0 | 0 | 0 |
+
+- **So với người khác**: không so số với TAC, vì đầu vào khác (âm thanh so với danh sách sự kiện) và TAC chấm ảo giác bằng một mô hình. Phải nói thẳng: "0 ảo giác" có được nhờ cấu tạo của ngữ pháp; nhóm đo để xác nhận và để đo cái giá là bỏ sót. So với nhãn gốc (tập phát triển), mọi cách sinh vẫn bỏ sót khoảng 34% đến 42% số lớp có thật, vì lỗi nằm ở SED.
+
+#### E. Bộ chỉ số đo mức bám sát của mô tả (Đóng góp 2) · CẢI BIÊN
+
+- **Người khác đã làm gì**
+  - ECHO (Kuan và cs., Interspeech 2024): đếm đối tượng được nhắc mà không có trong nhãn; không xét thời gian hay thứ tự.
+  - TAC (Kumar và cs., 2026): đo ảo giác bằng mô hình chấm độ khớp âm thanh–văn bản.
+  - BRACE (Guo và cs., 2025): kiểm độ bền của bộ chấm mô tả bằng cách cố tình chèn lỗi.
+- **Nhóm làm khác ở đâu**: so mô tả với dòng thời gian bằng luật, không cần mô hình chấm. Mỗi lần nhắc phải có sự kiện làm bằng chứng. Đo ảo giác, bỏ sót, độ đúng thứ tự, thêm bối cảnh, gọi tên quá cụ thể, từ cấm (như "nguy hiểm"); mọi chỉ số có khoảng tin cậy bootstrap. Ưu điểm: tất định, giải thích được từng lỗi.
+- **Kiểm chính bộ đo**: đối chiếu với một người đọc trên 60 mô tả, từ điển đạt độ chính xác 0,896, độ đầy đủ 0,936. Mượn ý BRACE chèn nguồn âm sai: bắt 1859/1860 ca nếu nguồn âm sai thuộc 21 lớp, chỉ 62% nếu nằm ngoài hệ lớp. Vì vậy tỷ lệ ảo giác của cách tự do là cận dưới.
+- **Giới hạn**: dựa từ điển; mẫu đối chiếu với người còn nhỏ.
+
+#### F. Kiểm trùng giữa hai bộ dữ liệu khi đo chuyển giao (Đóng góp 3) · CẢI BIÊN (áp dụng)
+
+- **Người khác đã làm gì**
+  - Weck và Serra (ICASSP 2023): dùng dấu vân âm thanh tìm bản trùng giữa tập huấn luyện và tập đánh giá trong *một* bộ dữ liệu truy hồi, chỉ ra điểm bị thổi phồng.
+  - Wijngaard và cs. (IEEE Access 2025): đo chồng lấn giữa nhiều bộ dữ liệu âm thanh–ngôn ngữ bằng mô hình nhúng.
+- **Nhóm làm khác ở đâu**: áp cho cặp DataSEC–DataSED, hai bộ cùng nhóm tác giả, *trước khi* đo chuyển giao.
+  - Ba tầng: mã băm tệp; mã băm tín hiệu sau khi đưa về 16 kHz đơn kênh; dấu vân MFCC theo từng giây, so cả giữa hai bộ nên bắt được đoạn DataSEC cắt ra từ bản ghi DataSED dài hơn.
+  - Ngưỡng chọn bằng dữ liệu: cặp giống hệt thấp nhất 1,0000, cặp ngẫu nhiên khác lớp cao nhất 0,9205.
+  - Nghe duyệt tay 35 cặp nghi ngờ (10 trùng, 1 không chắc, 24 khác).
+  - Chia tập theo nhóm trùng; cổng kiểm tự động chặn mọi bước sau nếu tập chia bị đổi.
+- **Kết quả**: 3 nhóm trùng giữa hai bộ, hai cặp tương đồng 1,000000 trên đoạn chồng 35 s và 13 s; S-0233 nằm ở tập phát triển. Loại 11 đoạn DataSEC (0,2179%). Trên dữ liệu đã sạch, Câu hỏi 1 âm tính: C − B = −0,0029 [−0,0254; +0,0199].
+- **So với người khác**: Weck và Serra thấy rò rỉ làm điểm cao giả; ở đây tỷ lệ rò rỉ nhỏ, nên kết luận Câu hỏi 1 vẫn hợp lệ. Phần của nhóm là đo được và chứng minh được điều đó trên cặp dữ liệu này, không phải phát minh ra cách kiểm trùng.
+
+#### G. RAG trên dòng thời gian sự kiện (Đóng góp 4) · CẢI BIÊN
+
+- **Người khác đã làm gì**
+  - Lewis và cs. (NeurIPS 2020): khung RAG gốc, truy hồi tài liệu rồi sinh câu trả lời.
+  - LA-RAG (Hegde và cs., 2026): lưu sự kiện có mốc thời gian của âm thanh dài trong SQL, đổi "trước buổi trưa" thành cửa sổ thời gian tuyệt đối rồi lọc. Nhóm không thấy trong đó điều kiện quan hệ *giữa hai sự kiện*.
+  - Bruch và cs. (ACM TOIS 2023): cách trộn hai nguồn xếp hạng tốt nhất phụ thuộc vào dữ liệu.
+- **Nhóm làm khác ở đâu**
+  - Bốn quan hệ giữa hai sự kiện (trước, sau, chồng nhau, nằm trong), viết bằng SQL.
+  - Lọc cứng và xếp hạng BGE-M3 trong cùng một câu truy vấn PostgreSQL + pgvector.
+  - Mô hình ngôn ngữ đổi câu hỏi Việt/Anh thành bộ lọc theo schema.
+  - Câu trả lời trích bản ghi và khoảng thời gian.
+  - Chế độ bổ sung: giữ danh sách kết hợp, lấp chỗ trống bằng kết quả chỉ ngữ nghĩa, không có tham số để chỉnh.
+- **Kết quả (tập kiểm tra, 97 câu truy vấn, bốn kho)**
+  - Chế độ kết hợp *thua* chỉ ngữ nghĩa ở 3/4 kho (−0,111, −0,075, −0,087). Báo nguyên văn, vì bộ lọc chạy trên sự kiện dự đoán nên loại cả bản ghi liên quan mà SED bỏ sót.
+  - Chế độ kết hợp có 100% kết quả thỏa bộ lọc, chỉ ngữ nghĩa chỉ khoảng 27%.
+  - Chế độ bổ sung thắng cả hai ở cả bốn kho: +0,041 đến +0,097 so với chỉ ngữ nghĩa, +0,057 đến +0,160 so với kết hợp.
+- **So với người khác**: không so số với LA-RAG vì khác dữ liệu và khác chỉ số (LA-RAG chấm độ đúng câu trả lời trên bộ câu hỏi riêng). Khác về khả năng: hệ của nhóm trả lời được câu kiểu "tiếng còi xe *sau* tiếng chó sủa", có trích dẫn.
+
+#### H. Giao thức đánh giá (Đóng góp 6) · QUY TRÌNH, không phải phương pháp mới
+
+Ghi trước luật chọn; chọn trên dự đoán ngoài mẫu; sổ ghi 42 lượt đánh giá SED trên tập kiểm tra; khóa dữ liệu bằng mã băm. Nêu ra để hội đồng tin số liệu, không nhận là đóng góp khoa học.
+
+#### I. Mô hình phân loại DataSEC · THAM KHẢO mô hình, có so kết quả với người khác
+
+Đây là chỗ duy nhất có kết quả của người khác trên gần cùng dữ liệu, nên thầy dễ hỏi.
+
+| Nguồn | Dữ liệu | Cách chia | Mô hình | Tỷ lệ đúng | Macro-F1 |
+|---|---|---|---|---:|---:|
+| Artuso và cs., Forum Acusticum 2025 | Tiền thân của DataSEC, 21 lớp | Tập kiểm định | CLAP + lớp tuyến tính | 0,9183 | — |
+| Khóa luận | DataSEC bản 3, 22 lớp | Tập kiểm tra 740 đoạn, chia theo nhóm trùng | PANNs CNN14 | 0,9135 | 0,8466 |
+| Dự án GitHub, 11/2026 (không bình duyệt) | DataSEC bản 4, 22 lớp | 654 đoạn, không chia theo nguồn | PANNs CNN14 | 0,9572 | 0,9203 |
+| | | | CLAP + lớp tuyến tính | 0,9709 | 0,9534 |
+
+- **Đọc bảng thế nào**: phiên bản dữ liệu, tập đo và cách chia đều khác nhau, nên chỉ để thấy bối cảnh. Cùng CNN14, dự án trên bản 4 cao hơn khoảng 0,044; dự án đó tự ghi là không chia được theo nguồn, còn nhóm chia theo nhóm trùng. Nhóm *chưa kiểm* phần chênh đến từ đâu, nên không khẳng định đó là nguyên nhân.
+- **Vì sao không dùng CLAP**: mô hình phân loại ở đây là bước giữa của nhánh C trong Câu hỏi 1 (CNN14 học trên DataSEC rồi học tiếp SED trên DataSED). Phép so C − B đòi hai nhánh dùng cùng bộ mã hóa CNN14, nên không thay bằng CLAP.
+
+#### J. Thành phần tham khảo, dùng nguyên
+
+| Thành phần | Tác giả | Nhóm dùng vào đâu | Nhóm có thay đổi gì |
 |---|---|---|---|
-| Nhóm đề xuất | LBR: học sửa biên và chấm lại hộp sau mô hình (Đóng góp 5) | Đi từ chẩn đoán lỗi của chính hệ cơ sở; kỹ thuật thành phần (cây tăng cường gradient của scikit-learn, học chéo) có sẵn | Đặt bài toán sửa biên thành hồi quy trên đường xác suất quanh biên; chấm lại hộp; học chéo lồng nhau chống rò nhãn; F1 micro trên tập kiểm tra 0,1806 → 0,2965 |
-| Kết quả mới (không phải phương pháp mới) | Kết quả SED theo sự kiện trên DataSED | Bài công bố DataSED không báo mô hình cơ sở [Fredianelli và cs., 2025] | Năm thế hệ hệ thống, đo bằng giao thức ghi trước; trong phạm vi tra cứu, chưa thấy ai báo số này |
-| Kết quả mới | Nhận xét: độ đúng của mô tả và truy hồi phụ thuộc độ phủ sự kiện | Rút ra từ thực nghiệm của đề tài | LBR chính tăng F1 nhưng độ phủ 0,5351 xuống 0,5108; LBR ứng dụng độ phủ 0,8203 thì truy hồi và câu trả lời tốt lên |
-| Cải biên | Chỉ số bám sát của mô tả (Đóng góp 2) | ECHO [Kuan và cs., 2024] đếm vật bị bịa, không xét thời gian; TAC [Kumar và cs., 2026] chấm bằng mô hình | Kiểm bằng luật: lớp, thời gian, thứ tự, bằng chứng cho từng lần nhắc (G1–G3), có khoảng tin cậy |
-| Cải biên | RAG trên dòng thời gian sự kiện (Đóng góp 4) | LA-RAG [Hegde và cs., 2026] lưu sự kiện trong SQL, lọc theo cửa sổ thời gian | Thêm bốn quan hệ giữa hai sự kiện (trước, sau, chồng nhau, nằm trong); chế độ bổ sung |
-| Cải biên | Kiểm trùng giữa hai bộ dữ liệu (Đóng góp 3) | Weck và Serra (2023) dùng dấu vân âm thanh tìm bản trùng; Wijngaard và cs. (2025) đo chồng lấn | Áp cho DataSEC–DataSED: ba tầng, nghe duyệt tay 35 cặp, loại 11 đoạn, chia tập theo nhóm trùng |
-| Cải biên | Mô tả có ràng buộc (Đóng góp 1) | Giải mã theo ngữ pháp GBNF có sẵn trong llama.cpp | Sinh ngữ pháp riêng cho từng bản ghi từ dòng thời gian, nên ảo giác bằng 0 theo cấu tạo |
-| Quy trình | Giao thức đánh giá chống chọn theo tập kiểm tra (Đóng góp 6) | Thực hành chuẩn | Ghi trước luật chọn, sổ 42 lượt đánh giá SED trên tập kiểm tra, khóa dữ liệu bằng mã băm. Báo cáo ghi rõ đây không phải phương pháp mới |
-| Tham khảo | PANNs CNN14, Frame-MobileNet, BEATs, cSEBB, BGE-M3, Qwen3.5-9B, PostgreSQL + pgvector, sed_eval, psds_eval, Mixup, FilterAugment | Kong 2020; Morocutti 2025; Chen 2022; Ebbers 2024; Chen 2024 | Dùng nguyên, chỉ chọn và cấu hình |
+| PANNs CNN14 | Kong và cs., 2020 | Bộ mã hóa SED v1, v2 và mô hình phân loại | Chỉ nạp phần khối tích chập; SED v2 giảm mức nén thời gian |
+| BEATs | Chen và cs., 2022 | Thử đóng băng làm bộ mã hóa | Không; trọng số từ kho mã của Schmid và cs., 2025 |
+| Frame-MobileNet | Morocutti và cs., 2025 | Bộ mã hóa của hệ mốc và hệ cơ sở | Không; huấn luyện tiếp toàn bộ trên DataSED |
+| cSEBB | Ebbers và cs., 2024 | Ghép xác suất thành hộp sự kiện | Nhóm tự cài đặt lại theo bài báo |
+| Mixup, FilterAugment | Zhang và cs., 2018; Nam và cs., 2022 | Tăng cường dữ liệu khi huấn luyện | Không |
+| BGE-M3 | Chen và cs., 2024 | Nhúng mô tả và câu hỏi Việt/Anh | Không |
+| Qwen3.5-9B, llama.cpp | Nhóm Qwen; dự án llama.cpp | Sinh mô tả (thí nghiệm), phân tích câu hỏi | Không; chỉ viết ngữ pháp và lời nhắc |
+| PostgreSQL + pgvector | Mã nguồn mở | Kho sự kiện | Không; nhóm viết lược đồ và truy vấn |
+| sed_eval, psds_eval | Mesaros và cs., 2016; Bilen và cs., 2020 | Tính F1 theo sự kiện, PSDS | Không tự viết lại chỉ số |
 
-### Nếu thầy hỏi vặn
+### 1.4 Bảng tổng hợp (nhìn một lần khi ôn)
 
-- **"Vậy LBR có khác gì Schmid và cộng sự (2026) không?"** Dạ, Schmid học biên ngay trong mô hình nên phải huấn luyện lại; LBR học sau mô hình, trên xác suất đã có, nên không phải huấn luyện lại và gắn được vào hệ đang chạy. Nhóm em chưa so trực tiếp hai cách trên cùng dữ liệu; đó là một hạn chế.
+| Đóng góp | Mức | Gần nhất trong văn liệu | Khác biệt chính | Số chính |
+|---|---|---|---|---|
+| LBR (5) | Mới | cSEBB (Ebbers 2024); học biên trong mô hình (Schmid 2026) | Học sau mô hình, không huấn luyện lại; đi từ chẩn đoán lỗi | Kiểm tra 0,1806 → 0,2965 |
+| Kết quả SED trên DataSED | Kết quả mới | Không có (bài công bố không báo mô hình cơ sở) | Năm thế hệ, giao thức ghi trước | 0,0941 → 0,2965 |
+| Nhận xét độ phủ | Kết quả mới | Không cải biên từ ai | Chỉ ra nên cải thiện độ phủ | Độ phủ 0,8203 → nDCG 0,670 |
+| Mô tả có ràng buộc (1) | Cải biên | GBNF của llama.cpp; TAC (2026) | Ngữ pháp riêng cho từng bản ghi, sinh từ danh sách sự kiện | Ảo giác 0; bỏ sót 0,007–0,081 |
+| Chỉ số bám sát (2) | Cải biên | ECHO (2024), TAC (2026), BRACE (2025) | Luật, có thời gian và thứ tự, có KTC | Từ điển 0,896 / 0,936 |
+| Kiểm trùng (3) | Cải biên | Weck & Serra (2023), Wijngaard (2025) | Xuyên hai bộ cùng tác giả, nghe tay | 3 nhóm trùng, loại 11 đoạn |
+| RAG thời gian (4) | Cải biên | LA-RAG (2026), RAG (Lewis 2020) | Bốn quan hệ giữa hai sự kiện; chế độ bổ sung | Bổ sung +0,041 đến +0,160 |
+| Giao thức (6) | Quy trình | Thực hành chuẩn | — | 42 lượt đánh giá có sổ |
+
+### 1.5 So sánh kết quả với người khác: ba trường hợp
+
+Khi thầy hỏi "kết quả của các em so với người ta thế nào", trả lời theo ba trường hợp, đừng gộp:
+
+1. **So gần trực tiếp được**: phân loại DataSEC (mục I). Kết quả cùng cỡ với các công bố (tỷ lệ đúng 0,9135 so với 0,9183 của Artuso), nhưng khác phiên bản dữ liệu và cách chia.
+2. **Chỉ đặt cạnh để hình dung**: DCASE và mức đồng thuận giữa người gán nhãn (mục B). Nói rõ là không so trực tiếp được.
+3. **Không có ai để so**: SED theo sự kiện trên DataSED. Khi đó nhóm so với chính các mốc trong đề tài: hệ mốc, hệ cơ sở, các cách đơn giản hơn (ngưỡng riêng từng lớp, dịch thời điểm bắt đầu), và mức trần khi sửa biên hoàn hảo.
+
+Câu nói mẫu: "Dạ, trên DataSED thì trong phạm vi nhóm em tra cứu chưa có kết quả nào để so trực tiếp, nên nhóm em so với các cách đơn giản hơn trên cùng dữ liệu và với mức đồng thuận giữa chính người gán nhãn; LBR đạt khoảng 51% mức đồng thuận đó. Phần phân loại thì có kết quả của người khác trên phiên bản dữ liệu khác, nhóm em đặt cạnh ở Chương 6 và ghi rõ là không so trực tiếp được."
+
+### 1.6 Nếu thầy hỏi vặn
+
+- **"Vậy cái nào thật sự của các em?"** Dạ, phương pháp thì là LBR. Ngoài ra là các con số trên DataSED và nhận xét về độ phủ. Bốn đóng góp còn lại là mở rộng hoặc áp dụng công trình đã có, báo cáo ghi đúng như vậy.
+- **"LBR có khác gì Schmid và cộng sự (2026) không?"** Dạ, Schmid học biên ngay trong mô hình nên phải huấn luyện lại; LBR học sau mô hình, trên xác suất đã có, nên gắn được vào hệ đang chạy. Nhóm em chưa so trực tiếp hai cách trên cùng dữ liệu; đó là một hạn chế.
+- **"LBR có thay cSEBB không?"** Dạ không. LBR nhận các hộp do cSEBB tạo ra rồi dời biên và chấm lại, nên là bước nối tiếp.
+- **"Cây tăng cường gradient đâu phải của các em?"** Dạ đúng, đó là thư viện scikit-learn. Phần của nhóm em là phát hiện ra lỗi nằm ở bước ghép, đặt việc sửa biên thành bài toán học trên đường xác suất, và cách học chéo để không rò nhãn.
+- **"Không ảo giác là do cấu tạo, vậy đo làm gì?"** Dạ, đúng là do cấu tạo, báo cáo cũng ghi vậy. Nhóm em đo để xác nhận bộ đo không báo lỗi giả, và để đo cái giá là bỏ sót, tăng lên 0,081 khi danh sách sự kiện dày.
+- **"Sao không chạy ECHO hay TAC trên dữ liệu của các em để so?"** Dạ, ECHO cần nhãn đối tượng chứ không xét thời gian, còn TAC cần một mô hình chấm âm thanh–văn bản riêng. Nhóm em chưa chạy, đây là hạn chế. Nhóm em kiểm bộ đo của mình bằng hai cách khác: đối chiếu với người đọc, và chèn lỗi theo ý của BRACE.
+- **"Kiểm trùng thì Weck và Serra làm rồi, có gì mới?"** Dạ, cách kiểm không mới, nhóm em ghi là áp dụng. Phần của nhóm em là làm việc đó cho hai bộ cùng tác giả trước khi đo chuyển giao, và thực sự tìm ra bản trùng, có cặp nằm ngay trong tập phát triển.
+- **"LA-RAG đã làm RAG trên sự kiện rồi?"** Dạ, LA-RAG lọc theo cửa sổ thời gian tuyệt đối; nhóm em thêm điều kiện quan hệ giữa hai sự kiện và chế độ bổ sung. Nhóm em chưa so số với LA-RAG vì khác dữ liệu và cách chấm.
+- **"Sao phân loại của các em thấp hơn dự án trên GitHub?"** Dạ, hai bên dùng phiên bản dữ liệu và cách chia khác nhau: nhóm em chia theo nhóm trùng, dự án đó tự ghi không chia được theo nguồn. Nhóm em chưa kiểm phần chênh đến từ đâu nên không khẳng định nguyên nhân.
 - **"LBR có bị rò dữ liệu không?"** Dạ, LBR học trên dự đoán ngoài mẫu, chia theo nhóm bản ghi trùng, dùng học chéo lồng nhau, nên phần nào được chấm thì không nằm trong dữ liệu học của mô hình chấm nó. Tập kiểm tra chỉ mở một lần, sau khi cấu hình đã khóa.
 - **"Đóng góp nào quan trọng nhất?"** Dạ, về số liệu là LBR; về hiểu biết là nhận xét độ phủ, vì nó chỉ ra nên cải thiện ở đâu.
 
