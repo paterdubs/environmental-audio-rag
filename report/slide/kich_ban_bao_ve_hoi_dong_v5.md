@@ -5,7 +5,7 @@ Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 23 slide (bìa, nội dung, 
 **Cách dùng**
 
 - Chữ thường: đọc thành tiếng, giọng nói chuyện với thầy, không cần thuộc từng chữ. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
-- Thời lượng: khoảng 18 phút. Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
+- Thời lượng: khoảng 20 phút (slide 5 dài nhất, khoảng 3 phút, vì giải thích từng ô của hình). Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
 - Hai người trình bày: Phát đọc slide 1–11 (phần 1–4: bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 12–23 (phần 5–7: phương pháp, độ đo, kết quả). Chỗ đổi người có dấu ⇄.
 - Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, nói ý trước rồi mới đọc số, đọc chậm.
 - Bộ này không có phụ lục. Khi thầy hỏi sâu (chia tập, PSDS, kiến trúc, so với nhãn gốc…), mở bộ v3 `report/slide_bao_ve_hoi_dong_v3.pptx` làm dự phòng.
@@ -54,17 +54,89 @@ Nhóm em cũng xin nói rõ phạm vi: hệ thống chỉ nói về nguồn âm.
 
 ---
 
-## Slide 5 · 2.1 Kiến trúc hệ thống (khoảng 1 phút, Phát)
+## Slide 5 · 2.1 Kiến trúc hệ thống (khoảng 3 phút, Phát)
 
-Tiếp theo là phần 2, tổng quan hệ thống. Thầy có thể xem toàn bộ hệ thống của nhóm em trên một hình này.
+*Chỉ vào: cả hình.*
 
-*Chỉ vào: vùng trên của hình.*
+Thưa thầy, đây là toàn bộ hệ thống của nhóm em trên một hình. Hình có ba phần: phần học ở hàng trên cùng, phần phân tích bản ghi ở giữa, và phần hỏi đáp ở dưới. Em xin đi lần lượt từng ô.
 
-Nửa trên là phần huấn luyện, chỉ chạy một lần. Nhóm em chuẩn bị dữ liệu, tìm bản ghi trùng rồi mới chia tập, huấn luyện mô hình phát hiện sự kiện Frame-MobileNet, sau đó học thêm bước sửa biên LBR trên dự đoán ngoài mẫu, và cuối cùng đo trên tập kiểm tra đúng một lần. Sau bước này, mọi tham số đều được khóa lại.
+**Phần học, hàng trên cùng**
 
-*Chỉ vào: vùng dưới của hình.*
+*Chỉ vào: ô DataSEC, DataSED.*
 
-Nửa dưới là phần phục vụ người dùng, gồm hai luồng. Luồng phân tích: khi người dùng tải bản ghi lên, hệ thống phát hiện sự kiện, viết mô tả, rồi lưu vào kho sự kiện PostgreSQL kèm vector. Luồng hỏi đáp: khi người dùng đặt câu hỏi, một mô hình ngôn ngữ chạy ngay trên máy sẽ đổi câu hỏi thành bộ lọc, kho tìm theo bộ lọc và theo độ gần nghĩa, rồi trả lời kèm bằng chứng.
+Ô đầu tiên là dữ liệu. DataSED gồm 717 bản ghi dài, 21 loại âm, và người gán nhãn ghi rõ từng âm bắt đầu và kết thúc ở giây nào. Đây là dữ liệu chính để huấn luyện và chấm điểm. DataSEC gồm các đoạn âm ngắn chỉ có nhãn loại âm, không có giây. Nhóm em dùng nó để thử xem học thêm từ đây có giúp phát hiện sự kiện không.
+
+*Chỉ vào: ô "Tìm trùng, chia tập".*
+
+Ô này làm hai việc. Một là tìm những tệp giống nhau, kể cả giữa hai bộ dữ liệu, để cùng một âm thanh không nằm ở cả phần học lẫn phần thi. Hai là chia DataSED thành ba phần: 438 bản ghi để học, 137 bản ghi để thi thử, và 142 bản ghi để thi thật.
+
+*Chỉ vào: ô Frame-MobileNet.*
+
+Đây là mô hình nghe âm thanh. Nó là một mạng nhỏ, cho biết ở từng khoảnh khắc mỗi loại âm có khả năng xuất hiện bao nhiêu. Chữ "huấn luyện 5 phần" nghĩa là nhóm em gộp 564 bản ghi có nhãn rồi chia làm năm phần; mỗi mô hình học bốn phần và dự đoán phần còn lại. Kết quả là năm mô hình, và mỗi bản ghi có một dự đoán đến từ mô hình chưa từng học bản ghi đó.
+
+*Chỉ vào: ô cSEBB · LBR.*
+
+Mô hình chỉ cho xác suất, chưa phải sự kiện. Bước cSEBB gom những khoảnh khắc liên tiếp có xác suất cao thành một sự kiện có giờ bắt đầu và giờ kết thúc. Bước LBR sửa lại các giờ đó cho đúng hơn và chấm lại độ tin cậy của từng sự kiện. LBR học trên đúng những dự đoán "chưa từng học bản ghi đó", nên nó không học thuộc đáp án.
+
+*Chỉ vào: ô Đánh giá.*
+
+Đây là bài thi thật. Tập kiểm tra chỉ được mở đúng một lần, sau khi mọi lựa chọn đã khóa.
+
+*Chỉ vào: hai mũi tên "trọng số đã khóa".*
+
+Học xong, mọi thứ được khóa lại và đưa xuống phần giữa. Khi hệ thống chạy cho người dùng, nó không học thêm nữa.
+
+**Người dùng và API**
+
+*Chỉ vào: ô Giao diện web.*
+
+Giao diện web là nơi người dùng tải tệp lên, xem sự kiện trên dòng thời gian, nghe lại, và đặt câu hỏi.
+
+*Chỉ vào: ô API.*
+
+API là cổng nhận yêu cầu. Nó kiểm tra tệp có đúng định dạng, không quá lớn, không quá dài, rồi nối giao diện với phần phân tích và với kho.
+
+**Phân tích bản ghi, khung giữa**
+
+*Chỉ vào: lần lượt từng ô, từ trái sang phải.*
+
+Ô Log-mel chuẩn bị âm thanh, đưa về cùng một chuẩn trước khi vào mô hình.
+
+Ô SED, năm mô hình, là bước nghe. SED là phát hiện sự kiện âm thanh. Bản ghi được cắt thành các đoạn 10 giây, trượt mỗi 5 giây; cả năm mô hình chạy độc lập rồi lấy trung bình. Đây là lần duy nhất hệ thống nghe âm thanh.
+
+Ô cSEBB · LBR làm đúng như ở phần học: gom xác suất thành sự kiện và sửa giờ cho đúng.
+
+Ô Dòng thời gian là danh sách các sự kiện theo thứ tự, mỗi sự kiện có loại âm, giây bắt đầu và giây kết thúc.
+
+Ô Mô tả Việt, Anh viết một câu từ dòng thời gian, bằng câu mẫu cố định. Vì vậy mô tả không nhắc tới thứ chưa được phát hiện.
+
+Ô BGE-M3 đổi mô tả thành một dãy số gọi là vector nhúng, để về sau tìm được theo nghĩa chứ không chỉ theo từ khóa.
+
+**Kho sự kiện**
+
+*Chỉ vào: ô PostgreSQL + pgvector.*
+
+Kho lưu bản ghi, từng sự kiện, mô tả và dãy số. PostgreSQL là cơ sở dữ liệu; pgvector là phần mở rộng cho phép so độ giống giữa các dãy số.
+
+**Hỏi đáp, khung dưới**
+
+*Chỉ vào: lần lượt từng ô, từ trái sang phải.*
+
+Ô Câu hỏi: người dùng hỏi bằng tiếng Việt hoặc tiếng Anh.
+
+Ô llama.cpp, Qwen: llama.cpp là chương trình chạy mô hình ngôn ngữ ngay trên máy. Qwen chỉ có một việc là đổi câu hỏi thành điều kiện lọc, không tự trả lời.
+
+Ô Bộ lọc, lớp và thời gian: điều kiện có ba dạng. Một là các loại âm phải cùng có mặt. Hai là quan hệ thời gian giữa hai âm, như trước, sau, chồng nhau, nằm trong. Ba là một âm kéo dài hơn một số giây.
+
+Ô Truy hồi lai: lọc kho theo điều kiện trước, rồi xếp hạng những bản ghi còn lại theo độ giống với câu hỏi. Nếu kết quả ít, hệ thống bổ sung thêm vài bản ghi gần nghĩa và gắn nhãn rõ là chưa chắc thỏa điều kiện.
+
+*Chỉ vào: ô "Câu trả lời + bằng chứng" và mũi tên quay về API.*
+
+Ô cuối là câu trả lời. Câu trả lời được dựng từ chính các sự kiện trong kho, kèm bản ghi và giây cụ thể để người dùng nghe lại; nó chỉ nói những gì có trong kho nên không bịa. Câu trả lời đi về API rồi đến giao diện.
+
+*Chỉ vào: dòng "Công cụ" ở dưới cùng.*
+
+Dòng cuối liệt kê công cụ hỗ trợ: Docker để chạy các dịch vụ, pytest, Vitest và Playwright để kiểm thử, ruff để kiểm lỗi cách viết mã. Hệ thống được viết chủ yếu bằng Python.
 
 ---
 
