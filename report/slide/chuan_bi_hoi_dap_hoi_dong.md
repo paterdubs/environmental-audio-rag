@@ -27,17 +27,52 @@ Thầy dặn hai ý gắn với nhau: (a) tách rõ cái thật sự của nhóm
 
 Đóng góp 6 (giao thức đánh giá) là quy trình làm việc, báo cáo đã ghi rõ không phải phương pháp mới.
 
-### 1.2 Câu trả lời mẫu (khoảng 1,5 phút)
+### 1.2 Lời nói trực tiếp với thầy
 
-Dạ thưa thầy, nhóm em chia đóng góp làm bốn mức.
+Phần này viết để nói thành lời. Số được làm tròn cho dễ nói (ví dụ 0,2965 nói là "khoảng 0,30"); số đầy đủ nằm ở mục 1.3, nếu thầy hỏi lại số chính xác thì đọc từ đó. Không cần thuộc từng chữ, chỉ cần giữ thứ tự ý.
 
-Phần thật sự của nhóm em là bước LBR, tức học sửa biên và chấm lại hộp sự kiện sau mô hình. Nó không đến từ bài báo nào mà từ việc nhóm em đếm lỗi của chính hệ thống: có 789 sự kiện mô hình đã cho xác suất từ 0,9 trở lên nhưng hộp vẫn bị loại ở bước ghép. Người khác cũng thấy biên là nút thắt: Ebbers và cộng sự sửa bằng một luật cố định là cSEBB, Schmid và cộng sự năm 2026 thì đưa phần học biên vào trong mô hình, nên phải huấn luyện lại. LBR học sau mô hình, trên xác suất đã có, nên gắn được vào hệ đang chạy mà không huấn luyện lại. Trên tập kiểm tra, F1 theo sự kiện tăng từ 0,1806 lên 0,2965, khoảng tin cậy không chứa 0. Cây tăng cường gradient và học chéo bên trong là kỹ thuật có sẵn; phần của nhóm em là cách đặt bài toán và cách ghép.
+#### Khi thầy hỏi: "Đóng góp thật sự của các em là gì?" (khoảng 2,5 phút)
 
-Phần kết quả mới là các con số trên DataSED: bài công bố bộ dữ liệu không báo mô hình cơ sở, và trong phạm vi nhóm em tra cứu, nhóm em chưa thấy ai báo F1 theo sự kiện trên bộ này. Kèm theo là một nhận xét rút từ thực nghiệm: mô tả và câu trả lời đúng đến đâu phụ thuộc vào độ phủ sự kiện, chứ không phải F1.
+Dạ thưa thầy, để trả lời cho rõ, nhóm em xin tách đóng góp ra làm ba phần: phần nhóm em tự làm ra, phần nhóm em lấy ý của người khác rồi phát triển thêm, và phần nhóm em dùng nguyên của người khác.
 
-Phần cải biên có bốn thứ, mỗi thứ đều có công trình gần: sinh mô tả có ràng buộc dùng cơ chế ngữ pháp có sẵn của llama.cpp, nhóm em sinh ngữ pháp riêng cho từng bản ghi; bộ chỉ số ảo giác mở rộng từ ECHO và TAC thêm thời gian và thứ tự; kiểm trùng dữ liệu áp dụng ý của Weck và Serra cho cặp DataSEC và DataSED; truy hồi trên kho sự kiện mở rộng từ LA-RAG thêm bốn quan hệ giữa hai sự kiện.
+Phần nhóm em tự làm ra là bước LBR, tức là học cách chỉnh lại thời điểm bắt đầu và kết thúc của từng sự kiện, sau khi mô hình đã dự đoán xong. Ý tưởng này không lấy từ bài báo nào, mà đến từ lúc nhóm em ngồi đếm lỗi của chính hệ thống. Nhóm em thấy có 789 sự kiện mà mô hình đã nghe ra rất chắc, xác suất trên 0,9, vậy mà vẫn bị loại ở bước cuối, chỉ vì biên bị đặt lệch. Tức là mô hình không nghe sai, mà khâu cắt ra từng sự kiện mới sai.
 
-Còn lại là tham khảo, dùng nguyên của người khác: các bộ mã hóa PANNs, BEATs, Frame-MobileNet, hậu xử lý cSEBB, mô hình nhúng BGE-M3, mô hình ngôn ngữ Qwen, và thư viện tính chỉ số.
+Chuyện biên này thì người khác cũng đã thấy. Ebbers và cộng sự năm 2024 sửa bằng một luật cố định gọi là cSEBB, và nhóm em cũng dùng luật đó. Schmid và cộng sự năm 2026 thì đưa phần học biên vào ngay trong mô hình, nên muốn dùng phải huấn luyện lại. Cách của nhóm em khác ở chỗ: học sau mô hình, nối tiếp sau cSEBB, không phải huấn luyện lại, nên gắn được vào hệ thống đang chạy. Trên tập kiểm tra, F1 theo sự kiện tăng từ khoảng 0,18 lên khoảng 0,30, và khoảng tin cậy không chứa 0. Nhóm em cũng xin nói rõ: bên trong LBR là cây tăng cường gradient của thư viện scikit-learn, phần đó không phải của nhóm em. Phần của nhóm em là tìm ra chỗ hỏng và đặt bài toán để sửa đúng chỗ đó.
+
+Đi kèm là hai kết quả mà nhóm em nghĩ có giá trị. Thứ nhất là các con số trên DataSED: bài báo công bố bộ dữ liệu không đưa ra mô hình cơ sở nào, và trong phạm vi nhóm em tra cứu thì chưa thấy ai báo kết quả phát hiện sự kiện trên bộ này, nên số của nhóm em có thể làm mốc cho người làm sau. Thứ hai là một nhận xét rút ra từ thực nghiệm: mô tả và câu trả lời đúng đến đâu không phụ thuộc vào F1, mà phụ thuộc vào việc hệ thống bắt được bao nhiêu sự kiện thật, nhóm em gọi là độ phủ sự kiện.
+
+Phần phát triển từ ý của người khác có bốn cái, và trong báo cáo nhóm em ghi rõ là "áp dụng và mở rộng". Một là sinh mô tả có ràng buộc: cơ chế ép ngữ pháp là của llama.cpp, nhóm em viết ngữ pháp riêng cho từng bản ghi, nên mô hình không thể nhắc tới âm thanh không có trong danh sách sự kiện. Hai là bộ đo ảo giác: ECHO chỉ đếm vật bị bịa ra, không xét thời gian, nhóm em thêm thời gian và thứ tự. Ba là kiểm trùng dữ liệu: ý của Weck và Serra, nhóm em áp vào hai bộ DataSEC và DataSED, và tìm ra bản trùng thật, có cặp nằm ngay trong tập phát triển. Bốn là truy hồi: LA-RAG đã lưu sự kiện trong cơ sở dữ liệu và lọc theo khung giờ, nhóm em thêm quan hệ giữa hai sự kiện, để hỏi được những câu như "tiếng còi xe xuất hiện sau tiếng chó sủa".
+
+Còn lại, các mô hình PANNs, Frame-MobileNet, BEATs, mô hình nhúng BGE-M3, mô hình ngôn ngữ Qwen và các thư viện tính chỉ số là nhóm em dùng nguyên của người khác, chỉ chọn và cấu hình.
+
+Nếu phải chọn một điều quan trọng nhất, thì về con số là LBR, còn về hiểu biết là nhận xét độ phủ, vì nó cho biết muốn hệ thống tốt hơn thì phải cải thiện ở đâu ạ.
+
+#### Khi thầy hỏi: "So với kết quả của người ta thì sao?" (khoảng 1,5 phút)
+
+Dạ, chỗ này nhóm em xin nói thật là phải chia ra ba trường hợp, vì không phải chỗ nào cũng so được.
+
+Chỗ so được gần nhất là phần phân loại trên DataSEC. Nhóm em đạt tỷ lệ đúng khoảng 0,91, cùng cỡ với bài của Artuso và cộng sự năm 2025, khoảng 0,92. Có một dự án trên GitHub đạt cao hơn, khoảng 0,96, nhưng họ dùng phiên bản dữ liệu mới hơn và tự ghi là không chia tập theo nguồn được, còn nhóm em chia theo nhóm bản trùng. Nhóm em chưa kiểm phần chênh lệch đó đến từ đâu, nên không dám khẳng định lý do.
+
+Phần phát hiện sự kiện trên DataSED thì chưa có ai để so trực tiếp. Nhóm em đặt cạnh hai mốc để thầy dễ hình dung. Mốc thứ nhất là chính người gán nhãn: có tám bản ghi được gán nhãn hai lần, và hai lần đó chỉ khớp nhau khoảng 0,58; hệ thống của nhóm em đạt khoảng một nửa mức đó. Mốc thứ hai là các cuộc thi DCASE, nhưng dữ liệu bên đó khác hẳn, nên nhóm em chỉ đặt cạnh, không gọi là tương đương.
+
+Còn với LBR, các bài gần nhất của Ebbers và Schmid đo trên dữ liệu khác và bằng chỉ số khác, nên nhóm em không so số. Thay vào đó, nhóm em so với các cách đơn giản hơn trên cùng dữ liệu, như đặt ngưỡng riêng cho từng lớp hay dời đồng loạt thời điểm bắt đầu, và LBR cao hơn hẳn các cách đó. Chạy lại cách của Schmid trên DataSED để so cùng điều kiện là việc nhóm em chưa làm, và nhóm em đã ghi vào hạn chế ạ.
+
+#### Khi thầy hỏi: "Sao dùng cái này mà không dùng cái khác?" (mỗi ý khoảng 30 giây)
+
+Câu mở chung: "Dạ, nhóm em chọn dựa trên ba điều: bài toán đòi hỏi gì, nhóm em đã thử những phương án nào, và kết quả đo ra sao." Sau đó nói ý cụ thể thầy hỏi:
+
+- **Sao sửa ở bước sau mà không đổi mô hình mạnh hơn?** Dạ, nhóm em có thử đổi mô hình theo nhiều hướng, như thêm GRU, huấn luyện tiếp BEATs, chưng cất tri thức, dùng cửa sổ 20 giây, nhưng không hướng nào vượt được hệ cơ sở trên dữ liệu ngoài mẫu. Khi đếm lỗi thì thấy chỗ hỏng nằm ở khâu cắt sự kiện, nên nhóm em sửa đúng chỗ đó.
+- **Sao dùng Qwen chạy trên máy mà không dùng GPT?** Dạ, muốn ép ngữ pháp thì phải can thiệp vào từng chữ mô hình sinh ra, mà API đóng không cho làm việc đó. Chạy trên máy thì còn chạy được khi không có mạng, kết quả lặp lại được, và vừa với GPU 8 GB của nhóm em.
+- **Sao dùng PostgreSQL mà không dùng kho vector riêng?** Dạ, câu hỏi kiểu "tiếng A trước tiếng B" là một phép nối trong SQL. Dùng PostgreSQL với pgvector thì lọc điều kiện và tìm theo nghĩa nằm trong cùng một câu truy vấn, và dữ liệu cũng chỉ 717 bản ghi nên không cần hệ riêng.
+- **Sao dùng BGE-M3 mà không dịch câu hỏi sang tiếng Anh?** Dạ, nhóm em có xem cách dịch, nhưng dịch máy hay sai thuật ngữ âm thanh, ví dụ "horn" là còi xe lại bị dịch thành "sừng". BGE-M3 hiểu được cả tiếng Việt lẫn tiếng Anh trên cùng một kho.
+
+#### Mẹo khi nói
+
+- Câu đầu tiên luôn là ý chính, rồi mới giải thích. Thầy ngắt giữa chừng thì ý chính vẫn đã được nói.
+- Gọi tên người khác cụ thể ("Schmid và cộng sự năm 2026") thay vì "có nghiên cứu cho thấy". Nói vậy cho thầy thấy nhóm có đọc thật.
+- Bị bắt bẻ thì nhận ngay ("Dạ đúng ạ"), rồi nói nhóm em đã làm gì hoặc đã ghi vào hạn chế. Không cãi, không né.
+- Tránh các từ "lần đầu", "vượt trội", "đột phá". Dùng "trong phạm vi nhóm em tra cứu", "cao hơn rõ", "có khoảng tin cậy không chứa 0".
+- Thầy hỏi mảng nào thì người phụ trách chính mảng đó trả lời trước (Phần 3).
 
 ### 1.3 Từng đóng góp, đặt cạnh tài liệu của người khác
 
@@ -196,7 +231,7 @@ Khi thầy hỏi "kết quả của các em so với người ta thế nào", tr
 2. **Chỉ đặt cạnh để hình dung**: DCASE và mức đồng thuận giữa người gán nhãn (mục B). Nói rõ là không so trực tiếp được.
 3. **Không có ai để so**: SED theo sự kiện trên DataSED. Khi đó nhóm so với chính các mốc trong đề tài: hệ mốc, hệ cơ sở, các cách đơn giản hơn (ngưỡng riêng từng lớp, dịch thời điểm bắt đầu), và mức trần khi sửa biên hoàn hảo.
 
-Câu nói mẫu: "Dạ, trên DataSED thì trong phạm vi nhóm em tra cứu chưa có kết quả nào để so trực tiếp, nên nhóm em so với các cách đơn giản hơn trên cùng dữ liệu và với mức đồng thuận giữa chính người gán nhãn; LBR đạt khoảng 51% mức đồng thuận đó. Phần phân loại thì có kết quả của người khác trên phiên bản dữ liệu khác, nhóm em đặt cạnh ở Chương 6 và ghi rõ là không so trực tiếp được."
+Bản nói thành lời của mục này nằm ở mục 1.2.
 
 ### 1.6 Nếu thầy hỏi vặn
 
