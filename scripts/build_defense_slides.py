@@ -6,7 +6,8 @@
 (`report/slide_bao_ve_hoi_dong.pptx`); không ghi đè `report/slide_bao_ve.pptx` cũ hơn nữa.
 Kịch bản lời nói in ra `report/slide/`. `--style v4` dựng bản rút gọn 16 slide cho buổi 15–20 phút;
 ghi chú của nó đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v4.md`, nên lệnh này
-không ghi đè kịch bản đó.
+không ghi đè kịch bản đó. `--style v5` dựng bộ 22 slide kiểu đơn giản (hình lớn, từ khóa),
+ghi chú đọc từ `kich_ban_bao_ve_hoi_dong_v5.md`.
 
     .venv/Scripts/python.exe -m scripts.build_defense_slides
     powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx `
@@ -20,11 +21,12 @@ from pathlib import Path
 from types import ModuleType
 
 from scripts.midterm_slides import kit
-from scripts.thesis_slides import defense, defense_v3, defense_v4, output, ui
+from scripts.thesis_slides import defense, defense_v3, defense_v4, defense_v5, output, ui
 
-STYLES: dict[str, ModuleType] = {"v1": defense, "v3": defense_v3, "v4": defense_v4}
+STYLES: dict[str, ModuleType] = {"v1": defense, "v3": defense_v3, "v4": defense_v4,
+                                 "v5": defense_v5}
 # Bộ có kịch bản viết tay làm nguồn ghi chú: không sinh lại kịch bản từ ghi chú.
-HANDWRITTEN = {"v4"}
+HANDWRITTEN = {"v4", "v5"}
 DEFAULT_STYLE = "v3"
 
 

@@ -25,6 +25,7 @@ from scripts.thesis_slides import (  # noqa: E402
     defense,
     defense_v3,
     defense_v4,
+    defense_v5,
     figures,
     glossary,
     mid,
@@ -189,6 +190,37 @@ def test_defense_v4_short_deck_matches_its_script(tmp_path: Path):
     assert "25 phút" not in first and "**" not in first
     # Phụ lục giữ ghi chú của v3, không lấy từ kịch bản v4.
     assert slides[defense_v4.TOTAL].notes_slide.notes_text_frame.text.strip()
+
+
+V5_FIGURES = sorted({
+    *[ui.SLIDE_FIG / f"{name}.png" for name in (
+        "y01_sed_pipeline", "y02_transfer", "y03_rag_grammar", "y07_lbr_mechanism",
+        "y08_duplicate_pair", "x01_s0009_problem", "x03_coverage_chain", "x04_metric_concept")],
+    *[ui.GON / f"{name}.png" for name in (
+        "o01_system_overview", "r01_data_profile", "r04_sed_journey", "r05_fn_breakdown",
+        "c10_backfill_paired", "c12_rq1_seeds", "c13_rq2_errors")],
+    ui.SHOTS / "01-overview.png",
+    ui.SHOTS / "02-timeline.png",
+})
+
+
+@pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V5_FIGURES)),
+                    reason="cần DOCX nguồn và hình sinh sẵn")
+def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
+    path = tmp_path / "slide_bao_ve_hoi_dong_v5.pptx"
+    build_defense_slides.build(path, "v5")
+
+    assert defense_v5.TOTAL == 22
+    _assert_clean_deck(path, defense_v5.TOTAL)
+    assert check_style.problems(path, defense_v5.TEXT_SLIDES) == []
+    assert check_sync.problems(path, defense_v5.SCRIPT, main=defense_v5.TOTAL,
+                               glossary_rules=False) == []
+    slides = list(Presentation(str(path)).slides)
+    first = slides[0].notes_slide.notes_text_frame.text
+    assert "25 phút" not in first and "**" not in first
+    # Kiểu đơn giản: không slide nội dung nào quá 60 tiếng trên mặt slide.
+    counts = dict(check_style.word_counts(path))
+    assert max(counts[n] for n in range(2, defense_v5.TOTAL)) <= 60
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),

@@ -127,9 +127,10 @@ def word_counts(path: Path) -> list[tuple[int, int]]:
 
 
 def known_text_slides() -> frozenset[str]:
-    from scripts.thesis_slides import defense_v3, progress_v3, progress_v4
+    from scripts.thesis_slides import defense_v3, defense_v5, progress_v3, progress_v4
 
-    return defense_v3.TEXT_SLIDES | progress_v3.TEXT_SLIDES | progress_v4.TEXT_SLIDES
+    return (defense_v3.TEXT_SLIDES | defense_v5.TEXT_SLIDES | progress_v3.TEXT_SLIDES
+            | progress_v4.TEXT_SLIDES)
 
 
 def limits_for(path: Path) -> Limits:

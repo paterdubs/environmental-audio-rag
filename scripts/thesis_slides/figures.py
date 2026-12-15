@@ -235,7 +235,7 @@ def coverage_chain_figure(path: Path) -> None:
 # Ví dụ dựng tay (không phải dữ liệu): một sự kiện tham chiếu 2–8 s và bốn kiểu dự đoán.
 METRIC_CASES = [
     ("Dự đoán A", [(2.15, 8.4)], "Có", "Có"),
-    ("Dự đoán B", [(2.9, 8.1)], "Không (bắt đầu lệch 0,7 s)", "Có"),
+    ("Dự đoán B", [(2.7, 8.1)], "Không (bắt đầu lệch 0,7 s)", "Có"),
     ("Dự đoán C", [(2.1, 3.0), (5.0, 8.0)], "Không (bị cắt đôi)", "Có"),
     ("Dự đoán D", [], "Không", "Không (bỏ sót)"),
 ]

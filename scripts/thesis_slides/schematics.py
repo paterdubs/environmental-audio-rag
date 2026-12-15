@@ -40,22 +40,22 @@ DATASED_WAV = ROOT / "data" / "raw" / "datased" / "extracted" \
     / "SED_wav" / "S-0233.wav"
 
 
-def _axes_style(ax) -> None:
-    ax.set_facecolor(SLIDE_BG)
+def _axes_style(ax, bg: str = SLIDE_BG) -> None:
+    ax.set_facecolor(bg)
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(PALE)
     ax.set_yticks([])
 
 
-def lbr_mechanism_figure(path: Path) -> None:
+def lbr_mechanism_figure(path: Path, bg: str = SLIDE_BG) -> None:
     """Trên: xác suất một lớp kéo dài, hộp hệ cơ sở mở sớm và hộp sau khi dời biên.
-    Dưới: bốn hộp ứng viên, điểm của bộ chấm lại so với ngưỡng."""
+    Dưới: bốn hộp ứng viên, điểm của bộ chấm lại so với ngưỡng. `bg`: nền (bộ v5 dùng trắng)."""
     t = np.linspace(0, 30, 600)
     prob = 0.92 / (1 + np.exp(-(t - 8.6) * 2.2)) * (1 - 1 / (1 + np.exp(-(t - 22.2) * 2.4)))
-    fig, (top, low) = plt.subplots(2, 1, figsize=(8.6, 5.6), facecolor=SLIDE_BG,
+    fig, (top, low) = plt.subplots(2, 1, figsize=(8.6, 5.6), facecolor=bg,
                                    gridspec_kw={"height_ratios": [1.55, 1], "hspace": 0.55})
-    _axes_style(top)
+    _axes_style(top, bg)
     top.fill_between(t, 0, prob, color="#D6E4F2", linewidth=0)
     top.plot(t, prob, color=BLUE, linewidth=2.2)
     top.text(0.3, 0.3, "xác suất\ncủa mô hình", color=BLUE, fontsize=15)
@@ -76,7 +76,7 @@ def lbr_mechanism_figure(path: Path) -> None:
     top.set_title("1. Bộ tinh chỉnh: dời biên từng hộp", loc="left", fontsize=17,
                   fontweight="bold", color=NAVY)
 
-    _axes_style(low)
+    _axes_style(low, bg)
     scores = [0.86, 0.31, 0.72, 0.18]
     threshold = 0.5
     for index, score in enumerate(scores):
@@ -93,7 +93,7 @@ def lbr_mechanism_figure(path: Path) -> None:
     low.set_xlim(-0.6, 3.6)
     low.set_title("2. Bộ chấm lại: xác suất hộp đúng", loc="left", fontsize=17,
                   fontweight="bold", color=NAVY)
-    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=SLIDE_BG)
+    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=bg)
     plt.close(fig)
 
 
@@ -108,7 +108,7 @@ def _envelope(audio: np.ndarray, rate: int, step_s: float = 0.02):
     return np.arange(trimmed.shape[0]) * step_s, trimmed.min(axis=1), trimmed.max(axis=1)
 
 
-def duplicate_pair_figure(path: Path) -> None:
+def duplicate_pair_figure(path: Path, bg: str = SLIDE_BG) -> None:
     """Hai tệp ở hai bộ dữ liệu, vẽ chồng theo thời gian; hàng cuối là hiệu từng mẫu."""
     datased, rate = _mono(DATASED_WAV)
     datasec, rate_sec = _mono(DATASEC_WAV)
@@ -119,10 +119,10 @@ def duplicate_pair_figure(path: Path) -> None:
             ("Sirens-0046 · DataSEC", datasec[:length], RED),
             ("Hiệu hai sóng", datased[:length] - datasec[:length], GREEN)]
     limit = float(np.abs(datased[:length]).max()) * 1.05
-    fig, axes = plt.subplots(3, 1, figsize=(9.0, 4.6), sharex=True, facecolor=SLIDE_BG,
+    fig, axes = plt.subplots(3, 1, figsize=(9.0, 4.6), sharex=True, facecolor=bg,
                              gridspec_kw={"hspace": 0.45})
     for ax, (name, signal, color) in zip(axes, rows, strict=True):
-        _axes_style(ax)
+        _axes_style(ax, bg)
         times, low, high = _envelope(signal, rate)
         ax.fill_between(times, low, high, color=color, linewidth=0)
         ax.axhline(0, color=color, linewidth=1.2)
@@ -131,7 +131,7 @@ def duplicate_pair_figure(path: Path) -> None:
     axes[-1].set_xlabel("giây", fontsize=14, color=GRAY)
     axes[-1].tick_params(axis="x", labelsize=14, colors=GRAY)
     axes[-1].set_xlim(0, length / rate)
-    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=SLIDE_BG)
+    fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=bg)
     plt.close(fig)
 
 
