@@ -1,15 +1,27 @@
 """Khối trình bày đơn giản cho bộ slide hội đồng v5.
 
 Người dùng thấy bộ v3/v4 "giống AI" vì nhiều thẻ màu, chip và dải kết luận. Bộ v5 chỉ có: nền
-trắng, tiêu đề là một câu khẳng định, một hình lớn, vài từ khóa hoặc vài số lớn đặt trên nền trắng
+trắng, tiêu đề đánh số theo mục, một hình lớn, vài từ khóa hoặc vài số lớn đặt trên nền trắng
 (không khung, không viền, không dải màu). Chữ không nhỏ hơn 14 pt (`check_style`).
+
+Bố cục theo lưới cố định để các slide giống nhau về nhịp (người dùng: thầy rất để ý bố cục):
+
+- `figure_side`: hình một bên, cột số hoặc từ khóa bên kia, căn giữa theo chiều cao hình.
+- `figure_row`: hình rộng, một hàng từ khóa hoặc số bên dưới.
+- `text_rows`: slide chữ (nội dung, câu hỏi, kết luận).
+
+Mọi khối được căn giữa theo chiều dọc trong vùng nội dung (`CONTENT_TOP`–`CONTENT_BOTTOM`), nên
+không còn slide dồn lên nửa trên. Màu số theo nghĩa: xanh đậm là số thường, xanh lá là cải thiện,
+đỏ là chỗ lỗi tìm ra.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
 
+from PIL import Image
 from pptx.enum.text import MSO_ANCHOR
 from pptx.util import Inches, Pt
 
@@ -21,11 +33,38 @@ NAVY, BLUE, GREEN, RED, WHITE = ui.NAVY, ui.BLUE, ui.GREEN, ui.RED, ui.WHITE
 INK = "17212B"
 MUTED = "667085"
 LEFT, WIDTH = ui.LEFT, ui.WIDTH
+RIGHT = LEFT + WIDTH
 TOP = 1.45          # dưới tiêu đề
+CONTENT_TOP = 1.35
+CONTENT_BOTTOM = 6.8
+CONTENT_H = CONTENT_BOTTOM - CONTENT_TOP
 TITLE_PT = 26
 WORD_PT = 20
 LABEL_PT = 15
 VALUE_PT = 36
+CAPTION_PT = 14
+CAPTION_H = 0.42
+COLUMN_GAP = 0.6
+
+
+@dataclass(frozen=True)
+class Num:
+    """Một số lớn và nhãn xám bên dưới."""
+    value: str
+    label: str
+    color: str = NAVY
+    size: int = VALUE_PT
+
+
+@dataclass(frozen=True)
+class Word:
+    """Một dòng từ khóa; `**đậm**` cho chữ đầu."""
+    text: str
+    size: int = WORD_PT
+    color: str = INK
+
+
+Block = Num | Word
 
 
 def page(deck: Deck, section: int, heading: str):
@@ -49,15 +88,132 @@ def page(deck: Deck, section: int, heading: str):
     return slide
 
 
-def numbered_list(slide, x: float, y: float, w: float, items: Sequence[str], *,
-                  size: int = 22, gap: float = 0.2) -> float:
-    """Danh sách đánh số 1, 2, 3… (số đậm màu chính, chữ thường). Trả về y sau mục cuối."""
-    for index, item in enumerate(items, start=1):
-        kit.text(slide, x, y, 0.6, size / 72 * 1.3, f"{index}", size=size, bold=True,
-                 color=NAVY)
-        y = words(slide, x + 0.7, y, w - 0.7, [item], size=size, gap=gap)
-    return y
+# ---------------------------------------------------------------- đo kích thước
 
+def _lines(text: str, w: float, size: float) -> int:
+    """Số dòng ước lượng của một đoạn chữ Arial ở cỡ `size` trong bề rộng `w` inch."""
+    chars = len(text.replace("**", ""))
+    return max(1, round(chars * size * 0.0072 / w + 0.45))
+
+
+def _line_h(size: float) -> float:
+    return size / 72 * 1.3
+
+
+def block_height(block: Block, w: float) -> float:
+    if isinstance(block, Num):
+        return block.size / 72 * 1.25 + 0.04 + _lines(block.label, w, LABEL_PT) * _line_h(LABEL_PT)
+    return _lines(block.text, w, block.size) * _line_h(block.size)
+
+
+def blocks_height(blocks: Sequence[Block], w: float, gap: float) -> float:
+    return sum(block_height(b, w) for b in blocks) + gap * max(0, len(blocks) - 1)
+
+
+def fit(path: Path, w: float, h: float) -> tuple[float, float]:
+    """Kích thước ảnh khi vừa khung w × h, giữ tỷ lệ."""
+    with Image.open(path) as image:
+        ratio = image.width / image.height
+    return (h * ratio, h) if w / h > ratio else (w, w / ratio)
+
+
+# ---------------------------------------------------------------- vẽ
+
+def draw_block(slide, x: float, y: float, w: float, block: Block) -> float:
+    """Vẽ một khối tại (x, y); trả về y ngay dưới khối."""
+    height = block_height(block, w)
+    if isinstance(block, Num):
+        value_h = block.size / 72 * 1.25
+        kit.text(slide, x, y, w, value_h, block.value, size=block.size, bold=True,
+                 color=block.color, anchor=MSO_ANCHOR.BOTTOM)
+        kit.text(slide, x, y + value_h + 0.04, w, height - value_h - 0.04, block.label,
+                 size=LABEL_PT, color=MUTED)
+    else:
+        kit.text(slide, x, y, w, height, block.text, size=block.size, color=block.color)
+    return y + height
+
+
+def column(slide, x: float, y: float, w: float, blocks: Sequence[Block], *,
+           gap: float = 0.45) -> float:
+    for block in blocks:
+        y = draw_block(slide, x, y, w, block) + gap
+    return y - gap
+
+
+def picture(slide, path: Path, x: float, y: float, w: float, h: float,
+            caption: str | None = None) -> None:
+    """Ảnh đúng kích thước w × h tại (x, y); chú thích xám nghiêng ngay dưới, canh trái ảnh."""
+    slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
+    if caption:
+        kit.text(slide, x, y + h + 0.08, max(w, 4.0), CAPTION_H - 0.08, caption,
+                 size=CAPTION_PT, italic=True, color=MUTED)
+
+
+def figure_side(slide, path: Path, blocks: Sequence[Block], *, fig_w: float = 8.0,
+                caption: str | None = None, gap: float = 0.45, right: bool = False,
+                max_h: float | None = None) -> None:
+    """Hình một bên (mặc định trái), cột khối bên kia; cả hai căn giữa theo chiều dọc."""
+    cap = CAPTION_H if caption else 0.0
+    pic_w, pic_h = fit(path, fig_w, (max_h or CONTENT_H) - cap)
+    top = CONTENT_TOP + (CONTENT_H - pic_h - cap) / 2
+    col_w = WIDTH - pic_w - COLUMN_GAP
+    if right:
+        pic_x, col_x = RIGHT - pic_w, LEFT
+    else:
+        pic_x, col_x = LEFT, LEFT + pic_w + COLUMN_GAP
+    picture(slide, path, pic_x, top, pic_w, pic_h, caption)
+    col_h = blocks_height(blocks, col_w, gap)
+    column(slide, col_x, top + (pic_h - col_h) / 2, col_w, blocks, gap=gap)
+
+
+def row(slide, y: float, blocks: Sequence[Block], *, x: float = LEFT,
+        w: float = WIDTH) -> float:
+    """Các khối chia đều theo hàng ngang; trả về chiều cao hàng."""
+    step = w / len(blocks)
+    for index, block in enumerate(blocks):
+        draw_block(slide, x + index * step, y, step - 0.4, block)
+    return row_height(blocks, w)
+
+
+def row_height(blocks: Sequence[Block], w: float = WIDTH) -> float:
+    step = w / len(blocks)
+    return max(block_height(b, step - 0.4) for b in blocks)
+
+
+def figure_row(slide, path: Path, blocks: Sequence[Block] = (), *, caption: str | None = None,
+               max_fig_h: float = 3.7, gap: float = 0.45) -> None:
+    """Hình rộng căn giữa, một hàng khối bên dưới; cả khối căn giữa theo chiều dọc."""
+    cap = CAPTION_H if caption else 0.0
+    below = row_height(blocks) + gap if blocks else 0.0
+    pic_w, pic_h = fit(path, WIDTH, min(max_fig_h, CONTENT_H - cap - below))
+    top = CONTENT_TOP + (CONTENT_H - pic_h - cap - below) / 2
+    picture(slide, path, LEFT + (WIDTH - pic_w) / 2, top, pic_w, pic_h, caption)
+    if blocks:
+        row(slide, top + pic_h + cap + gap, blocks)
+
+
+def text_rows(slide, rows: Sequence[tuple[str, str]], *, head_w: float = 1.0,
+              size: int = 24, head_size: int | None = None, gap: float = 0.5,
+              foot: str | None = None, head_color: str = NAVY) -> None:
+    """Slide chữ: mỗi hàng một nhãn đậm bên trái và một câu bên phải; căn giữa theo chiều dọc."""
+    head_size = head_size or size
+    body_x = LEFT + 0.3 + head_w
+    body_w = RIGHT - body_x
+    heights = [max(_lines(text, body_w, size) * _line_h(size), _line_h(head_size))
+               for _, text in rows]
+    foot_h = (_line_h(18) + gap) if foot else 0.0
+    total = sum(heights) + gap * (len(rows) - 1) + foot_h
+    y = CONTENT_TOP + (CONTENT_H - total) / 2
+    for (head, text), height in zip(rows, heights, strict=True):
+        kit.text(slide, LEFT + 0.3, y, head_w, height, head, size=head_size, bold=True,
+                 color=head_color)
+        kit.text(slide, body_x, y, body_w, height, text, size=size, color=INK)
+        y += height + gap
+    if foot:
+        kit.text(slide, body_x, y, body_w, _line_h(18), foot, size=18, color=MUTED)
+
+
+# ---------------------------------------------------------------- hàm cũ (giữ cho tương thích)
 
 def figure(slide, path: Path, x: float, y: float, w: float, h: float,
            caption: str | None = None):
@@ -67,7 +223,7 @@ def figure(slide, path: Path, x: float, y: float, w: float, h: float,
     if caption:
         bottom = (shape.top + shape.height) / 914400
         kit.text(slide, shape.left / 914400, bottom + 0.06, max(shape.width / 914400, 4.0), 0.34,
-                 caption, size=14, italic=True, color=MUTED)
+                 caption, size=CAPTION_PT, italic=True, color=MUTED)
     return shape
 
 
@@ -75,41 +231,10 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
           gap: float = 0.32, color: str = INK) -> float:
     """Từ khóa, mỗi dòng một khung; `**đậm**` cho chữ đầu. Trả về y sau dòng cuối."""
     for item in items:
-        lines = max(1, round(len(item.replace("**", "")) * size * 0.0072 / w + 0.45))
-        height = lines * size / 72 * 1.3
-        kit.text(slide, x, y, w, height, item, size=size, color=color)
-        y += height + gap
+        y = draw_block(slide, x, y, w, Word(item, size, color)) + gap
     return y
 
 
-def number(slide, x: float, y: float, w: float, value: str, label: str, *,
-           color: str = NAVY, value_size: int = VALUE_PT) -> float:
-    """Một số lớn và nhãn xám bên dưới, không khung. Trả về y sau nhãn."""
-    value_h = value_size / 72 * 1.25
-    kit.text(slide, x, y, w, value_h, value, size=value_size, bold=True, color=color,
-             anchor=MSO_ANCHOR.BOTTOM)
-    kit.text(slide, x, y + value_h + 0.02, w, 0.6, label, size=LABEL_PT, color=MUTED)
-    return y + value_h + 0.62
-
-
-def numbers(slide, x: float, y: float, w: float, items: Sequence[tuple[str, str]], *,
-            gap: float = 0.38, colors: Sequence[str] | None = None,
-            value_size: int = VALUE_PT) -> float:
-    """Các số lớn xếp dọc trong một cột."""
-    for index, (value, label) in enumerate(items):
-        color = colors[index] if colors else NAVY
-        y = number(slide, x, y, w, value, label, color=color, value_size=value_size) + gap
-    return y
-
-
-def numbers_row(slide, x: float, y: float, w: float, items: Sequence[tuple[str, str]], *,
-                colors: Sequence[str] | None = None) -> None:
-    """Các số lớn xếp ngang, chia đều bề rộng."""
-    step = w / len(items)
-    for index, (value, label) in enumerate(items):
-        color = colors[index] if colors else NAVY
-        number(slide, x + index * step, y, step - 0.3, value, label, color=color)
-
-
-__all__ = ["BLUE", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "RED", "TOP", "WIDTH", "figure",
-           "number", "numbered_list", "numbers", "numbers_row", "page", "words"]
+__all__ = ["BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "Num", "RED", "TOP",
+           "WIDTH", "Word", "column", "figure", "figure_row", "figure_side", "fit", "page",
+           "picture", "row", "text_rows", "words"]

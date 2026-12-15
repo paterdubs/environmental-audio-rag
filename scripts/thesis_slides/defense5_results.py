@@ -1,7 +1,8 @@
-"""Bộ hội đồng v5, phần 5–7: phương pháp và quá trình cải thiện, độ đo, kết quả (slide 11–22).
+"""Bộ hội đồng v5, phần 5–7: phương pháp và quá trình cải thiện, độ đo, kết quả (slide 12–23).
 
-Cùng kiểu `scripts.thesis_slides.plain`: một hình lớn, vài số hoặc từ khóa, nền trắng. Số chép từ
-bản gọn; lời đọc ở kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v5.md`.
+Cùng lưới của `scripts.thesis_slides.plain`: một hình lớn, vài số hoặc từ khóa, nền trắng. Ba biểu
+đồ kết quả (z10, z12, z13) là bản Arial của biểu đồ bản gọn (`figures_v5.report_charts_sans`). Số
+chép từ bản gọn; lời đọc ở kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v5.md`.
 """
 
 from __future__ import annotations
@@ -9,146 +10,121 @@ from __future__ import annotations
 from scripts.midterm_slides.deck import Deck
 from scripts.thesis_slides import mid, plain, ui
 from scripts.thesis_slides.big import BAR_GRAY
-from scripts.thesis_slides.plain import BLUE, GREEN, LEFT, MUTED, NAVY, RED, TOP, WIDTH
+from scripts.thesis_slides.plain import BLUE, GREEN, LEFT, MUTED, NAVY, RED, Num, Word
 
 GON, SLIDE_FIG, SHOTS = ui.GON, ui.SLIDE_FIG, ui.SHOTS
 CONCLUSION_TITLE = "7.6 Kết luận"
+CHART_W, CHART_H = 7.4, 5.0
 
 
 def journey(deck: Deck) -> None:
     slide = plain.page(deck, 5, "5.1 Quá trình cải thiện qua các phiên bản")
-    plain.figure(slide, GON / "r04_sed_journey.png", LEFT, TOP, 8.2, 5.35,
-                 "F1 theo sự kiện trên tập kiểm tra qua các thế hệ")
-    plain.words(slide, 9.05, TOP + 0.3, 3.8, [
-        "**v1 → v2:** giữ độ phân giải thời gian",
-        "**Hệ mốc:** Frame-MobileNet",
-        "**Hệ cơ sở:** 5 mô hình, cửa sổ chồng",
-        "**LBR:** sửa biên sau mô hình",
-    ], size=19, gap=0.4)
+    plain.figure_side(slide, GON / "r04_sed_journey.png", [
+        Word("**v1 → v2:** giữ độ phân giải thời gian"),
+        Word("**Hệ mốc:** Frame-MobileNet"),
+        Word("**Hệ cơ sở:** 5 mô hình, cửa sổ chồng"),
+        Word("**LBR:** sửa biên sau mô hình"),
+    ], fig_w=8.2, caption="F1 theo sự kiện trên tập kiểm tra qua các thế hệ", gap=0.4)
 
 
 def diagnosis(deck: Deck) -> None:
     slide = plain.page(deck, 5, "5.2 Tìm chỗ cần cải thiện")
-    plain.figure(slide, GON / "r05_fn_breakdown.png", LEFT, TOP, WIDTH, 3.4,
-                 "Phân rã 2.702 sự kiện bị bỏ sót, dự đoán ngoài mẫu")
-    plain.numbers_row(slide, LEFT, TOP + 3.7, WIDTH, [
-        ("592 / 3.294", "sự kiện khớp đúng"),
-        ("789", "bị bỏ dù xác suất ≥ 0,9"),
-        ("−1,5 s", "lớp dài: hộp mở sớm"),
-    ], colors=[NAVY, RED, RED])
+    plain.figure_row(slide, GON / "r05_fn_breakdown.png", [
+        Num("592 / 3.294", "sự kiện khớp đúng"),
+        Num("789", "bị bỏ dù xác suất ≥ 0,9", RED),
+        Num("−1,5 s", "lớp dài: hộp mở sớm", RED),
+    ], caption="Phân rã 2.702 sự kiện bị bỏ sót, dự đoán ngoài mẫu", max_fig_h=3.3)
 
 
 def lbr(deck: Deck) -> None:
     slide = plain.page(deck, 5, "5.3 Phương pháp cải thiện: LBR")
-    plain.figure(slide, SLIDE_FIG / "y07_lbr_mechanism.png", LEFT, TOP, 7.2, 5.35,
-                 "Minh họa dựng tay")
-    y = plain.numbers(slide, 8.3, TOP + 0.1, 4.5, [
-        ("0,2342 → 0,3332", "F1 ngoài mẫu: hệ cơ sở → LBR chính"),
-        ("0,4641", "mức trần nếu sửa biên hoàn hảo"),
-    ], colors=[GREEN, MUTED])
-    plain.words(slide, 8.3, y + 0.1, 4.5, [
-        "Hai cây tăng cường gradient",
-        "Không huấn luyện lại SED",
-    ], size=19, gap=0.15)
+    plain.figure_side(slide, SLIDE_FIG / "y07_lbr_mechanism.png", [
+        Num("0,2342 → 0,3332", "F1 ngoài mẫu: hệ cơ sở → LBR chính", GREEN, 32),
+        Num("0,4641", "mức trần nếu sửa biên hoàn hảo"),
+        Word("Hai cây tăng cường gradient · không huấn luyện lại SED", 18),
+    ], fig_w=7.2, caption="Minh họa dựng tay", gap=0.5)
 
 
 def captioning(deck: Deck) -> None:
     slide = plain.page(deck, 5, "5.4 Sinh mô tả bám sát sự kiện")
-    plain.words(slide, LEFT, TOP + 0.3, 6.4, [
-        "**G1** chỉ nhắc lớp có trong danh sách",
-        "**G2** mỗi lần nhắc có sự kiện làm bằng chứng",
-        "**G3** không nguyên nhân, ý định, mức nguy hiểm",
-    ], size=21, gap=0.45)
-    plain.words(slide, LEFT, TOP + 3.6, 6.4, [
-        "Bốn cách sinh: theo mẫu · tự do · ràng buộc · ràng buộc + phủ",
-    ], size=18, color=MUTED)
-    plain.figure(slide, SHOTS / "02-timeline.png", 7.2, TOP, 5.63, 5.35,
-                 "Mô tả trong ứng dụng, mỗi lớp một dòng")
+    plain.figure_side(slide, SHOTS / "02-timeline.png", [
+        Word("**G1** chỉ nhắc lớp có trong danh sách", 21),
+        Word("**G2** mỗi lần nhắc có sự kiện làm bằng chứng", 21),
+        Word("**G3** không nguyên nhân, ý định, mức nguy hiểm", 21),
+        Word("Bốn cách sinh: theo mẫu · tự do · ràng buộc · ràng buộc + phủ", 18, MUTED),
+    ], fig_w=5.4, caption="Mô tả trong ứng dụng, mỗi lớp một dòng", right=True, gap=0.5)
 
 
 def metrics(deck: Deck) -> None:
     slide = plain.page(deck, 6, "6. Độ đo")
-    plain.figure(slide, SLIDE_FIG / "x04_metric_concept.png", LEFT, TOP, WIDTH, 3.45,
-                 "Ví dụ dựng tay: một sự kiện 2–8 s, bốn dự đoán")
-    half = WIDTH / 2
-    plain.words(slide, LEFT, TOP + 3.75, half - 0.4, [
-        "**F1 theo sự kiện:** lệch đầu ≤ 0,2 s",
-        "**Độ phủ:** dự đoán phủ ≥ 10% sự kiện",
-    ], size=19, gap=0.15)
-    plain.words(slide, LEFT + half, TOP + 3.75, half, [
-        "**Mô tả:** ảo giác, bỏ sót · **Truy hồi:** nDCG@10",
-        "**Khoảng tin cậy 95%:** bootstrap 1.000 lần",
-    ], size=19, gap=0.15)
+    plain.figure_row(slide, SLIDE_FIG / "x04_metric_concept.png", [
+        Word("**F1 theo sự kiện:** lệch đầu ≤ 0,2 s", 18),
+        Word("**Độ phủ:** dự đoán phủ ≥ 10% sự kiện", 18),
+        Word("**Mô tả:** ảo giác, bỏ sót · **Truy hồi:** nDCG@10", 18),
+        Word("**So sánh:** khoảng tin cậy 95%, bootstrap 1.000 lần", 18),
+    ], caption="Ví dụ dựng tay: một sự kiện 2–8 s, bốn dự đoán", max_fig_h=3.4)
 
 
 def rq1(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.1 Câu hỏi 1: học thêm trên DataSEC")
-    plain.figure(slide, GON / "c12_rq1_seeds.png", LEFT, TOP + 0.2, 8.2, 4.4,
-                 "F1 qua nhiều lần huấn luyện, tập kiểm tra")
-    plain.numbers(slide, 8.9, TOP + 0.1, 3.95, [
-        ("−0,0029", "C − B, khoảng tin cậy [−0,0254; 0,0199] chứa 0"),
-        ("0,0360 → 0,0621", "A → B: tiền huấn luyện giúp rõ"),
-    ], colors=[MUTED, GREEN], gap=0.55, value_size=30)
+    plain.figure_side(slide, SLIDE_FIG / "z12_rq1_seeds.png", [
+        Num("−0,0029", "C − B, khoảng tin cậy [−0,0254; 0,0199] chứa 0"),
+        Num("0,0360 → 0,0621", "A → B: tiền huấn luyện giúp rõ", GREEN, 30),
+    ], fig_w=8.2, caption="F1 qua nhiều lần huấn luyện, tập kiểm tra", gap=0.7)
 
 
 def lbr_test(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.2 LBR trên tập kiểm tra")
-    mid.bars(slide, LEFT, TOP, 7.6, 5.3, ["Micro", "Macro"], [
+    top = plain.CONTENT_TOP + (plain.CONTENT_H - CHART_H) / 2
+    mid.bars(slide, LEFT, top, CHART_W, CHART_H, ["Micro", "Macro"], [
         mid.series("Hệ mốc", [0.1643, 0.1206], 4, [NAVY]),
         mid.series("Hệ cơ sở", [0.1806, 0.1366], 4, [BAR_GRAY]),
         mid.series("LBR chính", [0.2965, 0.2356], 4, [BLUE]),
     ], title="F1 theo sự kiện, 139 bản ghi", legend=True, gap=60, label_size=15)
-    y = plain.number(slide, 8.6, TOP + 0.3, 4.2, "+0,1159", "LBR chính − hệ cơ sở (micro)",
-                     color=GREEN) + 0.55
-    plain.number(slide, 8.6, y, 4.2, "[+0,0741; +0,1593]", "khoảng tin cậy 95%, không chứa 0",
-                 value_size=26)
+    blocks = [
+        Num("+0,1159", "LBR chính − hệ cơ sở (micro)", GREEN),
+        Num("[+0,0741; +0,1593]", "khoảng tin cậy 95%, không chứa 0", NAVY, 26),
+    ]
+    col_x = LEFT + CHART_W + plain.COLUMN_GAP
+    col_w = plain.RIGHT - col_x
+    col_h = plain.blocks_height(blocks, col_w, 0.7)
+    plain.column(slide, col_x, top + (CHART_H - col_h) / 2, col_w, blocks, gap=0.7)
 
 
 def rq2(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.3 Câu hỏi 2: mô tả có ràng buộc")
-    plain.figure(slide, GON / "c13_rq2_errors.png", LEFT, TOP + 0.2, 8.2, 4.6,
-                 "Lỗi theo cách sinh và hệ SED, tập kiểm tra")
-    plain.numbers(slide, 9.1, TOP + 0.1, 3.7, [
-        ("0,259–0,403", "suy diễn bối cảnh khi viết tự do; ràng buộc: 0"),
-        ("0,081", "bỏ sót lớn nhất của ràng buộc"),
-        ("0", "bỏ sót của ràng buộc + phủ"),
-    ], colors=[GREEN, RED, GREEN], gap=0.3)
+    plain.figure_side(slide, SLIDE_FIG / "z13_rq2_errors.png", [
+        Num("0,259–0,403", "suy diễn bối cảnh khi viết tự do; ràng buộc: 0", RED),
+        Num("0,081", "bỏ sót lớn nhất của ràng buộc"),
+        Num("0", "bỏ sót của ràng buộc + phủ", GREEN),
+    ], fig_w=8.2, caption="Lỗi theo cách sinh và hệ SED, tập kiểm tra")
 
 
 def rq3(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.4 Câu hỏi 3: truy hồi kết hợp")
-    plain.figure(slide, GON / "c10_backfill_paired.png", LEFT, TOP + 0.2, 8.2, 4.6,
-                 "Hiệu nDCG@10 của chế độ bổ sung, bốn kho")
-    plain.numbers(slide, 9.1, TOP + 0.1, 3.7, [
-        ("+0,041…+0,097", "so với chỉ ngữ nghĩa"),
-        ("349 / 705", "cặp liên quan bị bộ lọc loại"),
-        ("29–57%", "kết quả bổ sung thỏa bộ lọc"),
-    ], colors=[GREEN, RED, MUTED], gap=0.3)
+    plain.figure_side(slide, SLIDE_FIG / "z10_backfill_paired.png", [
+        Num("+0,041…+0,097", "so với chỉ ngữ nghĩa", GREEN, 32),
+        Num("349 / 705", "cặp liên quan bị bộ lọc loại", RED),
+        Num("29–57%", "kết quả bổ sung thỏa bộ lọc"),
+    ], fig_w=8.2, caption="Hiệu nDCG@10 của chế độ bổ sung, bốn kho")
 
 
 def thesis(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.5 Nhận xét chung: vai trò của độ phủ")
-    plain.figure(slide, SLIDE_FIG / "x03_coverage_chain.png", LEFT, TOP + 0.1, WIDTH, 3.9)
-    plain.words(slide, LEFT, TOP + 4.4, WIDTH, [
-        "SED bỏ sót  →  mô tả bỏ sót  →  truy hồi bỏ sót",
-    ], size=24, color=NAVY)
+    plain.figure_row(slide, SLIDE_FIG / "x03_coverage_chain.png", [
+        Word("SED bỏ sót  →  mô tả bỏ sót  →  truy hồi bỏ sót", 24, NAVY),
+    ], max_fig_h=3.9, gap=0.6)
 
 
 def conclusion(deck: Deck) -> None:
     slide = plain.page(deck, 7, CONCLUSION_TITLE)
-    rows = [
+    plain.text_rows(slide, [
         ("Câu hỏi 1", "DataSEC không tạo khác biệt đo được (−0,0029)"),
         ("Câu hỏi 2", "Ảo giác về 0; cái giá là bỏ sót"),
         ("Câu hỏi 3", "Bổ sung hơn chỉ ngữ nghĩa (+0,041…+0,097)"),
         ("SED", "LBR chính: 0,1806 → 0,2965"),
-    ]
-    for index, (head, text) in enumerate(rows):
-        y = TOP + 0.3 + index * 0.95
-        plain.words(slide, LEFT + 0.3, y, 2.4, [f"**{head}**"], size=22, color=NAVY)
-        plain.words(slide, LEFT + 2.9, y, 9.5, [text], size=22)
-    plain.words(slide, LEFT + 0.3, TOP + 4.4, 12.0, [
-        "Hạn chế: 139 bản ghi kiểm tra, chưa thử bản ghi thu tại Việt Nam",
-    ], size=18, color=MUTED)
+    ], head_w=2.2, size=22, gap=0.55,
+        foot="Hạn chế: 139 bản ghi kiểm tra, chưa thử bản ghi thu tại Việt Nam")
 
 
 def closing(deck: Deck) -> None:

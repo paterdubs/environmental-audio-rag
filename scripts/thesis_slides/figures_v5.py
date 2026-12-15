@@ -6,6 +6,9 @@
 - `y03_rag_grammar.png`: hai kỹ thuật của phần ngôn ngữ: RAG lọc trước rồi xếp theo vector, và
   giải mã có ràng buộc bằng ngữ pháp sinh từ danh sách sự kiện.
 - `y07_lbr_mechanism.png`, `y08_duplicate_pair.png`: hình x07, x08 của v3 vẽ lại trên nền trắng.
+- `z10_backfill_paired.png`, `z12_rq1_seeds.png`, `z13_rq2_errors.png`: biểu đồ c10, c12, c13 của
+  bản gọn vẽ lại bằng phông không chân (Arial) cho đồng bộ với slide; cùng hàm vẽ và cùng tệp đo
+  của `scripts.build_gon_charts`, chỉ đổi phông.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.figures_v5
 """
@@ -146,6 +149,26 @@ def rag_grammar_figure(path: Path) -> None:
     _save(fig, path)
 
 
+def report_charts_sans(out: Path = OUT) -> None:
+    """Biểu đồ kết quả của bản gọn, vẽ lại bằng Arial (bản in dùng Times New Roman)."""
+    from scripts import build_gon_charts as gon
+    from scripts import gon_chart_style as cs
+    from scripts import gon_charts_redraw as redraw
+
+    keep = dict(plt.rcParams)
+    cs.apply()
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
+                         "mathtext.fontset": "dejavusans"})
+    try:
+        data = {k: gon.load(gon.SOURCES[k]) for k in ("backfill", "rq1_v1", "rq1_v2", "rq2")}
+        gon.fig_backfill(gon.backfill_rows(data["backfill"]), out / "z10_backfill_paired.png")
+        redraw.fig_rq1_seeds(redraw.rq1_branches(data["rq1_v1"]),
+                             redraw.rq1_branches(data["rq1_v2"]), out / "z12_rq1_seeds.png")
+        redraw.fig_rq2_errors(redraw.rq2_rates(data["rq2"]), out / "z13_rq2_errors.png")
+    finally:
+        plt.rcParams.update(keep)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     sed_pipeline_figure(OUT / "y01_sed_pipeline.png")
@@ -153,6 +176,7 @@ def main() -> None:
     rag_grammar_figure(OUT / "y03_rag_grammar.png")
     schematics.lbr_mechanism_figure(OUT / "y07_lbr_mechanism.png", bg=BG)
     schematics.duplicate_pair_figure(OUT / "y08_duplicate_pair.png", bg=BG)
+    report_charts_sans(OUT)
     print(f"Đã ghi hình v5 vào {OUT}")
 
 

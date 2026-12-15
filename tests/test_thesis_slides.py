@@ -197,8 +197,9 @@ V5_FIGURES = sorted({
         "y01_sed_pipeline", "y02_transfer", "y03_rag_grammar", "y07_lbr_mechanism",
         "y08_duplicate_pair", "x01_s0009_problem", "x03_coverage_chain", "x04_metric_concept")],
     *[ui.GON / f"{name}.png" for name in (
-        "o01_system_overview", "r01_data_profile", "r04_sed_journey", "r05_fn_breakdown",
-        "c10_backfill_paired", "c12_rq1_seeds", "c13_rq2_errors")],
+        "o01_system_overview", "r01_data_profile", "r04_sed_journey", "r05_fn_breakdown")],
+    *[ui.SLIDE_FIG / f"{name}.png" for name in (
+        "z10_backfill_paired", "z12_rq1_seeds", "z13_rq2_errors")],
     ui.SHOTS / "01-overview.png",
     ui.SHOTS / "02-timeline.png",
 })

@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 15/12/2026 (tối) — Bố cục bộ slide v5.** Người dùng duyệt nội dung, yêu cầu sửa bố cục cho chuyên nghiệp vì thầy chú trọng bố cục. `plain.py` viết lại thành lưới cố định: hình bên trái và cột chữ canh giữa theo chiều cao hình (`figure_side`), hoặc hình giữa và hàng chữ dưới (`figure_row`), slide chữ canh giữa dọc (`text_rows`); chú thích nghiêng xám cùng kiểu ngay dưới hình, hình dựng tay ghi "Minh họa/Sơ đồ dựng tay". Màu số theo luật: xanh đậm là số thường, xanh lá là cải thiện, đỏ là vấn đề tìm ra. Ba biểu đồ báo cáo vẽ lại bằng Arial cho cùng phông với slide (`figures_v5.report_charts_sans` → `report/slide_figures/z10, z12, z13`, cùng dữ liệu với c10/c12/c13). Nội dung, số và kịch bản không đổi; check_sync, check_numbers, check_style 0 lỗi.
+
 **Cập nhật 15/12/2026 (tiếp) — Bộ slide hội đồng v5 kiểu đơn giản.** Người dùng thấy v4 vẫn nhiều chữ và "giống AI" (thẻ màu, chip, dải kết luận), duyệt bố cục bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp và quá trình cải thiện, độ đo, kết quả). `scripts.build_defense_slides --style v5` → `report/slide_bao_ve_hoi_dong_v5.{pptx,pdf}`: 23 slide (bìa, nội dung, 21 slide đánh số mục 1.1–7.6 theo đúng bảy phần người dùng đưa; không có ô số phần), không phụ lục, nền trắng, mỗi slide một hình lớn và vài từ khóa hoặc số lớn (khối `scripts/thesis_slides/plain.py`, nội dung `defense5_intro`, `defense5_results`, ghép ở `defense_v5`). Năm hình nền trắng mới `report/slide_figures/y01–y03, y07, y08` (`scripts.thesis_slides.figures_v5`; y01–y03 là minh họa dựng tay, có ghi trên slide; y07/y08 là bản nền trắng của x07/x08). Ghi chú đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v5.md` (Phát 1–11, Tính 12–23, khoảng 18 phút). Sửa hình x04: dự đoán B vẽ lệch 0,9 s trong khi nhãn ghi 0,7 s, nay vẽ đúng 0,7 s (bộ v3/v4 đã dựng vẫn nhúng ảnh cũ cho tới khi dựng lại). v4 và v3 giữ làm dự phòng. Không train, không mở test, không số mới.
 
 **Cập nhật 15/12/2026 — Bộ slide hội đồng v4 rút gọn (15–20 phút).** Người dùng chỉ có 15–20 phút trình bày, duyệt bản rút gọn chỉ giữ trọng điểm. `scripts.build_defense_slides --style v4` → `report/slide_bao_ve_hoi_dong_v4.{pptx,pdf}`: 16 slide chính gọi lại nguyên các hàm slide v3 (hình, số không đổi; slide chế độ bổ sung đổi tiêu đề thành slide Câu hỏi 3) và 9 slide phụ lục giữ ghi chú v3. Ghi chú 16 slide chính đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v4.md` (Phát 1–8, Tính 9–16; 2.369 tiếng, khoảng 15 phút). `check_sync` có thêm `--main N --no-glossary` cho bộ này. Kịch bản v4 sửa câu sai có trong ghi chú v3 ("LBR chính và ứng dụng cùng bộ học, khác ngưỡng"; đúng theo ADR-0045 §11 là bộ chấm lại của LBR ứng dụng học nhãn giao nhau). Bộ v3 giữ nguyên làm dự phòng khi hội đồng hỏi phần đã bỏ. Không train, không mở test, không số mới.
@@ -886,6 +888,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-15 (tối) — Bố cục bộ slide v5
+
+Người dùng: nội dung ổn, sửa bố cục cho đơn giản, trọng tâm, chuyên nghiệp. Lập kế hoạch năm điểm (lưới cố định canh giữa dọc, một phông, luật màu số, chú thích thống nhất, slide chữ canh giữa) rồi làm. Xem 23 slide trên PDF xuất bằng PowerPoint; sửa tên "Frame-MobileNet" bị ngắt ở gạch nối (slide 3.2). Gate: ruff sạch, pytest 1378 pass, kiểm tài liệu 0 lỗi.
 
 ### 2026-12-15 (tiếp) — Bộ slide hội đồng v5 kiểu đơn giản
 
