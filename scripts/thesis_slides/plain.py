@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from pptx.enum.text import MSO_ANCHOR
-from pptx.util import Pt
+from pptx.util import Inches, Pt
 
 from scripts.midterm_slides import kit
 from scripts.midterm_slides.deck import Deck
@@ -29,17 +29,34 @@ VALUE_PT = 36
 
 
 def page(deck: Deck, section: int, heading: str):
-    """Slide nội dung nền trắng; tiêu đề 26 pt."""
+    """Slide nội dung nền trắng; tiêu đề đánh số theo mục ("5.2 Tìm chỗ cần cải thiện"), 26 pt.
+
+    Bỏ ô số phần ("05") của khung chung: số mục đã nằm trong tiêu đề, tên phần ở chân trang.
+    """
     slide = deck.content(section, heading)
     fill = slide.background.fill
     fill.solid()
     fill.fore_color.rgb = kit.rgb("FFFFFF")
-    for shape in slide.shapes:
+    for shape in list(slide.shapes):
         if shape.name == "Title":
+            shape.left = Inches(LEFT)
+            shape.width = Inches(WIDTH)
             for paragraph in shape.text_frame.paragraphs:
                 for run in paragraph.runs:
                     run.font.size = Pt(TITLE_PT)
+        elif shape.has_text_frame and shape.text_frame.text == f"0{section}":
+            shape._element.getparent().remove(shape._element)
     return slide
+
+
+def numbered_list(slide, x: float, y: float, w: float, items: Sequence[str], *,
+                  size: int = 22, gap: float = 0.2) -> float:
+    """Danh sách đánh số 1, 2, 3… (số đậm màu chính, chữ thường). Trả về y sau mục cuối."""
+    for index, item in enumerate(items, start=1):
+        kit.text(slide, x, y, 0.6, size / 72 * 1.3, f"{index}", size=size, bold=True,
+                 color=NAVY)
+        y = words(slide, x + 0.7, y, w - 0.7, [item], size=size, gap=gap)
+    return y
 
 
 def figure(slide, path: Path, x: float, y: float, w: float, h: float,
@@ -95,4 +112,4 @@ def numbers_row(slide, x: float, y: float, w: float, items: Sequence[tuple[str, 
 
 
 __all__ = ["BLUE", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "RED", "TOP", "WIDTH", "figure",
-           "number", "numbers", "numbers_row", "page", "words"]
+           "number", "numbered_list", "numbers", "numbers_row", "page", "words"]

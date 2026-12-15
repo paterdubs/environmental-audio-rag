@@ -210,7 +210,7 @@ def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
     path = tmp_path / "slide_bao_ve_hoi_dong_v5.pptx"
     build_defense_slides.build(path, "v5")
 
-    assert defense_v5.TOTAL == 22
+    assert defense_v5.TOTAL == 23
     _assert_clean_deck(path, defense_v5.TOTAL)
     assert check_style.problems(path, defense_v5.TEXT_SLIDES) == []
     assert check_sync.problems(path, defense_v5.SCRIPT, main=defense_v5.TOTAL,

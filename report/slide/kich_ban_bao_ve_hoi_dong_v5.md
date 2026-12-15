@@ -1,12 +1,12 @@
 # Kịch bản bảo vệ khóa luận trước hội đồng (bộ slide v5)
 
-Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 22 slide, bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint.
+Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 23 slide (bìa, nội dung, 21 slide của bảy phần), bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint.
 
 **Cách dùng**
 
 - Chữ thường: đọc thành tiếng. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
 - Thời lượng: khoảng 18 phút. Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
-- Hai người trình bày: Phát đọc slide 1–10 (bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 11–22 (phương pháp, độ đo, kết quả). Chỗ đổi người có dấu ⇄.
+- Hai người trình bày: Phát đọc slide 1–11 (phần 1–4: bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 12–23 (phần 5–7: phương pháp, độ đo, kết quả). Chỗ đổi người có dấu ⇄.
 - Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, đọc ý trước rồi mới đọc số.
 - Bộ này không có phụ lục. Khi hội đồng hỏi sâu (chia tập, PSDS, kiến trúc, so với nhãn gốc…), mở bộ v3 `report/slide_bao_ve_hoi_dong_v3.pptx` làm dự phòng.
 
@@ -20,9 +20,17 @@ Bài gồm bảy phần. Em (Phát) trình bày bài toán, hệ thống, cơ s�
 
 ---
 
-## Slide 2 · Bài toán: một bản ghi dài, ba đầu ra kiểm được (khoảng 1 phút, Phát)
+## Slide 2 · Nội dung (khoảng 20 giây, Phát)
 
-Máy đo tiếng ồn chỉ cho biết bản ghi ồn bao nhiêu, không cho biết tiếng ồn đến từ nguồn nào, bắt đầu lúc nào, kéo dài bao lâu. Đề tài trả lời ba câu đó.
+*Chỉ vào: danh sách bảy phần.*
+
+Bài trình bày gồm bảy phần: giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo và kết quả. Phần phương pháp đi theo quá trình cải thiện qua các phiên bản: tìm chỗ cần cải thiện, rồi đề xuất phương pháp cải thiện.
+
+---
+
+## Slide 3 · 1.1 Bài toán (khoảng 1 phút, Phát)
+
+Phần 1, giới thiệu bài toán. Máy đo tiếng ồn chỉ cho biết bản ghi ồn bao nhiêu, không cho biết tiếng ồn đến từ nguồn nào, bắt đầu lúc nào, kéo dài bao lâu. Đề tài trả lời ba câu đó.
 
 *Chỉ vào: hình bản ghi S-0009.*
 
@@ -34,7 +42,7 @@ Hệ thống cho ba đầu ra. Một là dòng thời gian sự kiện: loại �
 
 ---
 
-## Slide 3 · Ba câu hỏi nghiên cứu (khoảng 40 giây, Phát)
+## Slide 4 · 1.2 Câu hỏi nghiên cứu (khoảng 40 giây, Phát)
 
 Đề tài đặt ba câu hỏi nghiên cứu.
 
@@ -46,9 +54,9 @@ Về phạm vi: hệ thống chỉ nói về nguồn âm. "Tiếng kính vỡ l�
 
 ---
 
-## Slide 4 · Tổng quan: huấn luyện một lần, hai luồng phục vụ (khoảng 1 phút, Phát)
+## Slide 5 · 2.1 Kiến trúc hệ thống (khoảng 1 phút, Phát)
 
-Đây là toàn bộ hệ thống trên một hình.
+Phần 2, tổng quan hệ thống. Đây là toàn bộ hệ thống trên một hình.
 
 *Chỉ vào: vùng trên của hình.*
 
@@ -60,7 +68,7 @@ Phần dưới là phục vụ, có hai luồng. Luồng phân tích: bản ghi 
 
 ---
 
-## Slide 5 · Giao diện: tải lên, xem dòng thời gian, hỏi đáp (khoảng 45 giây, Phát)
+## Slide 6 · 2.2 Giao diện ứng dụng (khoảng 45 giây, Phát)
 
 *Chỉ vào: ảnh màn hình.*
 
@@ -72,9 +80,9 @@ Hệ thống chạy được trên CPU: phân tích một bản ghi mất trung 
 
 ---
 
-## Slide 6 · SED: từ âm thanh đến sự kiện có thời điểm (khoảng 1 phút, Phát)
+## Slide 7 · 3.1 Phát hiện sự kiện âm thanh (SED) (khoảng 1 phút, Phát)
 
-Phần cơ sở lý thuyết. Phát hiện sự kiện âm thanh, viết tắt SED, đi qua bốn bước như hình.
+Phần 3, cơ sở lý thuyết. Phát hiện sự kiện âm thanh, viết tắt SED, đi qua bốn bước như hình.
 
 *Chỉ vào: bốn khung từ trái sang phải.*
 
@@ -86,7 +94,7 @@ Có hai kiểu nhãn: nhãn mạnh ghi rõ lúc bắt đầu và kết thúc c�
 
 ---
 
-## Slide 7 · Học chuyển giao: học trước trên dữ liệu lớn (khoảng 50 giây, Phát)
+## Slide 8 · 3.2 Học chuyển giao (khoảng 50 giây, Phát)
 
 Dữ liệu có nhãn thời điểm rất ít, nên mô hình được học trước trên dữ liệu lớn rồi chuyển sang bài toán của nhóm.
 
@@ -104,7 +112,7 @@ Rủi ro: hai bộ dữ liệu dùng chung bản ghi gốc, nên phải kiểm t
 
 ---
 
-## Slide 8 · Mô hình ngôn ngữ: RAG và giải mã có ràng buộc (khoảng 50 giây, Phát)
+## Slide 9 · 3.3 RAG và giải mã có ràng buộc (khoảng 50 giây, Phát)
 
 *Chỉ vào: hàng trên của hình.*
 
@@ -116,11 +124,11 @@ Phần mô tả dùng giải mã có ràng buộc: từ danh sách sự kiện, 
 
 ---
 
-## Slide 9 · Hai bộ dữ liệu: lớp lệch mạnh (khoảng 50 giây, Phát)
+## Slide 10 · 4.1 Hai bộ dữ liệu: DataSEC và DataSED (khoảng 50 giây, Phát)
 
 *Chỉ vào: hai số bên phải.*
 
-Đề tài dùng hai bộ dữ liệu công bố của cùng một nhóm tác giả. DataSEC có 5.048 đoạn, 23,71 giờ, chỉ có nhãn theo đoạn, tức nhãn yếu. DataSED có 717 bản ghi, 18,68 giờ, có nhãn mạnh cho 21 lớp; đây là bộ để đo kết quả chính.
+Phần 4, dữ liệu. Đề tài dùng hai bộ dữ liệu công bố của cùng một nhóm tác giả. DataSEC có 5.048 đoạn, 23,71 giờ, chỉ có nhãn theo đoạn, tức nhãn yếu. DataSED có 717 bản ghi, 18,68 giờ, có nhãn mạnh cho 21 lớp; đây là bộ để đo kết quả chính.
 
 *Chỉ vào: biểu đồ.*
 
@@ -128,7 +136,7 @@ Phân bố lớp rất lệch: ở DataSEC, voices chiếm 37,6% và music 19,8%
 
 ---
 
-## Slide 10 · Kiểm trùng trước khi chia tập (khoảng 50 giây, Phát ⇄)
+## Slide 11 · 4.2 Kiểm trùng và chia tập (khoảng 50 giây, Phát ⇄)
 
 *Chỉ vào: hình hai sóng âm.*
 
@@ -142,9 +150,9 @@ Sau khi nghe duyệt tay các cặp nghi ngờ, nhóm loại 11 đoạn DataSEC 
 
 ---
 
-## Slide 11 · Năm thế hệ SED: mỗi bước sửa một nguyên nhân (khoảng 50 giây, Tính)
+## Slide 12 · 5.1 Quá trình cải thiện qua các phiên bản (khoảng 50 giây, Tính)
 
-Em xin trình bày phương pháp. Hệ phát hiện sự kiện đi qua năm thế hệ; mỗi bước sửa một nguyên nhân đo được, không dò tham số mù.
+Em xin trình bày phần 5, phương pháp, theo ba bước: quá trình cải thiện qua các phiên bản, tìm chỗ cần cải thiện, và phương pháp cải thiện. Hệ phát hiện sự kiện đi qua năm thế hệ; mỗi bước sửa một nguyên nhân đo được, không dò tham số mù.
 
 *Chỉ vào: biểu đồ, từ trái sang phải.*
 
@@ -152,7 +160,7 @@ Từ v1 sang v2, nhóm giảm nén theo thời gian để giữ độ phân gi�
 
 ---
 
-## Slide 12 · Tìm chỗ cần sửa: mô hình nghe thấy, hộp mất ở bước ghép (khoảng 1 phút, Tính)
+## Slide 13 · 5.2 Tìm chỗ cần cải thiện (khoảng 1 phút, Tính)
 
 Trước khi thử thêm mô hình, nhóm đếm lỗi của hệ cơ sở trên dự đoán ngoài mẫu, không dùng tập kiểm tra.
 
@@ -166,7 +174,7 @@ Hình phân rã 2.702 sự kiện bị bỏ sót. Hệ chỉ khớp đúng 592 t
 
 ---
 
-## Slide 13 · Cách sửa: LBR dời biên rồi chấm lại từng hộp (khoảng 1 phút, Tính)
+## Slide 14 · 5.3 Phương pháp cải thiện: LBR (khoảng 1 phút, Tính)
 
 *Chỉ vào: hình minh họa.*
 
@@ -178,7 +186,7 @@ Trên dự đoán ngoài mẫu, F1 theo sự kiện tăng từ 0,2342 của hệ
 
 ---
 
-## Slide 14 · Mô tả bám sát: ba luật kiểm được bằng máy (khoảng 50 giây, Tính)
+## Slide 15 · 5.4 Sinh mô tả bám sát sự kiện (khoảng 50 giây, Tính)
 
 *Chỉ vào: ba luật G1–G3.*
 
@@ -194,9 +202,9 @@ Câu hỏi 2 so bốn cách sinh trên cùng danh sách: theo mẫu; viết tự
 
 ---
 
-## Slide 15 · Độ đo: F1 đòi biên khớp, độ phủ chỉ hỏi có phát hiện (khoảng 1 phút, Tính)
+## Slide 16 · 6. Độ đo (khoảng 1 phút, Tính)
 
-Kết quả phụ thuộc nhiều vào cách đo, nên em giải thích độ đo trước.
+Phần 6, độ đo. Kết quả phụ thuộc nhiều vào cách đo, nên em giải thích độ đo trước khi đọc kết quả.
 
 *Chỉ vào: hình ví dụ.*
 
@@ -208,9 +216,9 @@ Mô tả được đo bằng tỷ lệ ảo giác và bỏ sót; truy hồi bằ
 
 ---
 
-## Slide 16 · Câu hỏi 1: thêm DataSEC không tạo khác biệt đo được (khoảng 50 giây, Tính)
+## Slide 17 · 7.1 Câu hỏi 1: học thêm trên DataSEC (khoảng 50 giây, Tính)
 
-Phần kết quả. Câu hỏi 1: huấn luyện thêm trên DataSEC có giúp không.
+Phần 7, kết quả. Câu hỏi 1: huấn luyện thêm trên DataSEC có giúp không.
 
 *Chỉ vào: biểu đồ.*
 
@@ -222,7 +230,7 @@ Hiệu C trừ B là −0,0029, khoảng tin cậy từ −0,0254 đến 0,0199,
 
 ---
 
-## Slide 17 · LBR trên tập kiểm tra: F1 tăng, khoảng tin cậy không chứa 0 (khoảng 1 phút, Tính)
+## Slide 18 · 7.2 LBR trên tập kiểm tra (khoảng 1 phút, Tính)
 
 *Chỉ vào: biểu đồ cột.*
 
@@ -234,7 +242,7 @@ Hiệu micro so với hệ cơ sở là +0,1159, khoảng tin cậy 95% từ +0,
 
 ---
 
-## Slide 18 · Câu hỏi 2: ràng buộc loại lỗi, cái giá là bỏ sót (khoảng 1 phút, Tính)
+## Slide 19 · 7.3 Câu hỏi 2: mô tả có ràng buộc (khoảng 1 phút, Tính)
 
 Câu hỏi 2, trên tập kiểm tra: bốn cách sinh, với danh sách sự kiện của bốn hệ phát hiện.
 
@@ -248,7 +256,7 @@ Cái giá là bỏ sót: cao nhất 0,081 khi danh sách sự kiện dày. Ràng
 
 ---
 
-## Slide 19 · Câu hỏi 3: chế độ bổ sung cao hơn hai chế độ gốc (khoảng 1 phút, Tính)
+## Slide 20 · 7.4 Câu hỏi 3: truy hồi kết hợp (khoảng 1 phút, Tính)
 
 Câu hỏi 3. Chế độ kết hợp lọc cứng rồi xếp theo nghĩa nên luôn đúng điều kiện, nhưng nhiều khi trả quá ít kết quả.
 
@@ -262,7 +270,7 @@ Vì vậy nhóm thêm chế độ bổ sung: giữ danh sách kết hợp ở đ
 
 ---
 
-## Slide 20 · Luận điểm: mô tả và truy hồi đi theo độ phủ, không theo F1 (khoảng 1 phút, Tính)
+## Slide 21 · 7.5 Nhận xét chung: vai trò của độ phủ (khoảng 1 phút, Tính)
 
 Các kết quả ghép thành một luận điểm.
 
@@ -280,7 +288,7 @@ Lý do: bộ sinh mô tả và bộ lọc chỉ làm việc trên sự kiện đ
 
 ---
 
-## Slide 21 · Kết luận (khoảng 1 phút, Tính)
+## Slide 22 · 7.6 Kết luận (khoảng 1 phút, Tính)
 
 Để kết luận.
 
@@ -292,6 +300,6 @@ Hạn chế lớn nhất là tập kiểm tra nhỏ, 139 bản ghi, và chưa th
 
 ---
 
-## Slide 22 · Cảm ơn (khoảng 15 giây, Tính)
+## Slide 23 · Cảm ơn (khoảng 15 giây, Tính)
 
 Tóm lại một câu: mô tả và câu trả lời đúng đến đâu là do bước phát hiện tìm ra bao nhiêu sự kiện. Nhóm em xin cảm ơn thầy cô trong hội đồng đã lắng nghe, và xin được nghe câu hỏi cùng góp ý.

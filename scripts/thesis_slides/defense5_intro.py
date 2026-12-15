@@ -11,11 +11,27 @@ from scripts.thesis_slides import plain, ui
 from scripts.thesis_slides.plain import GREEN, LEFT, MUTED, NAVY, RED, TOP, WIDTH
 
 GON, SLIDE_FIG, SHOTS = ui.GON, ui.SLIDE_FIG, ui.SHOTS
-QUESTIONS_TITLE = "Ba câu hỏi nghiên cứu"
+AGENDA_TITLE = "Nội dung"
+QUESTIONS_TITLE = "1.2 Câu hỏi nghiên cứu"
+# Bảy phần theo bố cục người dùng duyệt; phần 5 ghi đủ ba ý.
+AGENDA = [
+    "Giới thiệu bài toán",
+    "Tổng quan hệ thống",
+    "Cơ sở lý thuyết",
+    "Dữ liệu",
+    "Phương pháp: quá trình cải thiện các phiên bản, chỗ cần cải thiện, phương pháp cải thiện",
+    "Độ đo",
+    "Kết quả",
+]
+
+
+def agenda(deck: Deck) -> None:
+    slide = plain.page(deck, 1, AGENDA_TITLE)
+    plain.numbered_list(slide, LEFT + 0.3, TOP + 0.15, 11.5, AGENDA, size=22, gap=0.16)
 
 
 def problem(deck: Deck) -> None:
-    slide = plain.page(deck, 1, "Bài toán: một bản ghi dài, ba đầu ra kiểm được")
+    slide = plain.page(deck, 1, "1.1 Bài toán")
     plain.figure(slide, SLIDE_FIG / "x01_s0009_problem.png", LEFT, TOP + 0.1, 8.0, 5.0,
                  "Bản ghi S-0009: sóng âm, log-mel, nhãn gốc")
     plain.words(slide, 8.95, TOP + 0.5, 3.9, [
@@ -41,12 +57,12 @@ def questions(deck: Deck) -> None:
 
 
 def overview(deck: Deck) -> None:
-    slide = plain.page(deck, 2, "Tổng quan: huấn luyện một lần, hai luồng phục vụ")
+    slide = plain.page(deck, 2, "2.1 Kiến trúc hệ thống")
     plain.figure(slide, GON / "o01_system_overview.png", LEFT, TOP - 0.1, WIDTH, 5.55)
 
 
 def interface(deck: Deck) -> None:
-    slide = plain.page(deck, 2, "Giao diện: tải lên, xem dòng thời gian, hỏi đáp")
+    slide = plain.page(deck, 2, "2.2 Giao diện ứng dụng")
     plain.figure(slide, SHOTS / "01-overview.png", LEFT, TOP, 8.7, 5.35)
     plain.numbers(slide, 9.6, TOP + 0.2, 3.2, [
         ("3,89 s", "phân tích một bản ghi, CPU"),
@@ -56,7 +72,7 @@ def interface(deck: Deck) -> None:
 
 
 def theory_sed(deck: Deck) -> None:
-    slide = plain.page(deck, 3, "SED: từ âm thanh đến sự kiện có thời điểm")
+    slide = plain.page(deck, 3, "3.1 Phát hiện sự kiện âm thanh (SED)")
     plain.figure(slide, SLIDE_FIG / "y01_sed_pipeline.png", LEFT, TOP + 0.1, WIDTH, 3.15,
                  "Minh họa dựng tay")
     third = WIDTH / 3
@@ -68,7 +84,7 @@ def theory_sed(deck: Deck) -> None:
 
 
 def theory_transfer(deck: Deck) -> None:
-    slide = plain.page(deck, 3, "Học chuyển giao: học trước trên dữ liệu lớn")
+    slide = plain.page(deck, 3, "3.2 Học chuyển giao")
     plain.figure(slide, SLIDE_FIG / "y02_transfer.png", LEFT, TOP + 0.3, 8.3, 3.9)
     plain.number(slide, 9.3, TOP + 0.2, 3.5, "527 lớp", "AudioSet, hơn 5.000 giờ")
     plain.words(slide, 9.3, TOP + 1.75, 3.5, [
@@ -81,7 +97,7 @@ def theory_transfer(deck: Deck) -> None:
 
 
 def theory_language(deck: Deck) -> None:
-    slide = plain.page(deck, 3, "Mô hình ngôn ngữ: RAG và giải mã có ràng buộc")
+    slide = plain.page(deck, 3, "3.3 RAG và giải mã có ràng buộc")
     plain.figure(slide, SLIDE_FIG / "y03_rag_grammar.png", LEFT, TOP + 0.1, WIDTH, 3.35)
     third = WIDTH / 3
     for index, text in enumerate([
@@ -92,7 +108,7 @@ def theory_language(deck: Deck) -> None:
 
 
 def datasets(deck: Deck) -> None:
-    slide = plain.page(deck, 4, "Hai bộ dữ liệu: lớp lệch mạnh")
+    slide = plain.page(deck, 4, "4.1 Hai bộ dữ liệu: DataSEC và DataSED")
     plain.figure(slide, GON / "r01_data_profile.png", LEFT, TOP, 8.4, 5.35)
     plain.numbers(slide, 9.3, TOP + 0.3, 3.5, [
         ("5.048", "đoạn DataSEC · 23,71 giờ · nhãn yếu"),
@@ -101,7 +117,7 @@ def datasets(deck: Deck) -> None:
 
 
 def dedup(deck: Deck) -> None:
-    slide = plain.page(deck, 4, "Kiểm trùng trước khi chia tập")
+    slide = plain.page(deck, 4, "4.2 Kiểm trùng và chia tập")
     plain.figure(slide, SLIDE_FIG / "y08_duplicate_pair.png", LEFT, TOP, 7.6, 5.0,
                  "Cùng một bản ghi ở hai bộ dữ liệu")
     plain.numbers(slide, 8.6, TOP + 0.1, 4.2, [
@@ -111,8 +127,8 @@ def dedup(deck: Deck) -> None:
     ], colors=[RED, NAVY, GREEN], gap=0.3)
 
 
-SLIDES = [problem, questions, overview, interface, theory_sed, theory_transfer, theory_language,
-          datasets, dedup]
-TEXT_SLIDES = frozenset({QUESTIONS_TITLE})
+SLIDES = [agenda, problem, questions, overview, interface, theory_sed, theory_transfer,
+          theory_language, datasets, dedup]
+TEXT_SLIDES = frozenset({AGENDA_TITLE, QUESTIONS_TITLE})
 
 __all__ = ["SLIDES", "TEXT_SLIDES"]

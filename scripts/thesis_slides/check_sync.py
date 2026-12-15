@@ -33,11 +33,13 @@ from scripts.thesis_slides import check_numbers, glossary
 from scripts.thesis_slides.progress_v4 import SCRIPT, script_sections
 
 # Số cần đọc: thập phân, nghìn, phần trăm, phân số, số nguyên từ 10 trở lên. Không tính số dính
-# chữ cái (SED v1, nDCG@10, PSDS-1), số hiệu hình (Hình 4.3), quy chuẩn (QCVN 26:2025) và ngày
-# tháng (14/10, 08–14/10, 27/11–03/12).
+# chữ cái (SED v1, nDCG@10, PSDS-1), số hiệu hình (Hình 4.3), số mục đầu tiêu đề (5.2), quy
+# chuẩn (QCVN 26:2025) và ngày tháng (14/10, 08–14/10, 27/11–03/12).
 NUMBER = re.compile(r"(?<![\w@.,:/])[+−-]?\d+(?:[.,]\d+)*(?![\w@:]|[.,/]\d)")
 DATE = re.compile(r"(?<![\d,.])\d{1,2}(?:–\d{1,2})?/(\d{1,2})(?![\d.,])")
 FIGURE_REF = re.compile(r"(?:Hình|Bảng) \d+\.\d+")
+# Số mục ở đầu tiêu đề slide ("5.2 Tìm chỗ cần cải thiện"), không phải số liệu.
+SECTION_NUMBER = re.compile(r"(?m)^\d+\.\d+(?=\s)")
 BANNED = ("KTC", "OOF")
 
 
@@ -61,6 +63,7 @@ def slide_texts(path: Path) -> dict[int, str]:
 def numbers(text: str) -> set[str]:
     """Các số cần có trong lời đọc, viết không dấu (+0,1159 → 0,1159)."""
     text = FIGURE_REF.sub(" ", text)
+    text = SECTION_NUMBER.sub(" ", text)
     text = DATE.sub(lambda m: " " if int(m.group(1)) <= 12 else m.group(), text)
     text = re.sub(r"(?<=\d)/(?=\d)", " / ", text)
     found = set()

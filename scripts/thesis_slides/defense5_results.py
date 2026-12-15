@@ -12,11 +12,11 @@ from scripts.thesis_slides.big import BAR_GRAY
 from scripts.thesis_slides.plain import BLUE, GREEN, LEFT, MUTED, NAVY, RED, TOP, WIDTH
 
 GON, SLIDE_FIG, SHOTS = ui.GON, ui.SLIDE_FIG, ui.SHOTS
-CONCLUSION_TITLE = "Kết luận"
+CONCLUSION_TITLE = "7.6 Kết luận"
 
 
 def journey(deck: Deck) -> None:
-    slide = plain.page(deck, 5, "Năm thế hệ SED: mỗi bước sửa một nguyên nhân")
+    slide = plain.page(deck, 5, "5.1 Quá trình cải thiện qua các phiên bản")
     plain.figure(slide, GON / "r04_sed_journey.png", LEFT, TOP, 8.2, 5.35,
                  "F1 theo sự kiện trên tập kiểm tra qua các thế hệ")
     plain.words(slide, 9.05, TOP + 0.3, 3.8, [
@@ -28,7 +28,7 @@ def journey(deck: Deck) -> None:
 
 
 def diagnosis(deck: Deck) -> None:
-    slide = plain.page(deck, 5, "Tìm chỗ cần sửa: mô hình nghe thấy, hộp mất ở bước ghép")
+    slide = plain.page(deck, 5, "5.2 Tìm chỗ cần cải thiện")
     plain.figure(slide, GON / "r05_fn_breakdown.png", LEFT, TOP, WIDTH, 3.4,
                  "Phân rã 2.702 sự kiện bị bỏ sót, dự đoán ngoài mẫu")
     plain.numbers_row(slide, LEFT, TOP + 3.7, WIDTH, [
@@ -39,7 +39,7 @@ def diagnosis(deck: Deck) -> None:
 
 
 def lbr(deck: Deck) -> None:
-    slide = plain.page(deck, 5, "Cách sửa: LBR dời biên rồi chấm lại từng hộp")
+    slide = plain.page(deck, 5, "5.3 Phương pháp cải thiện: LBR")
     plain.figure(slide, SLIDE_FIG / "y07_lbr_mechanism.png", LEFT, TOP, 7.2, 5.35,
                  "Minh họa dựng tay")
     y = plain.numbers(slide, 8.3, TOP + 0.1, 4.5, [
@@ -53,7 +53,7 @@ def lbr(deck: Deck) -> None:
 
 
 def captioning(deck: Deck) -> None:
-    slide = plain.page(deck, 5, "Mô tả bám sát: ba luật kiểm được bằng máy")
+    slide = plain.page(deck, 5, "5.4 Sinh mô tả bám sát sự kiện")
     plain.words(slide, LEFT, TOP + 0.3, 6.4, [
         "**G1** chỉ nhắc lớp có trong danh sách",
         "**G2** mỗi lần nhắc có sự kiện làm bằng chứng",
@@ -67,7 +67,7 @@ def captioning(deck: Deck) -> None:
 
 
 def metrics(deck: Deck) -> None:
-    slide = plain.page(deck, 6, "Độ đo: F1 đòi biên khớp, độ phủ chỉ hỏi có phát hiện")
+    slide = plain.page(deck, 6, "6. Độ đo")
     plain.figure(slide, SLIDE_FIG / "x04_metric_concept.png", LEFT, TOP, WIDTH, 3.45,
                  "Ví dụ dựng tay: một sự kiện 2–8 s, bốn dự đoán")
     half = WIDTH / 2
@@ -82,7 +82,7 @@ def metrics(deck: Deck) -> None:
 
 
 def rq1(deck: Deck) -> None:
-    slide = plain.page(deck, 7, "Câu hỏi 1: thêm DataSEC không tạo khác biệt đo được")
+    slide = plain.page(deck, 7, "7.1 Câu hỏi 1: học thêm trên DataSEC")
     plain.figure(slide, GON / "c12_rq1_seeds.png", LEFT, TOP + 0.2, 8.2, 4.4,
                  "F1 qua nhiều lần huấn luyện, tập kiểm tra")
     plain.numbers(slide, 8.9, TOP + 0.1, 3.95, [
@@ -92,7 +92,7 @@ def rq1(deck: Deck) -> None:
 
 
 def lbr_test(deck: Deck) -> None:
-    slide = plain.page(deck, 7, "LBR trên tập kiểm tra: F1 tăng, khoảng tin cậy không chứa 0")
+    slide = plain.page(deck, 7, "7.2 LBR trên tập kiểm tra")
     mid.bars(slide, LEFT, TOP, 7.6, 5.3, ["Micro", "Macro"], [
         mid.series("Hệ mốc", [0.1643, 0.1206], 4, [NAVY]),
         mid.series("Hệ cơ sở", [0.1806, 0.1366], 4, [BAR_GRAY]),
@@ -105,7 +105,7 @@ def lbr_test(deck: Deck) -> None:
 
 
 def rq2(deck: Deck) -> None:
-    slide = plain.page(deck, 7, "Câu hỏi 2: ràng buộc loại lỗi, cái giá là bỏ sót")
+    slide = plain.page(deck, 7, "7.3 Câu hỏi 2: mô tả có ràng buộc")
     plain.figure(slide, GON / "c13_rq2_errors.png", LEFT, TOP + 0.2, 8.2, 4.6,
                  "Lỗi theo cách sinh và hệ SED, tập kiểm tra")
     plain.numbers(slide, 9.1, TOP + 0.1, 3.7, [
@@ -116,7 +116,7 @@ def rq2(deck: Deck) -> None:
 
 
 def rq3(deck: Deck) -> None:
-    slide = plain.page(deck, 7, "Câu hỏi 3: chế độ bổ sung cao hơn hai chế độ gốc")
+    slide = plain.page(deck, 7, "7.4 Câu hỏi 3: truy hồi kết hợp")
     plain.figure(slide, GON / "c10_backfill_paired.png", LEFT, TOP + 0.2, 8.2, 4.6,
                  "Hiệu nDCG@10 của chế độ bổ sung, bốn kho")
     plain.numbers(slide, 9.1, TOP + 0.1, 3.7, [
@@ -127,7 +127,7 @@ def rq3(deck: Deck) -> None:
 
 
 def thesis(deck: Deck) -> None:
-    slide = plain.page(deck, 7, "Luận điểm: mô tả và truy hồi đi theo độ phủ, không theo F1")
+    slide = plain.page(deck, 7, "7.5 Nhận xét chung: vai trò của độ phủ")
     plain.figure(slide, SLIDE_FIG / "x03_coverage_chain.png", LEFT, TOP + 0.1, WIDTH, 3.9)
     plain.words(slide, LEFT, TOP + 4.4, WIDTH, [
         "SED bỏ sót  →  mô tả bỏ sót  →  truy hồi bỏ sót",

@@ -1,11 +1,11 @@
-"""Bộ bảo vệ bản v5: 22 slide theo bảy phần, kiểu đơn giản (hình lớn, từ khóa, số lớn, nền trắng).
+"""Bộ bảo vệ bản v5: 23 slide theo bảy phần đánh số, kiểu đơn giản (hình lớn, từ khóa, nền trắng).
 
 Người dùng thấy bộ v3/v4 nhiều chữ và "giống AI" (thẻ màu, chip, dải kết luận), nên v5 dựng lại
 từ đầu bằng `scripts.thesis_slides.plain`: mỗi slide một hình và tối đa vài từ khóa hoặc vài số.
 Không có phụ lục; khi hội đồng hỏi sâu thì mở bộ v3 làm dự phòng.
 
 Ghi chú người nói không viết trong mã: `apply_notes` đọc từng mục "## Slide N" của kịch bản
-`report/slide/kich_ban_bao_ve_hoi_dong_v5.md`. `check_sync --main 22 --no-glossary` kiểm mọi số trên
+`report/slide/kich_ban_bao_ve_hoi_dong_v5.md`. `check_sync --main 23 --no-glossary` kiểm mọi số trên
 slide có trong lời đọc của đúng slide đó.
 """
 
