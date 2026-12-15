@@ -158,7 +158,9 @@ def report_charts_sans(out: Path = OUT) -> None:
     keep = dict(plt.rcParams)
     cs.apply()
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "DejaVu Sans"],
-                         "mathtext.fontset": "dejavusans"})
+                         "mathtext.fontset": "dejavusans",
+                         # Arial rộng hơn Times: cắt khung theo chữ để tiêu đề trục không bị cụt.
+                         "savefig.bbox": "tight", "savefig.pad_inches": 0.05})
     try:
         data = {k: gon.load(gon.SOURCES[k]) for k in ("backfill", "rq1_v1", "rq1_v2", "rq2")}
         gon.fig_backfill(gon.backfill_rows(data["backfill"]), out / "z10_backfill_paired.png")

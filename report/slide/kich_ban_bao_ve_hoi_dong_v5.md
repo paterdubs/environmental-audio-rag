@@ -1,22 +1,22 @@
 # Kịch bản bảo vệ khóa luận trước hội đồng (bộ slide v5)
 
-Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 23 slide (bìa, nội dung, 21 slide của bảy phần), bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint.
+Dùng cùng `report/slide_bao_ve_hoi_dong_v5.pptx`: 23 slide (bìa, nội dung, 21 slide của bảy phần), bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo, kết quả). Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v5`), không sửa ghi chú trong PowerPoint. Bản Word để cầm đọc: `scripts.thesis_slides.script_docx --source report/slide/kich_ban_bao_ve_hoi_dong_v5.md`.
 
 **Cách dùng**
 
-- Chữ thường: đọc thành tiếng. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
+- Chữ thường: đọc thành tiếng, giọng nói chuyện với thầy, không cần thuộc từng chữ. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
 - Thời lượng: khoảng 18 phút. Slide chỉ có hình và vài từ khóa, nên phần giải thích nằm trong lời đọc.
 - Hai người trình bày: Phát đọc slide 1–11 (phần 1–4: bài toán, hệ thống, lý thuyết, dữ liệu), Tính đọc slide 12–23 (phần 5–7: phương pháp, độ đo, kết quả). Chỗ đổi người có dấu ⇄.
-- Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, đọc ý trước rồi mới đọc số.
-- Bộ này không có phụ lục. Khi hội đồng hỏi sâu (chia tập, PSDS, kiến trúc, so với nhãn gốc…), mở bộ v3 `report/slide_bao_ve_hoi_dong_v3.pptx` làm dự phòng.
+- Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, nói ý trước rồi mới đọc số, đọc chậm.
+- Bộ này không có phụ lục. Khi thầy hỏi sâu (chia tập, PSDS, kiến trúc, so với nhãn gốc…), mở bộ v3 `report/slide_bao_ve_hoi_dong_v3.pptx` làm dự phòng.
 
 ---
 
 ## Slide 1 · Bìa (khoảng 20 giây, Phát)
 
-Kính chào thầy cô trong hội đồng. Nhóm em gồm Phạm Hoàng Phát và Thân Trọng Tính, dưới sự hướng dẫn của thầy Huỳnh Công Bằng, xin trình bày khóa luận "Xây dựng hệ thống phát hiện, sinh mô tả và truy vấn sự kiện âm thanh môi trường dựa trên RAG".
+Dạ, em xin kính chào thầy. Nhóm em gồm hai thành viên là em, Phạm Hoàng Phát, và bạn Thân Trọng Tính, dưới sự hướng dẫn của thầy Huỳnh Công Bằng. Hôm nay nhóm em xin trình bày khóa luận "Xây dựng hệ thống phát hiện, sinh mô tả và truy vấn sự kiện âm thanh môi trường dựa trên RAG".
 
-Bài gồm bảy phần. Em (Phát) trình bày bài toán, hệ thống, cơ sở lý thuyết và dữ liệu; bạn Tính trình bày phương pháp, độ đo và kết quả.
+Em sẽ trình bày phần đầu, gồm bài toán, hệ thống, cơ sở lý thuyết và dữ liệu; sau đó bạn Tính trình bày phương pháp, độ đo và kết quả ạ.
 
 ---
 
@@ -24,47 +24,47 @@ Bài gồm bảy phần. Em (Phát) trình bày bài toán, hệ thống, cơ s�
 
 *Chỉ vào: danh sách bảy phần.*
 
-Bài trình bày gồm bảy phần: giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo và kết quả. Phần phương pháp đi theo quá trình cải thiện qua các phiên bản: tìm chỗ cần cải thiện, rồi đề xuất phương pháp cải thiện.
+Bài trình bày của nhóm em gồm bảy phần như thầy thấy trên màn hình: giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp, độ đo và cuối cùng là kết quả. Riêng phần phương pháp, nhóm em kể theo đúng quá trình làm: hệ thống đã cải thiện qua các phiên bản ra sao, nhóm em tìm ra chỗ cần cải thiện bằng cách nào, và đã cải thiện bằng phương pháp gì.
 
 ---
 
 ## Slide 3 · 1.1 Bài toán (khoảng 1 phút, Phát)
 
-Phần 1, giới thiệu bài toán. Máy đo tiếng ồn chỉ cho biết bản ghi ồn bao nhiêu, không cho biết tiếng ồn đến từ nguồn nào, bắt đầu lúc nào, kéo dài bao lâu. Đề tài trả lời ba câu đó.
+Đầu tiên là phần 1, giới thiệu bài toán. Thưa thầy, một máy đo tiếng ồn hiện nay chỉ cho mình biết nơi đó ồn bao nhiêu. Nó không cho biết tiếng ồn đến từ đâu, bắt đầu lúc nào và kéo dài bao lâu. Đề tài của nhóm em muốn trả lời đúng ba câu đó.
 
 *Chỉ vào: hình bản ghi S-0009.*
 
-Đầu vào là một bản ghi dài, như bản ghi S-0009 này: tiếng chim, sấm, máy bay, xe chạy qua, có lúc chồng lên nhau.
+Đầu vào là một bản ghi âm dài, ví dụ bản ghi S-0009 này. Trong đó có tiếng chim, tiếng sấm, máy bay, xe chạy qua, và có lúc các âm chồng lên nhau.
 
 *Chỉ vào: ba dòng bên phải.*
 
-Hệ thống cho ba đầu ra. Một là dòng thời gian sự kiện: loại âm, giây bắt đầu, giây kết thúc. Hai là câu mô tả, chỉ được viết từ dòng thời gian, nên máy kiểm tra được. Ba là câu trả lời cho câu hỏi về lịch sử các bản ghi, kèm bằng chứng là mã bản ghi và khoảng thời gian.
+Từ bản ghi đó, hệ thống cho ra ba thứ. Thứ nhất là dòng thời gian sự kiện: loại âm gì, bắt đầu ở giây nào, kết thúc ở giây nào. Thứ hai là câu mô tả, và câu này chỉ được viết dựa trên dòng thời gian, nên máy kiểm tra được là nó có nói sai hay không. Thứ ba là trả lời câu hỏi về lịch sử các bản ghi, và câu trả lời luôn kèm bằng chứng là mã bản ghi và khoảng thời gian cụ thể.
 
 ---
 
 ## Slide 4 · 1.2 Câu hỏi nghiên cứu (khoảng 40 giây, Phát)
 
-Đề tài đặt ba câu hỏi nghiên cứu.
+Để làm rõ bài toán, nhóm em đặt ra ba câu hỏi nghiên cứu.
 
-Câu hỏi 1: huấn luyện thêm trên DataSEC có giúp phát hiện sự kiện hơn chỉ dùng tiền huấn luyện AudioSet không. Câu hỏi 2: buộc mô tả bám sát danh sách sự kiện giảm ảo giác được bao nhiêu. Câu hỏi 3: truy hồi kết hợp lọc theo điều kiện và tìm theo nghĩa có hơn từng thành phần không.
+Câu hỏi 1: nếu cho mô hình học thêm trên bộ DataSEC thì nó có phát hiện sự kiện tốt hơn so với chỉ học trước trên AudioSet hay không. Câu hỏi 2: khi bắt câu mô tả phải bám sát danh sách sự kiện, thì ảo giác giảm được bao nhiêu. Câu hỏi 3: khi truy hồi, kết hợp lọc theo điều kiện với tìm theo nghĩa có tốt hơn dùng riêng từng cách hay không.
 
 *Chỉ vào: dòng xám cuối.*
 
-Về phạm vi: hệ thống chỉ nói về nguồn âm. "Tiếng kính vỡ lúc 5,4 giây" là hợp lệ; "phát hiện đột nhập" thì không, vì dữ liệu không có cơ sở cho kết luận đó.
+Nhóm em cũng xin nói rõ phạm vi: hệ thống chỉ nói về nguồn âm. Ví dụ, nói "có tiếng kính vỡ lúc 5,4 giây" là hợp lệ; còn nói "phát hiện có đột nhập" thì không, vì dữ liệu không đủ cơ sở cho kết luận như vậy.
 
 ---
 
 ## Slide 5 · 2.1 Kiến trúc hệ thống (khoảng 1 phút, Phát)
 
-Phần 2, tổng quan hệ thống. Đây là toàn bộ hệ thống trên một hình.
+Tiếp theo là phần 2, tổng quan hệ thống. Thầy có thể xem toàn bộ hệ thống của nhóm em trên một hình này.
 
 *Chỉ vào: vùng trên của hình.*
 
-Phần trên là huấn luyện ngoại tuyến, chạy một lần: chuẩn bị dữ liệu, tìm trùng và chia tập, huấn luyện mô hình phát hiện sự kiện Frame-MobileNet, học bước sửa biên LBR trên dự đoán ngoài mẫu, rồi đo trên tập kiểm tra đúng một lần. Sau đó mọi tham số được khóa.
+Nửa trên là phần huấn luyện, chỉ chạy một lần. Nhóm em chuẩn bị dữ liệu, tìm bản ghi trùng rồi mới chia tập, huấn luyện mô hình phát hiện sự kiện Frame-MobileNet, sau đó học thêm bước sửa biên LBR trên dự đoán ngoài mẫu, và cuối cùng đo trên tập kiểm tra đúng một lần. Sau bước này, mọi tham số đều được khóa lại.
 
 *Chỉ vào: vùng dưới của hình.*
 
-Phần dưới là phục vụ, có hai luồng. Luồng phân tích: bản ghi tải lên được phát hiện sự kiện, viết mô tả, rồi lưu vào kho sự kiện PostgreSQL kèm vector. Luồng hỏi đáp: câu hỏi được mô hình ngôn ngữ chạy trên máy đổi thành bộ lọc, kho tìm theo bộ lọc và độ gần nghĩa, rồi trả lời kèm bằng chứng.
+Nửa dưới là phần phục vụ người dùng, gồm hai luồng. Luồng phân tích: khi người dùng tải bản ghi lên, hệ thống phát hiện sự kiện, viết mô tả, rồi lưu vào kho sự kiện PostgreSQL kèm vector. Luồng hỏi đáp: khi người dùng đặt câu hỏi, một mô hình ngôn ngữ chạy ngay trên máy sẽ đổi câu hỏi thành bộ lọc, kho tìm theo bộ lọc và theo độ gần nghĩa, rồi trả lời kèm bằng chứng.
 
 ---
 
@@ -72,43 +72,43 @@ Phần dưới là phục vụ, có hai luồng. Luồng phân tích: bản ghi 
 
 *Chỉ vào: ảnh màn hình.*
 
-Đây là giao diện. Màn hình chính có dòng thời gian với sóng âm và các làn gom theo họ lớp, mô tả mỗi lớp một dòng, và bảng sự kiện. Khi hỏi, câu hỏi được tách thành các thẻ bộ lọc sửa được; câu trả lời có chip thời gian, bấm là nghe đúng đoạn đó.
+Đây là giao diện ứng dụng của nhóm em. Màn hình chính có dòng thời gian với sóng âm, các sự kiện được xếp thành làn theo họ lớp; bên dưới là mô tả, mỗi lớp một dòng, và bảng sự kiện. Khi thầy đặt câu hỏi, câu hỏi được tách thành các thẻ bộ lọc, có thể sửa trực tiếp; câu trả lời có các chip thời gian, bấm vào là nghe đúng đoạn âm thanh đó.
 
 *Chỉ vào: ba số bên phải.*
 
-Hệ thống chạy được trên CPU: phân tích một bản ghi mất trung vị 3,89 giây, hệ số thời gian thực 0,072, tức nhanh hơn thời gian thật nhiều lần; một truy vấn mất 0,221 giây.
+Hệ thống chạy được trên CPU, không cần GPU. Phân tích một bản ghi mất trung vị 3,89 giây, hệ số thời gian thực là 0,072, nghĩa là xử lý nhanh hơn thời gian thật rất nhiều lần. Một lần truy vấn mất khoảng 0,221 giây.
 
 ---
 
 ## Slide 7 · 3.1 Phát hiện sự kiện âm thanh (SED) (khoảng 1 phút, Phát)
 
-Phần 3, cơ sở lý thuyết. Phát hiện sự kiện âm thanh, viết tắt SED, đi qua bốn bước như hình.
+Sang phần 3, cơ sở lý thuyết. Bài toán đầu tiên là phát hiện sự kiện âm thanh, viết tắt là SED. Thầy có thể theo dõi bốn bước trên hình.
 
 *Chỉ vào: bốn khung từ trái sang phải.*
 
-Sóng âm được đổi thành phổ log-mel. Mô hình cho xác suất của từng lớp tại từng khung thời gian. Sau đó một bước ghép biến đường xác suất thành hộp sự kiện có giây bắt đầu và giây kết thúc. Hình này là minh họa dựng tay.
+Sóng âm trước hết được đổi thành phổ log-mel. Mô hình nhận phổ này và cho ra xác suất của từng lớp tại từng khung thời gian. Sau đó có một bước ghép, biến đường xác suất thành các hộp sự kiện, mỗi hộp có giây bắt đầu và giây kết thúc. Hình này là minh họa nhóm em tự dựng.
 
 *Chỉ vào: ba từ khóa dưới hình.*
 
-Có hai kiểu nhãn: nhãn mạnh ghi rõ lúc bắt đầu và kết thúc của từng sự kiện; nhãn yếu chỉ cho biết lớp nào có mặt. Ở bước ghép, nhóm dùng cSEBB: đặt biên tại nơi xác suất đổi hướng, còn ngưỡng chỉ quyết định giữ hay bỏ sự kiện.
+Ở đây có hai loại nhãn. Nhãn mạnh ghi rõ thời điểm bắt đầu và kết thúc của từng sự kiện; nhãn yếu chỉ cho biết trong đoạn có lớp nào. Ở bước ghép, nhóm em dùng cSEBB: biên của hộp được đặt tại chỗ xác suất đổi hướng, còn ngưỡng chỉ dùng để quyết định giữ hay bỏ sự kiện.
 
 ---
 
 ## Slide 8 · 3.2 Học chuyển giao (khoảng 50 giây, Phát)
 
-Dữ liệu có nhãn thời điểm rất ít, nên mô hình được học trước trên dữ liệu lớn rồi chuyển sang bài toán của nhóm.
+Khó khăn lớn là dữ liệu có nhãn thời điểm rất ít. Vì vậy nhóm em dùng học chuyển giao: cho mô hình học trước trên một bộ dữ liệu lớn, rồi mới chuyển sang bài toán của mình.
 
 *Chỉ vào: số bên phải.*
 
-Nguồn chính là AudioSet, hơn 5.000 giờ, 527 lớp. Nhóm dùng ba bộ mã hóa đã học trước: PANNs CNN14, Frame-MobileNet và BEATs.
+Nguồn học trước chính là AudioSet, hơn 5.000 giờ âm thanh với 527 lớp. Nhóm em đã dùng ba bộ mã hóa học trước: PANNs CNN14, BEATs và Frame-MobileNet.
 
 *Chỉ vào: ba nhánh trong hình.*
 
-Câu hỏi 1 so ba nhánh: nhánh A học từ đầu; nhánh B học trước trên AudioSet; nhánh C học thêm trên DataSEC rồi mới sang DataSED. Câu hỏi là C có hơn B không.
+Câu hỏi 1 được trả lời bằng cách so ba nhánh. Nhánh A học từ đầu; nhánh B học trước trên AudioSet; nhánh C học thêm DataSEC rồi mới sang DataSED. Điều nhóm em cần biết là nhánh C có hơn nhánh B hay không.
 
 *Chỉ vào: dòng đỏ.*
 
-Rủi ro: hai bộ dữ liệu dùng chung bản ghi gốc, nên phải kiểm trùng trước, nếu không phép so sẽ bị rò dữ liệu.
+Ở đây có một rủi ro: hai bộ dữ liệu này dùng chung một số bản ghi gốc. Nếu không kiểm trùng trước thì phép so sánh sẽ bị rò dữ liệu.
 
 ---
 
@@ -116,11 +116,11 @@ Rủi ro: hai bộ dữ liệu dùng chung bản ghi gốc, nên phải kiểm t
 
 *Chỉ vào: hàng trên của hình.*
 
-Phần hỏi đáp dùng RAG: câu hỏi được đổi thành bộ lọc SQL theo lớp và thời gian, các bản ghi thỏa bộ lọc được xếp theo độ gần nghĩa bằng BGE-M3, rồi câu trả lời kèm bằng chứng. Lọc trước thì điều kiện cứng, như "kính vỡ trước còi", luôn đúng. BGE-M3 cho phép hỏi bằng tiếng Việt và tiếng Anh trên cùng một kho.
+Phần hỏi đáp dùng RAG. Câu hỏi được đổi thành bộ lọc SQL theo lớp và theo thời gian; các bản ghi thỏa bộ lọc được xếp theo độ gần nghĩa bằng mô hình BGE-M3; rồi hệ thống trả lời kèm bằng chứng. Vì lọc trước, nên những điều kiện cứng như "kính vỡ trước tiếng còi" luôn được đảm bảo. BGE-M3 cũng cho phép thầy hỏi bằng tiếng Việt hay tiếng Anh trên cùng một kho.
 
 *Chỉ vào: hàng dưới của hình.*
 
-Phần mô tả dùng giải mã có ràng buộc: từ danh sách sự kiện, nhóm sinh một ngữ pháp GBNF riêng cho bản ghi đó, và mô hình ngôn ngữ chỉ được sinh những từ ngữ pháp cho phép. Mục tiêu là chặn ảo giác, tức nhắc điều không có trong nguồn.
+Phần mô tả dùng giải mã có ràng buộc. Từ danh sách sự kiện của từng bản ghi, nhóm em sinh ra một ngữ pháp GBNF riêng, và mô hình ngôn ngữ chỉ được phép sinh những từ mà ngữ pháp cho phép. Mục tiêu là chặn ảo giác, tức là chặn việc mô hình nói ra điều không có trong nguồn.
 
 ---
 
@@ -128,11 +128,11 @@ Phần mô tả dùng giải mã có ràng buộc: từ danh sách sự kiện, 
 
 *Chỉ vào: hai số bên phải.*
 
-Phần 4, dữ liệu. Đề tài dùng hai bộ dữ liệu công bố của cùng một nhóm tác giả. DataSEC có 5.048 đoạn, 23,71 giờ, chỉ có nhãn theo đoạn, tức nhãn yếu. DataSED có 717 bản ghi, 18,68 giờ, có nhãn mạnh cho 21 lớp; đây là bộ để đo kết quả chính.
+Tiếp theo là phần 4, dữ liệu. Nhóm em dùng hai bộ dữ liệu đã công bố, của cùng một nhóm tác giả. DataSEC có 5.048 đoạn, tổng 23,71 giờ, chỉ có nhãn theo đoạn, tức là nhãn yếu. DataSED có 717 bản ghi, 18,68 giờ, có nhãn mạnh cho 21 lớp; đây là bộ nhóm em dùng để đo kết quả chính.
 
 *Chỉ vào: biểu đồ.*
 
-Phân bố lớp rất lệch: ở DataSEC, voices chiếm 37,6% và music 19,8%, trong khi lớp nhỏ nhất chỉ có 50 tệp. Vì vậy khi huấn luyện, nhóm lấy mẫu cân bằng giữa các lớp.
+Thầy có thể thấy phân bố lớp rất lệch. Ở DataSEC, lớp voices chiếm 37,6% và music chiếm 19,8%, trong khi lớp nhỏ nhất chỉ có 50 tệp. Vì vậy khi huấn luyện, nhóm em lấy mẫu cân bằng giữa các lớp.
 
 ---
 
@@ -140,37 +140,37 @@ Phân bố lớp rất lệch: ở DataSEC, voices chiếm 37,6% và music 19,8%
 
 *Chỉ vào: hình hai sóng âm.*
 
-Trước khi chia tập, nhóm so dấu vân tay âm thanh giữa hai bộ dữ liệu. Rủi ro là có thật: đoạn Sirens-0046 của DataSEC trùng với bản ghi S-0233 của DataSED, độ giống 1,000000 trên 35 s.
+Trước khi chia tập, nhóm em so dấu vân tay âm thanh giữa hai bộ dữ liệu, và rủi ro rò dữ liệu là có thật. Thầy xem ví dụ này: đoạn Sirens-0046 của DataSEC trùng hoàn toàn với bản ghi S-0233 của DataSED, độ giống 1,000000 trên 35 giây.
 
 *Chỉ vào: các số bên phải.*
 
-Sau khi nghe duyệt tay các cặp nghi ngờ, nhóm loại 11 đoạn DataSEC trùng với bản ghi DataSED. DataSED được chia theo nhóm bản ghi trùng thành 438 bản ghi huấn luyện, 137 phát triển và 142 kiểm tra. Tập kiểm tra chỉ mở một lần cho các cấu hình đã khóa.
+Sau khi nghe và duyệt tay các cặp nghi ngờ, nhóm em loại 11 đoạn DataSEC trùng với DataSED. DataSED được chia theo nhóm bản ghi trùng, gồm 438 bản ghi huấn luyện, 137 bản ghi phát triển và 142 bản ghi kiểm tra. Tập kiểm tra chỉ được mở một lần, cho các cấu hình đã khóa.
 
-⇄ Phần phương pháp và kết quả, bạn Tính xin trình bày.
+⇄ Phần tiếp theo về phương pháp và kết quả, em xin mời bạn Tính trình bày ạ.
 
 ---
 
 ## Slide 12 · 5.1 Quá trình cải thiện qua các phiên bản (khoảng 50 giây, Tính)
 
-Em xin trình bày phần 5, phương pháp, theo ba bước: quá trình cải thiện qua các phiên bản, tìm chỗ cần cải thiện, và phương pháp cải thiện. Hệ phát hiện sự kiện đi qua năm thế hệ; mỗi bước sửa một nguyên nhân đo được, không dò tham số mù.
+Dạ, em là Tính, em xin trình bày tiếp phần 5, phương pháp. Em đi theo ba bước: hệ thống đã cải thiện qua các phiên bản ra sao, nhóm em tìm chỗ cần cải thiện thế nào, và phương pháp cải thiện là gì. Hệ phát hiện sự kiện của nhóm em đi qua năm thế hệ, và mỗi lần thay đổi đều nhắm vào một nguyên nhân đã đo được, chứ không dò tham số một cách mù quáng.
 
 *Chỉ vào: biểu đồ, từ trái sang phải.*
 
-Từ v1 sang v2, nhóm giảm nén theo thời gian để giữ độ phân giải. Hệ mốc thay bộ mã hóa bằng Frame-MobileNet đã học trước theo khung. Hệ cơ sở dùng 5 mô hình, mỗi phần dữ liệu một mô hình, và suy luận với cửa sổ chồng nhau. Bước cuối là LBR, sửa biên sau mô hình, không huấn luyện lại.
+Từ v1 sang v2, nhóm em giảm mức nén theo thời gian để giữ độ phân giải. Ở hệ mốc, bộ mã hóa được thay bằng Frame-MobileNet, loại đã học trước theo từng khung. Hệ cơ sở dùng 5 mô hình, mỗi mô hình học trên một phần dữ liệu, và suy luận bằng cửa sổ chồng nhau. Bước cuối là LBR, sửa biên sau mô hình mà không cần huấn luyện lại.
 
 ---
 
 ## Slide 13 · 5.2 Tìm chỗ cần cải thiện (khoảng 1 phút, Tính)
 
-Trước khi thử thêm mô hình, nhóm đếm lỗi của hệ cơ sở trên dự đoán ngoài mẫu, không dùng tập kiểm tra.
+Trước khi thử thêm mô hình mới, nhóm em ngồi đếm lỗi của hệ cơ sở trên dự đoán ngoài mẫu. Bước này hoàn toàn không đụng tới tập kiểm tra.
 
 *Chỉ vào: biểu đồ phân rã.*
 
-Hình phân rã 2.702 sự kiện bị bỏ sót. Hệ chỉ khớp đúng 592 trên 3.294 sự kiện tham chiếu. Nhưng có 789 sự kiện bị bỏ dù mô hình cho xác suất từ 0,9 trở lên: mô hình đã nghe thấy, chỉ là hộp bị loại ở bước ghép.
+Biểu đồ này phân rã 2.702 sự kiện bị bỏ sót. Hệ chỉ khớp đúng 592 trên 3.294 sự kiện tham chiếu. Điều đáng chú ý là có 789 sự kiện bị bỏ dù mô hình cho xác suất từ 0,9 trở lên. Nghĩa là mô hình đã nghe thấy âm thanh, chỉ là hộp sự kiện bị loại ở bước ghép.
 
 *Chỉ vào: số đỏ cuối.*
 
-Độ lệch còn có hướng: với các lớp kéo dài, hộp mở sớm khoảng −1,5 s. Lỗi có hệ thống như vậy thì học để sửa được.
+Độ lệch này còn có hướng rõ ràng: với các lớp kéo dài, hộp thường mở sớm khoảng −1,5 giây. Một lỗi có hệ thống như vậy thì mình có thể học để sửa.
 
 ---
 
@@ -178,11 +178,11 @@ Hình phân rã 2.702 sự kiện bị bỏ sót. Hệ chỉ khớp đúng 592 t
 
 *Chỉ vào: hình minh họa.*
 
-Từ chẩn đoán đó, nhóm đề xuất LBR, gồm hai mô hình cây tăng cường gradient nhỏ. Mô hình thứ nhất dời biên đầu và cuối của hộp. Mô hình thứ hai chấm lại từng hộp và giữ hộp có điểm vượt ngưỡng, nhờ vậy lấy lại các hộp có xác suất cao đã bị loại. LBR không huấn luyện lại SED, và dùng học chéo lồng nhau để không rò nhãn.
+Từ chẩn đoán đó, nhóm em đề xuất LBR, gồm hai mô hình cây tăng cường gradient nhỏ. Mô hình thứ nhất dời biên đầu và biên cuối của từng hộp. Mô hình thứ hai chấm lại từng hộp và giữ những hộp có điểm vượt ngưỡng, nhờ đó lấy lại được các hộp có xác suất cao trước đây bị loại. LBR không phải huấn luyện lại SED, và nhóm em dùng học chéo lồng nhau để không bị rò nhãn.
 
 *Chỉ vào: hai số bên phải.*
 
-Trên dự đoán ngoài mẫu, F1 theo sự kiện tăng từ 0,2342 của hệ cơ sở lên 0,3332 với LBR chính. Mức trần nếu sửa biên hoàn hảo là 0,4641, nên vẫn còn chỗ để cải thiện.
+Trên dự đoán ngoài mẫu, F1 theo sự kiện tăng từ 0,2342 của hệ cơ sở lên 0,3332 với LBR chính. Nếu sửa biên hoàn hảo thì mức trần là 0,4641, nên vẫn còn chỗ để cải thiện tiếp.
 
 ---
 
@@ -190,43 +190,43 @@ Trên dự đoán ngoài mẫu, F1 theo sự kiện tăng từ 0,2342 của hệ
 
 *Chỉ vào: ba luật G1–G3.*
 
-Bộ sinh mô tả chỉ nhận danh sách sự kiện, không nghe âm thanh, và phải thỏa ba luật kiểm được bằng máy: G1, chỉ nhắc lớp có trong danh sách; G2, mỗi lần nhắc có sự kiện làm bằng chứng; G3, không nói nguyên nhân, ý định hay mức nguy hiểm.
+Về sinh mô tả, bộ sinh chỉ nhận danh sách sự kiện chứ không nghe âm thanh, và phải tuân theo ba luật mà máy kiểm tra được. G1: chỉ nhắc những lớp có trong danh sách. G2: mỗi lần nhắc đều có một sự kiện làm bằng chứng. G3: không nói về nguyên nhân, ý định hay mức độ nguy hiểm.
 
 *Chỉ vào: dòng xám.*
 
-Câu hỏi 2 so bốn cách sinh trên cùng danh sách: theo mẫu; viết tự do bằng mô hình ngôn ngữ chạy trên máy; ràng buộc bằng ngữ pháp; và ràng buộc cộng phủ, buộc nhắc sự kiện đầu của mỗi lớp.
+Để trả lời câu hỏi 2, nhóm em so bốn cách sinh trên cùng một danh sách: theo mẫu; viết tự do bằng mô hình ngôn ngữ chạy trên máy; ràng buộc bằng ngữ pháp; và ràng buộc cộng phủ, tức là bắt buộc nhắc sự kiện đầu tiên của mỗi lớp.
 
 *Chỉ vào: ảnh bên phải.*
 
-Ảnh bên phải là mô tả trong ứng dụng, mỗi lớp một dòng.
+Bên phải là mô tả thực tế trong ứng dụng, mỗi lớp một dòng.
 
 ---
 
 ## Slide 16 · 6. Độ đo (khoảng 1 phút, Tính)
 
-Phần 6, độ đo. Kết quả phụ thuộc nhiều vào cách đo, nên em giải thích độ đo trước khi đọc kết quả.
+Sang phần 6, độ đo. Thưa thầy, kết quả của bài toán này phụ thuộc rất nhiều vào cách đo, nên em xin giải thích độ đo trước khi đọc kết quả.
 
 *Chỉ vào: hình ví dụ.*
 
-Hình là ví dụ dựng tay: một sự kiện và bốn dự đoán. Chỉ số chính là F1 theo sự kiện: dự đoán chỉ được tính đúng khi điểm bắt đầu lệch không quá 0,2 s. Một dự đoán tìm ra âm nhưng lệch hơn mức đó vẫn bị tính sai. Vì vậy nhóm đo thêm độ phủ sự kiện: sự kiện được tính là đã phát hiện nếu dự đoán phủ ít nhất 10% thời lượng của nó.
+Hình này là ví dụ nhóm em tự dựng: một sự kiện thật và bốn dự đoán. Chỉ số chính là F1 theo sự kiện: một dự đoán chỉ được tính đúng khi điểm bắt đầu lệch không quá 0,2 giây. Nghĩa là dự đoán đã tìm ra âm nhưng lệch hơn mức đó vẫn bị tính sai. Vì vậy nhóm em đo thêm độ phủ sự kiện: một sự kiện được xem là đã phát hiện nếu dự đoán phủ được ít nhất 10% thời lượng của nó.
 
-*Chỉ vào: hai cột chữ dưới hình.*
+*Chỉ vào: hàng chữ dưới hình.*
 
-Mô tả được đo bằng tỷ lệ ảo giác và bỏ sót; truy hồi bằng nDCG@10. Mọi so sánh có khoảng tin cậy 95% bằng bootstrap ghép cặp 1.000 lần; khoảng chứa 0 thì nhóm không gọi là cải thiện.
+Câu mô tả được đo bằng tỷ lệ ảo giác và tỷ lệ bỏ sót; truy hồi được đo bằng nDCG@10. Mọi phép so sánh đều có khoảng tin cậy 95%, tính bằng bootstrap ghép cặp 1.000 lần. Khoảng nào chứa 0 thì nhóm em không gọi là cải thiện.
 
 ---
 
 ## Slide 17 · 7.1 Câu hỏi 1: học thêm trên DataSEC (khoảng 50 giây, Tính)
 
-Phần 7, kết quả. Câu hỏi 1: huấn luyện thêm trên DataSEC có giúp không.
+Và đây là phần 7, kết quả. Đầu tiên là câu hỏi 1: học thêm trên DataSEC có giúp hay không.
 
 *Chỉ vào: biểu đồ.*
 
-Vì huấn luyện không cho kết quả giống hệt nhau giữa các lần chạy, nhóm so bằng nhiều lần chạy. Các điểm của nhánh B và nhánh C nằm chồng lên nhau.
+Vì huấn luyện nhiều lần không cho kết quả giống hệt nhau, nhóm em so bằng nhiều lần chạy chứ không dựa vào một lần. Thầy có thể thấy các điểm của nhánh B và nhánh C nằm chồng lên nhau.
 
 *Chỉ vào: hai số bên phải.*
 
-Hiệu C trừ B là −0,0029, khoảng tin cậy từ −0,0254 đến 0,0199, chứa 0: không có bằng chứng DataSEC giúp. Ngược lại, tiền huấn luyện nói chung giúp rõ: nhánh A học từ đầu đạt 0,0360, nhánh B từ AudioSet đạt 0,0621.
+Hiệu C trừ B là −0,0029, khoảng tin cậy từ −0,0254 đến 0,0199, chứa 0. Như vậy là chưa có bằng chứng DataSEC giúp ích. Ngược lại, học trước nói chung thì giúp rõ: nhánh A học từ đầu chỉ đạt 0,0360, còn nhánh B học trước trên AudioSet đạt 0,0621.
 
 ---
 
@@ -234,7 +234,7 @@ Hiệu C trừ B là −0,0029, khoảng tin cậy từ −0,0254 đến 0,0199,
 
 *Chỉ vào: biểu đồ cột.*
 
-Tập kiểm tra 139 bản ghi được mở một lần cho các cấu hình đã khóa. LBR chính đạt F1 theo sự kiện micro 0,2965 và macro 0,2356, so với 0,1806 và 0,1366 của hệ cơ sở, 0,1643 và 0,1206 của hệ mốc.
+Tiếp theo là kết quả của LBR trên tập kiểm tra gồm 139 bản ghi, tập này được mở đúng một lần cho các cấu hình đã khóa. LBR chính đạt F1 theo sự kiện micro 0,2965 và macro 0,2356. Để so sánh, hệ cơ sở đạt 0,1806 và 0,1366, còn hệ mốc đạt 0,1643 và 0,1206.
 
 *Chỉ vào: hai số bên phải.*
 
@@ -244,62 +244,62 @@ Hiệu micro so với hệ cơ sở là +0,1159, khoảng tin cậy 95% từ +0,
 
 ## Slide 19 · 7.3 Câu hỏi 2: mô tả có ràng buộc (khoảng 1 phút, Tính)
 
-Câu hỏi 2, trên tập kiểm tra: bốn cách sinh, với danh sách sự kiện của bốn hệ phát hiện.
+Câu hỏi 2, cũng trên tập kiểm tra: nhóm em chạy bốn cách sinh, với danh sách sự kiện từ bốn hệ phát hiện khác nhau.
 
-*Chỉ vào: số xanh đầu tiên.*
+*Chỉ vào: số đỏ đầu tiên.*
 
-Viết tự do ít khi bịa nguồn âm, nhưng hay thêm bối cảnh không có trong bằng chứng: từ 0,259 đến 0,403 số mô tả. Hai cách có ràng buộc đưa lỗi này về 0.
+Cách viết tự do ít khi bịa ra nguồn âm, nhưng lại hay thêm bối cảnh không có trong bằng chứng, từ 0,259 đến 0,403 số mô tả. Hai cách có ràng buộc đưa lỗi này về 0.
 
 *Chỉ vào: hai số còn lại.*
 
-Cái giá là bỏ sót: cao nhất 0,081 khi danh sách sự kiện dày. Ràng buộc cộng phủ giữ bỏ sót bằng 0 ở cả bốn hệ. Nói cách khác, ràng buộc loại lỗi của bộ sinh; lỗi còn lại đến từ bước phát hiện.
+Cái giá phải trả là bỏ sót, cao nhất là 0,081 khi danh sách sự kiện dày. Còn ràng buộc cộng phủ thì giữ bỏ sót bằng 0 ở cả bốn hệ. Nói cách khác, ràng buộc đã loại được lỗi của bộ sinh; lỗi còn lại đến từ bước phát hiện.
 
 ---
 
 ## Slide 20 · 7.4 Câu hỏi 3: truy hồi kết hợp (khoảng 1 phút, Tính)
 
-Câu hỏi 3. Chế độ kết hợp lọc cứng rồi xếp theo nghĩa nên luôn đúng điều kiện, nhưng nhiều khi trả quá ít kết quả.
+Câu hỏi 3. Chế độ kết hợp lọc cứng trước rồi mới xếp theo nghĩa, nên kết quả luôn đúng điều kiện, nhưng nhiều khi trả về quá ít kết quả.
 
 *Chỉ vào: số đỏ.*
 
-Lý do nằm ở bước phát hiện: trong 705 cặp câu hỏi và bản ghi liên quan, ở kho hệ cơ sở có 349 cặp bị bộ lọc loại vì sự kiện bị bỏ sót.
+Nguyên nhân lại nằm ở bước phát hiện: trong 705 cặp câu hỏi và bản ghi liên quan, ở kho của hệ cơ sở có tới 349 cặp bị bộ lọc loại, vì sự kiện đã bị bỏ sót từ trước.
 
 *Chỉ vào: biểu đồ.*
 
-Vì vậy nhóm thêm chế độ bổ sung: giữ danh sách kết hợp ở đầu, lấp chỗ trống bằng kết quả gần nghĩa. Biểu đồ là hiệu nDCG@10 ở bốn kho: chế độ bổ sung cao hơn chỉ ngữ nghĩa từ +0,041 đến +0,097, và cao hơn cả chế độ kết hợp. Cái giá là chỉ 29–57% kết quả thỏa bộ lọc, nên giao diện tách riêng phần gần khớp.
+Vì vậy nhóm em thêm chế độ bổ sung: giữ danh sách kết hợp ở đầu, phần còn trống thì lấp bằng các kết quả gần nghĩa. Biểu đồ là hiệu nDCG@10 ở bốn kho: chế độ bổ sung cao hơn chỉ ngữ nghĩa từ +0,041 đến +0,097, và cao hơn cả chế độ kết hợp. Đổi lại, chỉ 29–57% kết quả bổ sung là thỏa bộ lọc, nên trên giao diện nhóm em tách riêng phần gần khớp.
 
 ---
 
 ## Slide 21 · 7.5 Nhận xét chung: vai trò của độ phủ (khoảng 1 phút, Tính)
 
-Các kết quả ghép thành một luận điểm.
+Từ các kết quả trên, nhóm em rút ra một nhận xét chung.
 
 *Chỉ vào: biểu đồ đầu tiên.*
 
-Về F1 theo sự kiện, LBR chính cao nhất: 0,2965, so với 0,1806 của hệ cơ sở và 0,2287 của LBR ứng dụng.
+Nếu chỉ nhìn F1 theo sự kiện, LBR chính cao nhất, đạt 0,2965, so với 0,1806 của hệ cơ sở và 0,2287 của LBR ứng dụng.
 
 *Chỉ vào: ba biểu đồ còn lại.*
 
-Nhưng ba biểu đồ còn lại xếp theo thứ tự khác. Độ phủ sự kiện: 0,5351, 0,5108 và 0,8203. nDCG@10 của truy hồi kết hợp: 0,383, 0,404 và 0,670. Số câu trả lời được trên 97 câu: 58, 62 và 95. LBR ứng dụng, cấu hình ưu tiên phát hiện, cao nhất, còn LBR chính gần như bằng hệ cơ sở.
+Nhưng ba biểu đồ còn lại lại xếp theo thứ tự khác. Độ phủ sự kiện lần lượt là 0,5351, 0,5108 và 0,8203. nDCG@10 của truy hồi kết hợp là 0,383, 0,404 và 0,670. Số câu trả lời được trên 97 câu là 58, 62 và 95. Ở cả ba chỉ số này, LBR ứng dụng, tức cấu hình ưu tiên phát hiện, đứng đầu, còn LBR chính gần như ngang hệ cơ sở.
 
 *Chỉ vào: dòng dưới.*
 
-Lý do: bộ sinh mô tả và bộ lọc chỉ làm việc trên sự kiện đã phát hiện. SED bỏ sót thì mô tả bỏ sót, và truy hồi cũng bỏ sót. Vậy hướng có tác dụng là tăng độ phủ: ở bước phát hiện, hoặc ở bước truy hồi như chế độ bổ sung.
+Lý do là bộ sinh mô tả và bộ lọc chỉ làm việc trên những sự kiện đã được phát hiện. SED bỏ sót thì mô tả bỏ sót, và truy hồi cũng bỏ sót theo. Vì vậy hướng thật sự có tác dụng là tăng độ phủ, ở bước phát hiện, hoặc ở bước truy hồi như chế độ bổ sung.
 
 ---
 
 ## Slide 22 · 7.6 Kết luận (khoảng 1 phút, Tính)
 
-Để kết luận.
+Em xin tóm tắt lại kết luận.
 
-Câu hỏi 1: thêm DataSEC không tạo khác biệt đo được, hiệu −0,0029. Câu hỏi 2: ràng buộc đưa ảo giác so với danh sách sự kiện về 0; cái giá là bỏ sót. Câu hỏi 3: chế độ bổ sung cao hơn chỉ ngữ nghĩa từ +0,041 đến +0,097. Về phát hiện sự kiện, LBR chính nâng F1 từ 0,1806 lên 0,2965.
+Câu hỏi 1: học thêm DataSEC không tạo ra khác biệt đo được, hiệu chỉ −0,0029. Câu hỏi 2: ràng buộc đưa ảo giác so với danh sách sự kiện về 0, đổi lại là bỏ sót. Câu hỏi 3: chế độ bổ sung cao hơn chỉ ngữ nghĩa từ +0,041 đến +0,097. Về phát hiện sự kiện, LBR chính nâng F1 từ 0,1806 lên 0,2965.
 
 *Chỉ vào: dòng xám.*
 
-Hạn chế lớn nhất là tập kiểm tra nhỏ, 139 bản ghi, và chưa thử với bản ghi thu tại Việt Nam; đó cũng là hướng phát triển tiếp theo.
+Hạn chế lớn nhất là tập kiểm tra còn nhỏ, chỉ 139 bản ghi, và hệ thống chưa được thử với bản ghi thu tại Việt Nam. Đó cũng là hướng nhóm em muốn phát triển tiếp.
 
 ---
 
 ## Slide 23 · Cảm ơn (khoảng 15 giây, Tính)
 
-Tóm lại một câu: mô tả và câu trả lời đúng đến đâu là do bước phát hiện tìm ra bao nhiêu sự kiện. Nhóm em xin cảm ơn thầy cô trong hội đồng đã lắng nghe, và xin được nghe câu hỏi cùng góp ý.
+Tóm lại trong một câu: mô tả và câu trả lời đúng đến đâu là do bước phát hiện tìm ra được bao nhiêu sự kiện. Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin cảm ơn thầy đã lắng nghe, và rất mong nhận được câu hỏi và góp ý của thầy ạ.

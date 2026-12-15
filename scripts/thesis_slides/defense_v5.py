@@ -2,7 +2,8 @@
 
 Người dùng thấy bộ v3/v4 nhiều chữ và "giống AI" (thẻ màu, chip, dải kết luận), nên v5 dựng lại
 từ đầu bằng `scripts.thesis_slides.plain`: mỗi slide một hình và tối đa vài từ khóa hoặc vài số.
-Không có phụ lục; khi hội đồng hỏi sâu thì mở bộ v3 làm dự phòng.
+Không có phụ lục; khi hội đồng hỏi sâu thì mở bộ v3 làm dự phòng. Bìa riêng của v5 ở
+`defense5_intro.cover`.
 
 Ghi chú người nói không viết trong mã: `apply_notes` đọc từng mục "## Slide N" của kịch bản
 `report/slide/kich_ban_bao_ve_hoi_dong_v5.md`. `check_sync --main 23 --no-glossary` kiểm mọi số trên
@@ -16,7 +17,7 @@ from pathlib import Path
 from scripts.midterm_slides import kit
 from scripts.midterm_slides.deck import Deck
 from scripts.thesis_slides import defense5_intro, defense5_results, progress_v4
-from scripts.thesis_slides.defense import FOOTER, INFO, cover
+from scripts.thesis_slides.defense import FOOTER, INFO
 
 SCRIPT = kit.ROOT / "report" / "slide" / "kich_ban_bao_ve_hoi_dong_v5.md"
 SECTIONS = {
@@ -28,7 +29,7 @@ SECTIONS = {
     6: "Độ đo",
     7: "Kết quả",
 }
-SLIDES = [cover, *defense5_intro.SLIDES, *defense5_results.SLIDES]
+SLIDES = [*defense5_intro.SLIDES, *defense5_results.SLIDES]
 TOTAL = len(SLIDES)
 APPENDIX: list = []
 # Slide chính không có hình, có chủ ý (ba câu hỏi, kết luận).

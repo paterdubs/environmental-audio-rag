@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 15/12/2026 (khuya) — Kịch bản v5 giọng nói tự nhiên, bản Word; slide v5 bớt trống.** Kịch bản `kich_ban_bao_ve_hoi_dong_v5.md` viết lại theo giọng nói với thầy (xưng nhóm em, em), giữ đủ mọi số; bản Word/PDF `report/slide/kich_ban_bao_ve_hoi_dong_v5.{docx,pdf}` (24 trang, `script_docx --source` + `update_docx_fields.ps1`). Người dùng thấy slide vẫn "đơn giản quá": bìa bố cục lại (dòng loại khóa luận, tên đề tài 26 pt, hai cột sinh viên/GVHD), slide Nội dung thành lưới hai cột có mục con, mỗi slide nội dung có dòng tên phần phía trên tiêu đề, một câu ý chính xám dưới tiêu đề và vạch tiến độ bảy phần ở góc phải; slide cảm ơn viết lại theo thầy. Giới hạn chữ của test bộ v5 nâng 60 → 80 tiếng/slide. Biểu đồ z10/z12/z13 cắt khung theo chữ (Arial làm cụt tiêu đề z12). Không số mới; check_sync, check_numbers, check_style 0 lỗi.
+
 **Cập nhật 15/12/2026 (tối) — Bố cục bộ slide v5.** Người dùng duyệt nội dung, yêu cầu sửa bố cục cho chuyên nghiệp vì thầy chú trọng bố cục. `plain.py` viết lại thành lưới cố định: hình bên trái và cột chữ canh giữa theo chiều cao hình (`figure_side`), hoặc hình giữa và hàng chữ dưới (`figure_row`), slide chữ canh giữa dọc (`text_rows`); chú thích nghiêng xám cùng kiểu ngay dưới hình, hình dựng tay ghi "Minh họa/Sơ đồ dựng tay". Màu số theo luật: xanh đậm là số thường, xanh lá là cải thiện, đỏ là vấn đề tìm ra. Ba biểu đồ báo cáo vẽ lại bằng Arial cho cùng phông với slide (`figures_v5.report_charts_sans` → `report/slide_figures/z10, z12, z13`, cùng dữ liệu với c10/c12/c13). Nội dung, số và kịch bản không đổi; check_sync, check_numbers, check_style 0 lỗi.
 
 **Cập nhật 15/12/2026 (tiếp) — Bộ slide hội đồng v5 kiểu đơn giản.** Người dùng thấy v4 vẫn nhiều chữ và "giống AI" (thẻ màu, chip, dải kết luận), duyệt bố cục bảy phần (giới thiệu bài toán, tổng quan hệ thống, cơ sở lý thuyết, dữ liệu, phương pháp và quá trình cải thiện, độ đo, kết quả). `scripts.build_defense_slides --style v5` → `report/slide_bao_ve_hoi_dong_v5.{pptx,pdf}`: 23 slide (bìa, nội dung, 21 slide đánh số mục 1.1–7.6 theo đúng bảy phần người dùng đưa; không có ô số phần), không phụ lục, nền trắng, mỗi slide một hình lớn và vài từ khóa hoặc số lớn (khối `scripts/thesis_slides/plain.py`, nội dung `defense5_intro`, `defense5_results`, ghép ở `defense_v5`). Năm hình nền trắng mới `report/slide_figures/y01–y03, y07, y08` (`scripts.thesis_slides.figures_v5`; y01–y03 là minh họa dựng tay, có ghi trên slide; y07/y08 là bản nền trắng của x07/x08). Ghi chú đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v5.md` (Phát 1–11, Tính 12–23, khoảng 18 phút). Sửa hình x04: dự đoán B vẽ lệch 0,9 s trong khi nhãn ghi 0,7 s, nay vẽ đúng 0,7 s (bộ v3/v4 đã dựng vẫn nhúng ảnh cũ cho tới khi dựng lại). v4 và v3 giữ làm dự phòng. Không train, không mở test, không số mới.
@@ -888,6 +890,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-15 (khuya) — Kịch bản v5 tự nhiên, bản Word, slide v5 bớt trống
+
+Người dùng yêu cầu kịch bản giọng tự nhiên, xưng thầy/nhóm/em, chuyển Word, rồi sửa tiếp bố cục slide 1, 2 và các slide còn lại vì vẫn đơn giản quá. Viết lại lời đọc từng slide, giữ nguyên số (check_sync 0 lệch). Xem 23 slide trên PDF: sửa slide 1.2 tràn xuống chân trang (giảm cỡ chữ), tiêu đề biểu đồ z12 bị cụt "0,70" khi đổi sang Arial (lưu với bbox tight). Gate: ruff sạch, pytest 1378 pass, kiểm tài liệu 0 lỗi.
 
 ### 2026-12-15 (tối) — Bố cục bộ slide v5
 

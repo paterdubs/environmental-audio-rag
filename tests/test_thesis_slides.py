@@ -219,9 +219,10 @@ def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
     slides = list(Presentation(str(path)).slides)
     first = slides[0].notes_slide.notes_text_frame.text
     assert "25 phút" not in first and "**" not in first
-    # Kiểu đơn giản: không slide nội dung nào quá 60 tiếng trên mặt slide.
+    # Kiểu đơn giản: không slide nội dung nào quá 80 tiếng trên mặt slide (gồm dòng tên phần và
+    # câu ý chính dưới tiêu đề, thêm 15/12 khi người dùng thấy bộ v5 quá trống).
     counts = dict(check_style.word_counts(path))
-    assert max(counts[n] for n in range(2, defense_v5.TOTAL)) <= 60
+    assert max(counts[n] for n in range(2, defense_v5.TOTAL)) <= 80
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),

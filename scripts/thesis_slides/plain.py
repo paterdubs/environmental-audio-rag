@@ -13,6 +13,9 @@ Bố cục theo lưới cố định để các slide giống nhau về nhịp (
 Mọi khối được căn giữa theo chiều dọc trong vùng nội dung (`CONTENT_TOP`–`CONTENT_BOTTOM`), nên
 không còn slide dồn lên nửa trên. Màu số theo nghĩa: xanh đậm là số thường, xanh lá là cải thiện,
 đỏ là chỗ lỗi tìm ra.
+
+Đầu slide (`page`): dòng tên phần nhỏ phía trên, tiêu đề đánh số, một câu ý chính màu xám bên dưới,
+và vạch tiến độ bảy phần ở góc phải (phần đang trình bày tô đậm), để thầy luôn biết đang ở đâu.
 """
 
 from __future__ import annotations
@@ -34,11 +37,15 @@ INK = "17212B"
 MUTED = "667085"
 LEFT, WIDTH = ui.LEFT, ui.WIDTH
 RIGHT = LEFT + WIDTH
-TOP = 1.45          # dưới tiêu đề
-CONTENT_TOP = 1.35
-CONTENT_BOTTOM = 6.8
+TOP = 1.9           # dưới tiêu đề và câu ý chính
+CONTENT_TOP = 1.85
+CONTENT_BOTTOM = 6.85
 CONTENT_H = CONTENT_BOTTOM - CONTENT_TOP
-TITLE_PT = 26
+TITLE_PT = 28
+KICKER_PT = 14
+LEAD_PT = 17
+SECTIONS = 7
+TRACK_DONE, TRACK_TODO = "9DB2CE", "E4E7EC"
 WORD_PT = 20
 LABEL_PT = 15
 VALUE_PT = 36
@@ -67,10 +74,12 @@ class Word:
 Block = Num | Word
 
 
-def page(deck: Deck, section: int, heading: str):
-    """Slide nội dung nền trắng; tiêu đề đánh số theo mục ("5.2 Tìm chỗ cần cải thiện"), 26 pt.
+def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
+         chrome: bool = True):
+    """Slide nội dung nền trắng; tiêu đề đánh số theo mục ("5.2 Tìm chỗ cần cải thiện").
 
-    Bỏ ô số phần ("05") của khung chung: số mục đã nằm trong tiêu đề, tên phần ở chân trang.
+    Bỏ ô số phần ("05") của khung chung: số mục đã nằm trong tiêu đề. `chrome` thêm dòng tên phần
+    và vạch tiến độ; `lead` là câu ý chính xám dưới tiêu đề (không chứa số cần đọc).
     """
     slide = deck.content(section, heading)
     fill = slide.background.fill
@@ -78,14 +87,28 @@ def page(deck: Deck, section: int, heading: str):
     fill.fore_color.rgb = kit.rgb("FFFFFF")
     for shape in list(slide.shapes):
         if shape.name == "Title":
-            shape.left = Inches(LEFT)
-            shape.width = Inches(WIDTH)
+            shape.left, shape.top = Inches(LEFT), Inches(0.62 if chrome else 0.42)
+            shape.width, shape.height = Inches(WIDTH), Inches(0.62)
             for paragraph in shape.text_frame.paragraphs:
                 for run in paragraph.runs:
                     run.font.size = Pt(TITLE_PT)
         elif shape.has_text_frame and shape.text_frame.text == f"0{section}":
             shape._element.getparent().remove(shape._element)
+    if chrome:
+        kit.text(slide, LEFT, 0.3, 8.0, 0.32, f"PHẦN {section} · {deck.sections[section].upper()}",
+                 size=KICKER_PT, bold=True, color=BLUE)
+        tracker(slide, section)
+    if lead:
+        kit.text(slide, LEFT, 1.24, WIDTH, 0.42, lead, size=LEAD_PT, color=MUTED)
     return slide
+
+
+def tracker(slide, section: int, *, w: float = 0.36, h: float = 0.08, gap: float = 0.07) -> None:
+    """Bảy vạch ngắn ở góc phải trên: phần đã qua xanh nhạt, phần đang trình bày xanh đậm."""
+    x = RIGHT - SECTIONS * w - (SECTIONS - 1) * gap
+    for index in range(1, SECTIONS + 1):
+        color = NAVY if index == section else TRACK_DONE if index < section else TRACK_TODO
+        kit.box(slide, x + (index - 1) * (w + gap), 0.42, w, h, fill=color, line=None)
 
 
 # ---------------------------------------------------------------- đo kích thước
@@ -192,23 +215,32 @@ def figure_row(slide, path: Path, blocks: Sequence[Block] = (), *, caption: str 
         row(slide, top + pic_h + cap + gap, blocks)
 
 
-def text_rows(slide, rows: Sequence[tuple[str, str]], *, head_w: float = 1.0,
+def text_rows(slide, rows: Sequence[tuple[str, ...]], *, head_w: float = 1.0,
               size: int = 24, head_size: int | None = None, gap: float = 0.5,
-              foot: str | None = None, head_color: str = NAVY) -> None:
-    """Slide chữ: mỗi hàng một nhãn đậm bên trái và một câu bên phải; căn giữa theo chiều dọc."""
+              foot: str | None = None, head_color: str = NAVY, sub_size: int = 17) -> None:
+    """Slide chữ: mỗi hàng một nhãn đậm bên trái, một câu bên phải và (tùy chọn) một dòng phụ xám
+    bên dưới câu; cả khối căn giữa theo chiều dọc."""
     head_size = head_size or size
     body_x = LEFT + 0.3 + head_w
     body_w = RIGHT - body_x
-    heights = [max(_lines(text, body_w, size) * _line_h(size), _line_h(head_size))
-               for _, text in rows]
+
+    def heights(row: tuple[str, ...]) -> tuple[float, float]:
+        main = max(_lines(row[1], body_w, size) * _line_h(size), _line_h(head_size))
+        sub = _lines(row[2], body_w, sub_size) * _line_h(sub_size) + 0.06 if len(row) > 2 else 0
+        return main, sub
+
+    sizes = [heights(row) for row in rows]
     foot_h = (_line_h(18) + gap) if foot else 0.0
-    total = sum(heights) + gap * (len(rows) - 1) + foot_h
+    total = sum(a + b for a, b in sizes) + gap * (len(rows) - 1) + foot_h
     y = CONTENT_TOP + (CONTENT_H - total) / 2
-    for (head, text), height in zip(rows, heights, strict=True):
-        kit.text(slide, LEFT + 0.3, y, head_w, height, head, size=head_size, bold=True,
+    for row, (main_h, sub_h) in zip(rows, sizes, strict=True):
+        kit.text(slide, LEFT + 0.3, y, head_w, main_h, row[0], size=head_size, bold=True,
                  color=head_color)
-        kit.text(slide, body_x, y, body_w, height, text, size=size, color=INK)
-        y += height + gap
+        kit.text(slide, body_x, y, body_w, main_h, row[1], size=size, color=INK)
+        if len(row) > 2:
+            kit.text(slide, body_x, y + main_h + 0.06, body_w, sub_h - 0.06, row[2],
+                     size=sub_size, color=MUTED)
+        y += main_h + sub_h + gap
     if foot:
         kit.text(slide, body_x, y, body_w, _line_h(18), foot, size=18, color=MUTED)
 
@@ -237,4 +269,4 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
 
 __all__ = ["BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "MUTED", "NAVY", "Num", "RED", "TOP",
            "WIDTH", "Word", "column", "figure", "figure_row", "figure_side", "fit", "page",
-           "picture", "row", "text_rows", "words"]
+           "picture", "row", "text_rows", "tracker", "words"]
