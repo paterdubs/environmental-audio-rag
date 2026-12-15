@@ -893,6 +893,10 @@ Cuối mỗi block công việc:
 
 ## 10. Nhật ký tiến độ
 
+### 2026-12-15 (khuya, tiếp 2) — Chuẩn bị hỏi đáp theo ý thầy
+
+Người dùng gửi ghi chép ý thầy: xác định đóng góp mới / cải biên / tham khảo, so sánh với tài liệu người khác (vì sao chọn cái này), phân công, hạn chế và khó khăn, câu hỏi hỏi lại. Viết `report/slide/chuan_bi_hoi_dap_hoi_dong.{md,docx,pdf}` (9 trang): câu trả lời mẫu theo giọng nói và bảng tra, chỉ dùng số và nhận định đã có trong bản gọn v2, ADR và nhật ký (đóng góp giữ đúng mức "áp dụng và mở rộng" như Chương 1 và 7, phân công đúng Phụ lục D). Bộ slide v5 chưa có slide đóng góp hay phân công.
+
 ### 2026-12-15 (khuya, tiếp) — Nền và khung cho slide v5
 
 Người dùng: nền trắng quá trống, cần nền, bố cục và hình khối. Thêm nền nhạt, khung trắng chứa nội dung và họa tiết góc theo bìa IUH; vạch tiến độ dời sang trái để không đè họa tiết. Xem 23 slide trên PDF: không đè chữ. Gate: ruff sạch, pytest 1378 pass, kiểm tài liệu 0 lỗi.
