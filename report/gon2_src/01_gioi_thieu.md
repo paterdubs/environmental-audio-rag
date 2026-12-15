@@ -101,6 +101,8 @@ Nhóm cố ý không làm những việc mà dữ liệu không đủ cơ sở: 
 | 5 | Chỉnh biên và chấm lại hộp bằng mô hình học được sau bước phát hiện (Learned Boundary Refinement – LBR) | F1 theo sự kiện micro trên tập kiểm tra tăng từ 0,1806 lên 0,2965, hiệu +0,1159 [+0,0741; +0,1593] | F1 theo đoạn, độ phủ sự kiện và điểm PSDS-2 (mục 2.2.3) thấp hơn; chưa thử trên bộ dữ liệu khác |
 | 6 | Giao thức đánh giá chống chọn theo tập kiểm tra | Chọn trên dự đoán ngoài mẫu; sổ ghi 42 lượt đánh giá SED trên tập kiểm tra; khóa dữ liệu bằng mã băm | Là quy trình của dự án, không phải phương pháp mới |
 
+Công việc được chia cho hai thành viên theo nhóm lĩnh vực (dữ liệu, phương pháp và đánh giá; mô hình, truy hồi và ứng dụng); bảng phân công nằm ở Phụ lục D.
+
 ## Kết quả chính
 
 Câu hỏi 1 có câu trả lời âm tính: học thêm trên DataSEC không tạo khác biệt đo được. Bước LBR nâng F1 theo sự kiện micro trên tập kiểm tra từ 0,1806 lên 0,2965. Với câu hỏi 2, cách sinh có ràng buộc không tạo ảo giác nguồn âm so với danh sách sự kiện, nhưng so với nhãn gốc thì lỗi do SED vẫn còn. Với câu hỏi 3, truy hồi kết hợp thấp hơn truy hồi chỉ theo nghĩa ở ba trên bốn kho; chế độ bổ sung thêm sau đó cao hơn cả hai ở cả bốn kho. Ứng dụng web chạy trên bộ xử lý trung tâm (Central Processing Unit – CPU), trung vị 3,89 giây cho mỗi bản ghi.

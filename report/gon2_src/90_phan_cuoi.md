@@ -117,23 +117,20 @@ Lớp có dưới 10 mẫu kiểm tra chỉ được báo bằng số tuyệt đ
 
 @@HEADING2N:Phụ lục D. Phân công công việc và khai báo sử dụng trí tuệ nhân tạo@@
 
-Hai thành viên chia công việc thành hai phần có khối lượng tương đương; mỗi mảng có một người phụ trách chính và một người kiểm chéo, nên cả hai đều đọc, chạy lại và trình bày được mọi phần của đề tài. Các quyết định thiết kế, mọi lần dùng tập kiểm tra và mọi kết luận đều do cả hai cùng duyệt. Mã nguồn được lưu từ một tài khoản chung, nên lịch sử git không phản ánh việc phân công này.
+Hai thành viên chia công việc theo nhóm lĩnh vực, khối lượng tương đương. Phạm Hoàng Phát phụ trách dữ liệu, phương pháp (tinh chỉnh biên học được và sinh mô tả có ràng buộc) và đánh giá; Thân Trọng Tính phụ trách mô hình, kho sự kiện, truy hồi và ứng dụng. Cả hai đều đọc, chạy lại và trình bày được mọi phần của đề tài. Các quyết định thiết kế, mọi lần dùng tập kiểm tra và mọi kết luận đều do cả hai cùng duyệt; báo cáo, slide và tài liệu tái lập do cả hai cùng viết. Mã nguồn được lưu từ một tài khoản chung, nên lịch sử git không phản ánh việc phân công này.
 
-@@CAP:tbl:division|Phân công công việc@@
+@@CAP:tbl:division|Phân công công việc theo nhóm lĩnh vực@@
 
-@@COLWIDTHS:9,41,25,25@@
+@@COLWIDTHS:50,50@@
 
-| TT | Mảng công việc | Phụ trách chính | Kiểm chéo |
-|---:|---|---|---|
-| 1 | Dữ liệu: kiểm tệp nén, kiểm kê, tìm bản trùng, chia tập | Phạm Hoàng Phát | Thân Trọng Tính |
-| 2 | Mô hình phân loại DataSEC và Câu hỏi nghiên cứu 1 | Thân Trọng Tính | Phạm Hoàng Phát |
-| 3 | Mô hình SED, hậu xử lý, cách chọn trên dự đoán ngoài mẫu | Phạm Hoàng Phát | Thân Trọng Tính |
-| 4 | Tinh chỉnh biên học được (LBR) và chỉ số ứng dụng | Thân Trọng Tính | Phạm Hoàng Phát |
-| 5 | Mô tả bám sát sự kiện, bộ đo và Câu hỏi nghiên cứu 2 | Thân Trọng Tính | Phạm Hoàng Phát |
-| 6 | Kho sự kiện, truy hồi, câu trả lời có bằng chứng và Câu hỏi nghiên cứu 3 | Phạm Hoàng Phát | Thân Trọng Tính |
-| 7 | Dịch vụ suy luận và API, giao diện web, Docker Compose | Thân Trọng Tính | Phạm Hoàng Phát |
-| 8 | Tra cứu văn liệu và bối cảnh quy chuẩn | Phạm Hoàng Phát | Thân Trọng Tính |
-| 9 | Báo cáo, slide và tài liệu tái lập | Cả hai | Cả hai |
+| Phạm Hoàng Phát | Thân Trọng Tính |
+|---|---|
+| Dữ liệu: thu thập, tiền xử lý và chuẩn hóa | Mô hình: xây dựng và huấn luyện mô hình phân loại và SED |
+| Dữ liệu: kiểm tra trùng lặp và chia tập | Mô hình: cải thiện các phiên bản SED |
+| Phương pháp: phân tích lỗi và xây dựng LBR | Kho sự kiện: PostgreSQL và pgvector |
+| Phương pháp: sinh mô tả có ràng buộc bằng ngữ pháp GBNF | Truy hồi: hệ thống RAG và chế độ truy hồi bổ sung |
+| Đánh giá: đo mô hình và phân tích kết quả thực nghiệm | Ứng dụng: giao diện và tích hợp hệ thống |
+| Thực nghiệm: Câu hỏi nghiên cứu 1 và 2 | Thực nghiệm: Câu hỏi nghiên cứu 3 |
 
 **Khai báo sử dụng trí tuệ nhân tạo.** Nhóm khai báo việc dùng công cụ trí tuệ nhân tạo tạo sinh như sau.
 
