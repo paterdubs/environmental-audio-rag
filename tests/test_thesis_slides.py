@@ -24,6 +24,7 @@ from scripts.thesis_slides import (  # noqa: E402
     check_sync,
     defense,
     defense_v3,
+    defense_v4,
     figures,
     glossary,
     mid,
@@ -170,6 +171,39 @@ def test_defense_v3_deck_keeps_middle_style(tmp_path: Path):
     assert 30 <= defense_v3.TOTAL <= 35
     _assert_clean_deck(path, defense_v3.TOTAL + len(defense_v3.APPENDIX))
     assert check_style.problems(path, defense_v3.TEXT_SLIDES) == []
+
+
+@pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),
+                    reason="cần DOCX nguồn và hình sinh sẵn")
+def test_defense_v4_short_deck_matches_its_script(tmp_path: Path):
+    path = tmp_path / "slide_bao_ve_hoi_dong_v4.pptx"
+    build_defense_slides.build(path, "v4")
+
+    assert defense_v4.TOTAL == 16
+    _assert_clean_deck(path, defense_v4.TOTAL + len(defense_v4.APPENDIX))
+    assert check_style.problems(path, defense_v4.TEXT_SLIDES) == []
+    assert check_sync.problems(path, defense_v4.SCRIPT, main=defense_v4.TOTAL,
+                               glossary_rules=False) == []
+    slides = list(Presentation(str(path)).slides)
+    first = slides[0].notes_slide.notes_text_frame.text
+    assert "25 phút" not in first and "**" not in first
+    # Phụ lục giữ ghi chú của v3, không lấy từ kịch bản v4.
+    assert slides[defense_v4.TOTAL].notes_slide.notes_text_frame.text.strip()
+
+
+@pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),
+                    reason="cần DOCX nguồn và hình sinh sẵn")
+def test_sync_main_limit_reports_number_missing_from_short_script(tmp_path: Path):
+    path = tmp_path / "slide_bao_ve_hoi_dong_v4.pptx"
+    build_defense_slides.build(path, "v4")
+    script = tmp_path / "script.md"
+    text = defense_v4.SCRIPT.read_text(encoding="utf-8")
+    script.write_text(text.replace("+0,0990", "gần như vậy"), encoding="utf-8")
+
+    found = check_sync.problems(path, script, reference=check_numbers.corpus(),
+                                main=defense_v4.TOTAL, glossary_rules=False)
+
+    assert found == ["slide 10: số 0,0990 không có trong lời đọc"]
 
 
 def test_style_words_skip_symbols():

@@ -11,6 +11,13 @@ Năm luật, đọc từ tệp .pptx đã dựng và tệp kịch bản .md:
    cả phần hỏi đáp không vào ghi chú) có trong bản gọn, theo luật của `check_numbers`.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_tien_do_gvhd_v4.pptx
+
+Bộ hội đồng v4 chỉ có kịch bản cho các slide chính và không dùng cặp thuật ngữ Việt–Anh: `--main N`
+giới hạn luật 1–2 ở slide 1..N, `--no-glossary` bỏ luật 3, 4 và bảng thuật ngữ của luật 5.
+
+    .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync \
+        report/slide_bao_ve_hoi_dong_v4.pptx \
+        --script report/slide/kich_ban_bao_ve_hoi_dong_v4.md --main 16 --no-glossary
 """
 
 from __future__ import annotations
@@ -117,19 +124,23 @@ def unsourced_script_numbers(script: str, reference: str) -> list[str]:
     return sorted(set(found))
 
 
-def problems(pptx: Path, script_path: Path = SCRIPT, reference: str | None = None) -> list[str]:
+def problems(pptx: Path, script_path: Path = SCRIPT, reference: str | None = None, *,
+             main: int | None = None, glossary_rules: bool = True) -> list[str]:
+    """`main`: chỉ đối chiếu slide 1..main (phụ lục không có lời đọc); mặc định mọi slide."""
     script = script_path.read_text(encoding="utf-8")
     sections = script_sections(script_path)
-    count = len(Presentation(str(pptx)).slides)
+    count = main or len(Presentation(str(pptx)).slides)
     found: list[str] = []
     if sorted(sections) != list(range(1, count + 1)):
         found.append(f"kịch bản có mục {sorted(sections)}, bộ slide có {count} slide")
-    shown = slide_texts(pptx)
+    shown = {index: text for index, text in slide_texts(pptx).items() if index <= count}
     found += missing_numbers(shown, sections)
-    found += unpaired_terms(shown)
-    found += banned_words([*((f"slide {i}", t) for i, t in shown.items()), ("kịch bản", script)])
-    if glossary.markdown_table() not in script:
-        found.append("kịch bản: bảng thuật ngữ khác glossary.markdown_table()")
+    if glossary_rules:
+        found += unpaired_terms(shown)
+        found += banned_words([*((f"slide {i}", t) for i, t in shown.items()),
+                               ("kịch bản", script)])
+        if glossary.markdown_table() not in script:
+            found.append("kịch bản: bảng thuật ngữ khác glossary.markdown_table()")
     found += unsourced_script_numbers(script, check_numbers.corpus() if reference is None
                                       else reference)
     return found
@@ -139,8 +150,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pptx", type=Path)
     parser.add_argument("--script", type=Path, default=SCRIPT)
+    parser.add_argument("--main", type=int, help="chỉ đối chiếu slide 1..N (bỏ phụ lục)")
+    parser.add_argument("--no-glossary", action="store_true",
+                        help="bỏ luật cặp thuật ngữ, chữ viết tắt cấm và bảng thuật ngữ")
     args = parser.parse_args()
-    found = problems(args.pptx, args.script)
+    found = problems(args.pptx, args.script, main=args.main,
+                     glossary_rules=not args.no_glossary)
     print(f"{args.pptx.name} ↔ {args.script.name}: {len(found)} lệch")
     for line in found:
         print("  " + line)

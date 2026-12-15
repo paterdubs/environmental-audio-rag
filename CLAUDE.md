@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 15/12/2026 — Bộ slide hội đồng v4 rút gọn (15–20 phút).** Người dùng chỉ có 15–20 phút trình bày, duyệt bản rút gọn chỉ giữ trọng điểm. `scripts.build_defense_slides --style v4` → `report/slide_bao_ve_hoi_dong_v4.{pptx,pdf}`: 16 slide chính gọi lại nguyên các hàm slide v3 (hình, số không đổi; slide chế độ bổ sung đổi tiêu đề thành slide Câu hỏi 3) và 9 slide phụ lục giữ ghi chú v3. Ghi chú 16 slide chính đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v4.md` (Phát 1–8, Tính 9–16; 2.369 tiếng, khoảng 15 phút). `check_sync` có thêm `--main N --no-glossary` cho bộ này. Kịch bản v4 sửa câu sai có trong ghi chú v3 ("LBR chính và ứng dụng cùng bộ học, khác ngưỡng"; đúng theo ADR-0045 §11 là bộ chấm lại của LBR ứng dụng học nhãn giao nhau). Bộ v3 giữ nguyên làm dự phòng khi hội đồng hỏi phần đã bỏ. Không train, không mở test, không số mới.
+
 **Cập nhật 09/12/2026 — Bản hoàn thiện `v1.0`.** Chạy lại demo sau đợt dọn: `demo_check.ps1` đạt, kịch bản API 5 câu chạy được, `npm run e2e` 14/14 (lượt đầu 13/14 do câu trả lời đầu chậm sau khởi động, chạy lại đạt). README viết lại cho bản hoàn thiện (kết quả chính, kiến trúc, cài đặt, demo, tái lập, dữ liệu, nhóm). Tag `v1.0` đã push. Không train, không mở test.
 
 **Cập nhật 08/12/2026 (tối) — Dọn repo trước buổi bảo vệ.** Người dùng duyệt: bản nộp là bản gọn v2, slide hội đồng là bộ v3, chỉ xóa nhẹ, giữ mọi thứ cần cho hệ thống và buổi bảo vệ. Đã gỡ: bản giữa kỳ (PDF, `report/src/`, slide, script dựng slide giữa kỳ; giữ `report/REPORT.docx` vì test tóm tắt đọc nó), bản chính cũ (`Khoa_luan_environmental_audio_rag.{docx,pdf}`, `final_src`, `research_figures`), các bộ slide và kịch bản cũ (GVHD v1–v4, hội đồng v1, slide_bao_ve), bản nháp `docs/thesis/ch1–ch4`, tệp phối hợp Codex (`AGENT_SYNC`, `HANDOFF_CODEX`, `CONTEXT`), phần lớn `reports/` và `research_notes/` (giữ bộ "Đánh giá khóa luận audio RAG"), worktree và nhánh phụ, tệp nén `.rar` trong `ml/runs`. **Giữ bản gọn (docx, pdf, `gon_src`)** vì 8 số trên slide hội đồng v3 chỉ có ở bản gọn, không có ở v2. `build_midterm_report` và `check_midterm_docx` nay mặc định bản v2. Khôi phục: tag `truoc-don-dep` (`git checkout truoc-don-dep -- <đường dẫn>`). Không train, không mở test, không đổi `ml/runs`, dữ liệu, model.
@@ -831,6 +833,8 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_tien_do_gvhd_v4.pptx
 .venv/Scripts/python.exe -m scripts.thesis_slides.script_docx    # kịch bản v4 → DOCX (rồi update_docx_fields.ps1)
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v3.pptx
+.venv/Scripts/python.exe -m scripts.build_defense_slides --style v4   # hội đồng rút gọn, ghi chú từ kich_ban_bao_ve_hoi_dong_v4.md
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v4.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v4.md --main 16 --no-glossary
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
 powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx -Pdf report/slide_bao_ve_hoi_dong_v3.pdf
 ```
@@ -877,6 +881,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-15 — Bộ slide hội đồng v4 rút gọn
+
+Người dùng chỉ có 15–20 phút, yêu cầu tóm tắt bộ v3 (35 slide, ghi chú khoảng 6.000 tiếng ≈ 35 phút) rồi làm bản mới chỉ giữ trọng tâm; phương án 20 slide bị yêu cầu rút thêm, duyệt bản 16 slide. Tái dùng hàm slide v3 nên không có số mới; `check_sync`, `check_numbers`, `check_style` đều 0 lỗi. Thử ngược `check_sync`: xóa một số khỏi lời đọc thì bị báo thiếu, sửa 0,4641 thành 0,4642 thì bị báo số không có trong bản gọn. Xem 16 slide trên PDF xuất bằng PowerPoint: không tràn chữ. Khi đọc lại ghi chú v3 để viết lời mới, phát hiện câu sai về LBR ứng dụng (đã sửa ở GVHD v4 ngày 06/12 nhưng còn trong bộ hội đồng v3); kịch bản v4 viết đúng, bộ v3 chưa sửa.
 
 ### 2026-12-09 — Kiểm demo sau dọn repo, README hoàn thiện, tag v1.0
 

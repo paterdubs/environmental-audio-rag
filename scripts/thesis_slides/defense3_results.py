@@ -240,8 +240,12 @@ def rq3(deck: Deck) -> None:
 Nhưng chế độ chỉ ngữ nghĩa không tôn trọng điều kiện: chỉ 0,271 đến 0,493 kết quả của nó thỏa bộ lọc, so với 1,000 của kết hợp. Câu trả lời không bao giờ khẳng định thiếu bằng chứng. Điểm đáng chú ý nhất: LBR chính tăng F1 khoảng 1,6 lần mà truy hồi gần như không đổi. Truy hồi phụ thuộc vào việc sự kiện nào được phát hiện, không vào độ khớp biên.""")
 
 
-def backfill(deck: Deck) -> None:
-    slide = mid.page(deck, 4, "Vì sao: bộ lọc loại nửa số cặp liên quan; chế độ bổ sung bù lại")
+BACKFILL_TITLE = "Vì sao: bộ lọc loại nửa số cặp liên quan; chế độ bổ sung bù lại"
+
+
+def backfill(deck: Deck, heading: str = BACKFILL_TITLE) -> None:
+    """`heading` đổi được cho bộ rút gọn v4, nơi slide này đứng một mình cho Câu hỏi 3."""
+    slide = mid.page(deck, 4, heading)
     mid.fig(slide, GON / "c09_retrieval_failures.png", L, 1.42, 6.08, 3.3,
             "Hình 6.14 · 705 cặp liên quan, chế độ kết hợp")
     mid.fig(slide, GON / "c10_backfill_paired.png", 6.75, 1.42, 6.08, 3.3,

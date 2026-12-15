@@ -4,7 +4,9 @@
 `report/Khoa_luan_environmental_audio_rag_ban_gon.docx` và được
 `scripts.thesis_slides.check_numbers` đối chiếu. `--style v1` dựng lại bản nhiều chữ cũ
 (`report/slide_bao_ve_hoi_dong.pptx`); không ghi đè `report/slide_bao_ve.pptx` cũ hơn nữa.
-Kịch bản lời nói in ra `report/slide/`.
+Kịch bản lời nói in ra `report/slide/`. `--style v4` dựng bản rút gọn 16 slide cho buổi 15–20 phút;
+ghi chú của nó đọc từ kịch bản viết tay `report/slide/kich_ban_bao_ve_hoi_dong_v4.md`, nên lệnh này
+không ghi đè kịch bản đó.
 
     .venv/Scripts/python.exe -m scripts.build_defense_slides
     powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx `
@@ -18,9 +20,11 @@ from pathlib import Path
 from types import ModuleType
 
 from scripts.midterm_slides import kit
-from scripts.thesis_slides import defense, defense_v3, output, ui
+from scripts.thesis_slides import defense, defense_v3, defense_v4, output, ui
 
-STYLES: dict[str, ModuleType] = {"v1": defense, "v3": defense_v3}
+STYLES: dict[str, ModuleType] = {"v1": defense, "v3": defense_v3, "v4": defense_v4}
+# Bộ có kịch bản viết tay làm nguồn ghi chú: không sinh lại kịch bản từ ghi chú.
+HANDWRITTEN = {"v4"}
 DEFAULT_STYLE = "v3"
 
 
@@ -50,6 +54,9 @@ def main() -> None:
     pptx, script = default_paths(args.style)
     pptx, script = args.output or pptx, args.script or script
     build(pptx, args.style)
+    if args.style in HANDWRITTEN:
+        print(f"Đã ghi {pptx}; ghi chú lấy từ {STYLES[args.style].SCRIPT}")
+        return
     output.write_script(pptx, script, heading="Kịch bản bảo vệ khóa luận trước hội đồng",
                         builder="scripts.build_defense_slides")
     print(f"Đã ghi {pptx} và {script}")
