@@ -65,7 +65,9 @@ def test_diagram_rejects_overflow():
 
 
 @pytest.mark.parametrize(
-    "name", ["pipeline", "dataflow", "lbr", "architecture", "uploadflow", "queryflow", "erd"]
+    "name",
+    ["pipeline", "dataflow", "lbr", "lbrnested", "captionflow", "ragflow", "architecture",
+     "uploadflow", "queryflow", "erd"],
 )
 def test_every_report_diagram_builds_and_renders(name):
     pytest.importorskip("yaml")

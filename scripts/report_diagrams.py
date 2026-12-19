@@ -1,4 +1,4 @@
-"""Bảy sơ đồ khối của bản báo cáo tinh gọn, vẽ bằng shape Word (sửa được trong Word).
+"""Mười sơ đồ khối của bản báo cáo tinh gọn, vẽ bằng shape Word (sửa được trong Word).
 
 Nội dung giống các hình PNG của `build_system_figures` và `build_midterm_figures`, và đọc cùng
 nguồn: manifest của hệ đang phục vụ, giới hạn tải lên trong `services/common/audio.py`, tệp kiểm
@@ -198,6 +198,151 @@ def lbr(legend: bool = False) -> Diagram:
                    "Hai bộ học của LBR và cách học chéo lồng nhau")
 
 
+def lbrnested(legend: bool = False) -> Diagram:
+    """Học chéo lồng nhau của LBR: vòng ngoài giữ phần k, vòng trong chỉ dùng 4 phần học."""
+    from ml.postprocessing.lbr_crossfit import T_GRID
+
+    fold_w, fold_h, fold_gap = 2.9, 1.5, 0.25
+    centres = [i * (fold_w + fold_gap) + fold_w / 2 for i in range(5)]
+    left = 4 * fold_w + 3 * fold_gap  # bốn phần học chiếm phần trái, cột phải dành cho phần k
+    col_x = WIDTH - fold_w
+    w, h = 3.9, 2.0
+    xs = [0.0, (left - w) / 2, left - w]
+    y1, y2 = 2.4, 5.0
+    y3 = y2 + h + 0.6
+    folds = [Box(i * (fold_w + fold_gap), 0, fold_w, fold_h, (f"Phần {i + 1}", "dùng để học"))
+             for i in range(4)]
+    bracket = 1.75
+    items = (
+        *folds,
+        Box(col_x, 0, fold_w, fold_h, ("Phần k", "giữ lại, chưa", "thấy nhãn"),
+            fill="store", level=3),
+        *(Line(((c, fold_h), (c, bracket)), arrow=False) for c in centres[:4]),
+        Line(((centres[0], bracket), (centres[3], bracket)), arrow=False),
+        Line(((xs[0] + w / 2, bracket), (xs[0] + w / 2, y1))),
+        _label(xs[0] + w / 2 + 0.15, bracket + 0.1, 9.0,
+               "vòng trong: chỉ dùng nhãn của 4 phần học", align="left", italic=True),
+        Box(xs[0], y1, w, h, ("Bước 1", "phần j nhận độ dời", "từ bộ tinh chỉnh học",
+                              "trên 3 phần kia")),
+        Box(xs[1], y1, w, h, ("Bước 2", "dời biên, gán nhãn", "đúng hoặc sai; điểm",
+                              "chấm lại vòng trong")),
+        Box(xs[2], y1, w, h, ("Bước 3", "chọn ngưỡng t", "trên 4 phần,",
+                              f"lưới {len(T_GRID)} giá trị"), level=3),
+        Box(xs[2], y2, w, h, ("Bước 4", "học lại hai bộ học", "trên cả 4 phần"),
+            fill="model", level=4),
+        Box(xs[0], y2, xs[2] - 0.4, h, (
+            "Mô hình của ứng dụng: học theo",
+            "đúng quy trình này trên cả 5 phần,",
+            "lưu kèm mã băm SHA-256."), fill="none", title=False, border=False, italic=True,
+            size=9),
+        Box(col_x, y2, fold_w, h, ("Áp lên", "phần k với", "ngưỡng t"), fill="model", level=4),
+        Box(0, y3, WIDTH, 1.1, ("Lặp lại cho k = 1, …, 5: dự đoán ngoài mẫu của LBR",
+                                "trên mọi bản ghi, so được với hệ cơ sở"),
+            fill="store", title=False, level=3),
+        Line(((xs[0] + w, y1 + h / 2), (xs[1], y1 + h / 2))),
+        Line(((xs[1] + w, y1 + h / 2), (xs[2], y1 + h / 2))),
+        Line(((xs[2] + w / 2, y1 + h), (xs[2] + w / 2, y2))),
+        Line(((xs[2] + w, y2 + h / 2), (col_x, y2 + h / 2))),
+        Line(((centres[4], fold_h), (centres[4], y2))),
+        Line(((centres[4], y2 + h), (centres[4], y3))),
+    )
+    return _finish("lbrnested", y3 + 1.1, items, legend,
+                   "Học chéo lồng nhau của LBR với 5 phần dữ liệu")
+
+
+# ---------------------------------------------------------------- chức năng sinh mô tả
+def captionflow(legend: bool = False) -> Diagram:
+    """Năm bước sinh mô tả trong ứng dụng và nhánh thí nghiệm của Câu hỏi nghiên cứu 2."""
+    import yaml
+
+    config = yaml.safe_load((ROOT / "ml/configs/serving_caption.yaml").read_text(
+        encoding="utf-8"))
+    hedge = f"{config['hedge_threshold']:.4f}".replace(".", ",")
+    llm = served_facts().llm
+    w, h = 4.6, 2.0
+    x0, x1, x2 = _grid(3, w)
+    y1 = h + 0.6
+    y_note = y1 + h + 0.5
+    y2 = y_note + 0.55
+    sw = (WIDTH - 3 * 0.3) / 4
+    rq2 = [
+        (("Theo mẫu", "câu cố định"), "plain"),
+        (("Tự do", llm, "không ràng buộc"), "model"),
+        (("Ràng buộc", llm, "giới hạn bằng ngữ pháp"), "model"),
+        (("Ràng buộc + phủ", "bắt buộc nhắc sự kiện", "đầu của mỗi lớp"), "model"),
+    ]
+    items = (
+        Box(x0, 0, w, h, ("Dòng thời gian", "sự kiện sau LBR:", "lớp, bắt đầu,",
+                          "kết thúc, điểm"), fill="store", level=1),
+        Box(x1, 0, w, h, ("2.1 Chuẩn hóa", "kiểm lớp và 0 ≤ s < e ≤ D,", "điểm trong [0, 1];",
+                          "sắp xếp, đánh số")),
+        Box(x2, 0, w, h, ("2.2 Mô tả theo mẫu", "mỗi lớp một mệnh đề,", "từ điển Việt và Anh,",
+                          f"rào đón khi điểm < {hedge}"), level=3),
+        Box(x2, y1, w, h, ("2.3 Kiểm G1–G3", "có từ cấm thì dừng;", "mỗi mệnh đề giữ",
+                           "mã sự kiện bằng chứng"), level=3),
+        Box(x1, y1, w, h, ("2.4 Tài liệu truy hồi", "hai mô tả, tóm tắt", "từng sự kiện,",
+                           "dòng tổng")),
+        Box(x0, y1, w, h, ("2.5 Nhúng và lưu", "BGE-M3, 1024 chiều;", "ghi 5 bảng trong",
+                           "một giao dịch"), fill="store", level=3),
+        Line(((x0 + w, h / 2), (x1, h / 2))),
+        Line(((x1 + w, h / 2), (x2, h / 2))),
+        Line(((x2 + w / 2, h), (x2 + w / 2, y1))),
+        Line(((x2, y1 + h / 2), (x1 + w, y1 + h / 2))),
+        Line(((x1, y1 + h / 2), (x0 + w, y1 + h / 2))),
+        _label(0, y_note, WIDTH, "Nhánh thí nghiệm của Câu hỏi nghiên cứu 2 (không chạy trong "
+               "ứng dụng): cùng dòng thời gian, bốn cách sinh", size=8.5, align="left",
+               italic=True),
+        *(Box(i * (sw + 0.3), y2, sw, 1.6, lines, fill=fill, level=1)
+          for i, (lines, fill) in enumerate(rq2)),
+    )
+    return _finish("captionflow", y2 + 1.6, items, legend,
+                   "Các bước của chức năng sinh mô tả")
+
+
+# ---------------------------------------------------------------- chức năng truy vấn (RAG)
+def ragflow(legend: bool = False) -> Diagram:
+    """Tám bước hỏi đáp, nhóm theo ba khâu R, A, G của RAG; G là mẫu câu, không có mô hình."""
+    llm = served_facts().llm
+    w, h = 4.6, 2.0
+    x0, x1, x2 = _grid(3, w)
+    gap = 0.6
+    y1, y2 = h + gap, 2 * (h + gap)
+    y_note = y2 + h + 0.35
+    items = (
+        Box(x0, 0, w, h, ("3.1 Câu hỏi", "tiếng Việt hoặc Anh,", "ví dụ: tiếng người",
+                          "trước tiếng xe?"), level=1),
+        Box(x1, 0, w, h, ("3.2 Hiểu câu hỏi", f"{llm} sinh JSON", "theo lược đồ:",
+                          "21 lớp, 4 điều kiện"), fill="model", level=2),
+        Box(x2, 0, w, h, ("3.3 Bộ lọc F", "lớp, thời lượng,", "điều kiện thời gian;",
+                          "thẻ sửa được"), level=2),
+        Box(x2, y1, w, h, ("3.4 R: nhúng câu hỏi", "BGE-M3, 1024 chiều,", "cùng không gian",
+                           "với tài liệu")),
+        Box(x1, y1, w, h, ("3.5 R: truy vấn kho", "SQL: WHERE thỏa F,", "ORDER BY cosin;",
+                           "PostgreSQL, pgvector"), fill="store", level=3),
+        Box(x0, y1, w, h, ("3.6 R: 10 kết quả", "thỏa F trước, rồi", "lấp bằng kết quả",
+                           "gần nghĩa"), fill="store", level=3),
+        Box(x0, y2, w, h, ("3.7 A: ghép bằng chứng", "kiểm lại F; lấy",
+                           "sự kiện làm F đúng"), level=3),
+        Box(x1, y2, w, h, ("3.8 G: câu trả lời", "mẫu câu cố định,", "tối đa 3 bản ghi,",
+                           "không mô hình ngôn ngữ"), level=3),
+        Box(x2, y2, w, h, ("Câu trả lời", "kèm bằng chứng: mã", "bản ghi, khoảng",
+                           "thời gian để nghe lại"), fill="store", level=1),
+        Line(((x0 + w, h / 2), (x1, h / 2))),
+        Line(((x1 + w, h / 2), (x2, h / 2))),
+        Line(((x2 + w / 2, h), (x2 + w / 2, y1))),
+        Line(((x2, y1 + h / 2), (x1 + w, y1 + h / 2))),
+        Line(((x1, y1 + h / 2), (x0 + w, y1 + h / 2))),
+        Line(((x0 + w / 2, y1 + h), (x0 + w / 2, y2))),
+        Line(((x0 + w, y2 + h / 2), (x1, y2 + h / 2))),
+        Line(((x1 + w, y2 + h / 2), (x2, y2 + h / 2))),
+        _label(0, y_note, WIDTH, "R: truy hồi (3.4 đến 3.6). A: ghép bằng chứng (3.7). "
+               "G: sinh câu trả lời (3.8). Mô hình ngôn ngữ chỉ có ở 3.2.", size=8.5,
+               align="left", italic=True),
+    )
+    return _finish("ragflow", y_note + 0.5, items, legend,
+                   "Chức năng truy vấn theo ba khâu của RAG")
+
+
 # ---------------------------------------------------------------- kiến trúc
 def architecture(legend: bool = False) -> Diagram:
     facts = served_facts()
@@ -386,6 +531,9 @@ BUILDERS: dict[str, Callable[..., Diagram]] = {
     "pipeline": pipeline,
     "dataflow": dataflow,
     "lbr": lbr,
+    "lbrnested": lbrnested,
+    "captionflow": captionflow,
+    "ragflow": ragflow,
     "architecture": architecture,
     "uploadflow": uploadflow,
     "queryflow": queryflow,
@@ -393,7 +541,8 @@ BUILDERS: dict[str, Callable[..., Diagram]] = {
 }
 
 
-LEGEND_DIAGRAMS = frozenset({"pipeline", "dataflow", "lbr", "architecture"})
+LEGEND_DIAGRAMS = frozenset({"pipeline", "dataflow", "lbr", "lbrnested", "captionflow",
+                             "ragflow", "architecture"})
 
 
 @cache

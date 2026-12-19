@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 20/12/2026 — Báo cáo version 2 theo góp ý của thầy (`report/KHOA_LUAN_v2.{docx,pdf}`, 131 trang).** Thầy chỉ ra bốn chỗ thiếu; người dùng duyệt kế hoạch và yêu cầu làm trên bản sao. Nguồn mới `report/gon3_src/` (sao từ `gon2_src`; `KHOA_LUAN.docx` cũ giữ nguyên). (1) RAG: mục 2.6 có công thức RAG, bảng so với RAG gốc; mục 4.7 tách khâu R (bước 3.4–3.6), A (3.7), G (3.8, mẫu câu tất định, không dùng mô hình ngôn ngữ theo yêu cầu người dùng); mô hình ngôn ngữ chỉ ở bước hiểu câu hỏi. (2) Chương 4 viết lại theo ba chức năng, mục 4.6 sinh mô tả và 4.7 truy vấn chi tiết ngang mục phát hiện (bước, công thức, ví dụ). (3) Mục 4.5 "Tinh chỉnh biên và chấm lại hộp sự kiện (LBR)": động cơ, đặc trưng 147 chiều, đích, mô hình, học chéo lồng nhau, ba cấu hình, ví dụ S-0446 (`scripts.build_lbr_example`). (4) Sơ đồ tổng quan mở rộng từ hình cũ, giữ phong cách: N1–N7, 1.1–1.10, 2.1–2.5, 3.1–3.8, LBR viền đậm (`scripts.build_system_overview_v2` → `report/gon3_figures/o01v2_*`; đánh số Hình 1.2). Thêm mục 4.3 "Vì sao chọn Frame-MobileNet" (hai vòng chọn trên tập phát triển, ghi rõ không chứng minh hơn mọi mô hình). Ba sơ đồ khối mới `lbrnested`, `captionflow`, `ragflow`. Không train, không mở test, không số mới.
+
 **Cập nhật 15/12/2026 (đêm) — Slide v5 có phần đóng góp.** Theo ý thầy (tách rõ cái của nhóm, cái phát triển thêm, cái dùng lại; đặt cạnh văn liệu), bộ v5 thêm phần 8 "Đóng góp và kết luận", nay 26 slide: 8.1 sơ đồ bốn mức đóng góp theo năm khâu hệ thống (`report/slide_figures/y09_contribution_map.png`, `figures_v5.contribution_map_figure`), 8.2 so với công trình gần nhất (Ebbers 2024, Schmid 2026, ECHO, TAC, Weck & Serra, Wijngaard, LA-RAG, Fredianelli; cách tả theo Chương 2 bản gọn), 8.3 đóng góp chính (LBR là phần nhóm đề xuất; ba điều nhóm tìm ra: 11 đoạn trùng, 789 sự kiện bị bỏ, độ phủ), 8.4 kết luận (chuyển từ 7.6). Slide cũ có nhãn mức đóng góp sau tên phần (`plain.LEVELS`, tham số `tags` của `plain.page`). Nội dung phần 8 ở `defense5_end`. Bìa và slide cảm ơn giữ giảng viên thứ hai người dùng tự thêm vào pptx (`defense5_end.ADVISORS`). Slide 8.2 được 105 tiếng (`WORD_OVERRIDES`, `check_style.limits_for`). Kịch bản thêm slide 22–24, khoảng 23 phút. Không số mới: check_sync, check_numbers, check_style 0 lỗi.
 
 **Cập nhật 15/12/2026 (khuya, tiếp) — Nền và khung cho slide v5.** Người dùng thấy nền trắng quá trống, muốn có nền và hình khối. Slide nội dung nay có nền xám xanh nhạt `EEF2F7`, nội dung đặt trong một khung trắng bo góc có bóng mờ, góc phải trên có họa tiết lấy từ bìa IUH (tam giác xanh đậm, dải xanh, vạch vàng chéo; slide cảm ơn dùng bản màu đảo). Chỉ đổi `plain.page` (`panel`, `corner`); nội dung, số, kịch bản không đổi.
@@ -835,6 +837,12 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.set_docx_image_widths <docx> --width <ảnh>=<cm>
 .venv/Scripts/python.exe -m scripts.check_report_acronyms --source report/gon2_src
 
+# ==== Báo cáo version 2 (report/gon3_src → report/KHOA_LUAN_v2.{docx,pdf}) ====
+.venv/Scripts/python.exe -m scripts.build_system_overview_v2     # sơ đồ tổng quan mở rộng o01v2 (cần Node + Playwright)
+.venv/Scripts/python.exe -m scripts.build_lbr_example            # ví dụ LBR n10 (S-0446, dev OOF)
+.venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon3_src --output report/KHOA_LUAN_v2.docx --bibliography report/gon_src/bibliography.bib
+.venv/Scripts/python.exe -m scripts.check_midterm_docx --docx report/KHOA_LUAN_v2.docx --source report/gon3_src
+
 # ==== Slide (mặc định bộ v3; --style v2 / v1 dựng lại bộ cũ) ====
 .venv/Scripts/python.exe -m scripts.thesis_slides.schematics      # hình minh họa x07–x09
 .venv/Scripts/python.exe -m scripts.build_progress_slides          # GVHD v3 (--style v2)
@@ -894,6 +902,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-20 — Báo cáo version 2 theo góp ý của thầy
+
+Người dùng duyệt kế hoạch bốn điểm cùng bổ sung: tên 4.5 tiếng Việt kèm (LBR), sơ đồ mở rộng từ hình cũ, khâu G không thêm mô hình ngôn ngữ, giải thích vì sao chọn Frame-MobileNet. Mọi mô tả đối chiếu mã (mẫu câu trả lời và ngôn ngữ ở `answer.py`, lời nhắc bộ hiểu câu hỏi, từ cấm tiếng Việt, ngưỡng rào đón trong `serving_caption.yaml`) và tệp đo (vòng chọn `s13_ranking_annotated`, `oof_selection_20261009/20261014`, `oof_selection_20261109_LBR`). Phần Frame-MobileNet viết đúng mức: đứng đầu theo luật ghi trước ở cả hai vòng, nhưng chênh vòng 1 (+0,0029) nhỏ hơn độ lệch chuẩn và BEATs đóng băng có micro kiểm tra cao hơn. Tự bắt khi xem PDF: bảng 4.1 bị đẩy sang trang sau để lại nửa trang trắng, bảng hệ thống bị xích vào hình chuỗi phép tính (dùng `@@SPLITTABLE@@`, dời hình); công thức đặc trưng ngắt dòng xấu (tách đôi). Bộ kiểm viết tắt bắt MP3, TF256, BGE-M3, JSON chưa định nghĩa. Gate: ruff sạch, pytest 1385 pass, `check_midterm_docx` 30/30, claim 0 lỗi, viết tắt 0.
 
 ### 2026-12-15 (đêm) — Phần đóng góp trong slide v5
 

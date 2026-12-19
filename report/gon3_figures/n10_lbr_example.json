@@ -1,0 +1,28 @@
+{
+  "recording": "S-0446",
+  "class_id": "workshop",
+  "source_run": "sed_oof_B0_h5_20261008T130849Z",
+  "lbr_events": "sed_lbr_oofevents_sed_lbr_B0_20261109T172809Z_f1_20261110T062901Z",
+  "box": {
+    "onset_s": 1.64,
+    "offset_s": 20.6,
+    "score": 0.9614812077299466
+  },
+  "reference": {
+    "onset_s": 2.56,
+    "offset_s": 20.39
+  },
+  "lbr": {
+    "onset_s": 2.4474648556736587,
+    "offset_s": 20.43474477335547,
+    "score": 0.8733345832534514
+  },
+  "error_before_s": {
+    "onset": -0.9200000000000002,
+    "offset": 0.21000000000000085
+  },
+  "error_after_s": {
+    "onset": -0.11253514432634137,
+    "offset": 0.044744773355468226
+  }
+}
