@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 20/12/2026 (tiếp) — Báo cáo version 3 rút gọn (`report/KHOA_LUAN_v3.{docx,pdf}`, 110 trang).** Người dùng thấy v2 nhiều chữ, khó đọc, thuật ngữ khó; muốn 100–110 trang và tên hình/bảng ngắn hơn trong hai danh mục. Nguồn mới `report/gon4_src/` (sao từ `gon3_src`; v2 giữ nguyên). Thân bài Chương 1–7 từ 27.442 xuống 21.616 từ; câu ngắn, bớt thuật ngữ, viết đầy đủ viết tắt ở lần đầu. Mọi chú thích hình/bảng rút còn vài từ (ví dụ "Kết quả chính", "Tổng quan hệ thống"); hai danh mục tự sinh lại. Bỏ 5 hình (Chương 6: hiệu RQ1 theo seed, các hiệu chính, trần độ phân giải; Chương 5: luồng hỏi đáp trùng sơ đồ ba khâu RAG, ảnh chip) và 2 bảng (công nghệ trùng Hình 5.1, F1 theo lớp hệ cơ sở trùng hình F1 theo lớp); số vẫn có trong lời văn. Giữ nguyên mục 4.3, 4.5, 4.7, hình chuỗi phép tính và hình dòng thời gian. Không số mới (so với `gon3_src`), không train, không mở test.
+
 **Cập nhật 20/12/2026 — Báo cáo version 2 theo góp ý của thầy (`report/KHOA_LUAN_v2.{docx,pdf}`, 131 trang).** Thầy chỉ ra bốn chỗ thiếu; người dùng duyệt kế hoạch và yêu cầu làm trên bản sao. Nguồn mới `report/gon3_src/` (sao từ `gon2_src`; `KHOA_LUAN.docx` cũ giữ nguyên). (1) RAG: mục 2.6 có công thức RAG, bảng so với RAG gốc; mục 4.7 tách khâu R (bước 3.4–3.6), A (3.7), G (3.8, mẫu câu tất định, không dùng mô hình ngôn ngữ theo yêu cầu người dùng); mô hình ngôn ngữ chỉ ở bước hiểu câu hỏi. (2) Chương 4 viết lại theo ba chức năng, mục 4.6 sinh mô tả và 4.7 truy vấn chi tiết ngang mục phát hiện (bước, công thức, ví dụ). (3) Mục 4.5 "Tinh chỉnh biên và chấm lại hộp sự kiện (LBR)": động cơ, đặc trưng 147 chiều, đích, mô hình, học chéo lồng nhau, ba cấu hình, ví dụ S-0446 (`scripts.build_lbr_example`). (4) Sơ đồ tổng quan mở rộng từ hình cũ, giữ phong cách: N1–N7, 1.1–1.10, 2.1–2.5, 3.1–3.8, LBR viền đậm (`scripts.build_system_overview_v2` → `report/gon3_figures/o01v2_*`; đánh số Hình 1.2). Thêm mục 4.3 "Vì sao chọn Frame-MobileNet" (hai vòng chọn trên tập phát triển, ghi rõ không chứng minh hơn mọi mô hình). Ba sơ đồ khối mới `lbrnested`, `captionflow`, `ragflow`. Không train, không mở test, không số mới.
 
 **Cập nhật 15/12/2026 (đêm) — Slide v5 có phần đóng góp.** Theo ý thầy (tách rõ cái của nhóm, cái phát triển thêm, cái dùng lại; đặt cạnh văn liệu), bộ v5 thêm phần 8 "Đóng góp và kết luận", nay 26 slide: 8.1 sơ đồ bốn mức đóng góp theo năm khâu hệ thống (`report/slide_figures/y09_contribution_map.png`, `figures_v5.contribution_map_figure`), 8.2 so với công trình gần nhất (Ebbers 2024, Schmid 2026, ECHO, TAC, Weck & Serra, Wijngaard, LA-RAG, Fredianelli; cách tả theo Chương 2 bản gọn), 8.3 đóng góp chính (LBR là phần nhóm đề xuất; ba điều nhóm tìm ra: 11 đoạn trùng, 789 sự kiện bị bỏ, độ phủ), 8.4 kết luận (chuyển từ 7.6). Slide cũ có nhãn mức đóng góp sau tên phần (`plain.LEVELS`, tham số `tags` của `plain.page`). Nội dung phần 8 ở `defense5_end`. Bìa và slide cảm ơn giữ giảng viên thứ hai người dùng tự thêm vào pptx (`defense5_end.ADVISORS`). Slide 8.2 được 105 tiếng (`WORD_OVERRIDES`, `check_style.limits_for`). Kịch bản thêm slide 22–24, khoảng 23 phút. Không số mới: check_sync, check_numbers, check_style 0 lỗi.
@@ -843,6 +845,13 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon3_src --output report/KHOA_LUAN_v2.docx --bibliography report/gon_src/bibliography.bib
 .venv/Scripts/python.exe -m scripts.check_midterm_docx --docx report/KHOA_LUAN_v2.docx --source report/gon3_src
 
+# ==== Báo cáo version 3 rút gọn (report/gon4_src → report/KHOA_LUAN_v3.{docx,pdf}) ====
+.venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon4_src --output report/KHOA_LUAN_v3.docx --bibliography report/gon_src/bibliography.bib
+.venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon3_figures/o01v2_system_overview.png=15.5 --width report/gon_figures/o02_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
+powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
+.venv/Scripts/python.exe -m scripts.check_midterm_docx --docx report/KHOA_LUAN_v3.docx --source report/gon4_src
+.venv/Scripts/python.exe -m scripts.check_report_acronyms --source report/gon4_src
+
 # ==== Slide (mặc định bộ v3; --style v2 / v1 dựng lại bộ cũ) ====
 .venv/Scripts/python.exe -m scripts.thesis_slides.schematics      # hình minh họa x07–x09
 .venv/Scripts/python.exe -m scripts.build_progress_slides          # GVHD v3 (--style v2)
@@ -902,6 +911,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-20 (tiếp) — Báo cáo version 3 rút gọn
+
+Người dùng: v2 quá nhiều chữ, khó hiểu; muốn 100–110 trang và tên hình/bảng ngắn. Rút từng chương, dựng lại và đo trang sau mỗi lượt: 131 → 127 → 120 → 112 → 111 → 110. Khi số trang chững lại thì nguyên nhân là hình lớn bị đẩy sang trang sau, hoặc chương kết thúc chỉ còn vài dòng ở trang mới. Tự bắt: định nghĩa phép kiểm Welch suýt bị cắt khỏi Chương 2 trong khi bảng nối chỉ số ở Chương 4 còn trích nó; PSDS chưa được viết đầy đủ ở lần đầu trong Chương 1 (bộ kiểm viết tắt bắt được); phụ lục ghi cứng "Hình 6.4", đã đổi thành tham chiếu tự động; lệnh bash dài bị từ chối nên phải ghi script ra tệp rồi chạy. Bộ so số nháp chỉ thấy "5.7", là số mục chứ không phải số liệu; các tham chiếu "mục X.Y" kiểm bằng tay. Kết quả kiểm: `check_midterm_docx` 30/30, viết tắt 0 lỗi, claim 0 lỗi, ruff sạch, pytest 1385 pass.
 
 ### 2026-12-20 — Báo cáo version 2 theo góp ý của thầy
 
