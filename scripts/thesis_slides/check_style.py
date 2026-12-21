@@ -145,13 +145,17 @@ def known_text_slides() -> frozenset[str]:
 
 def limits_for(path: Path) -> Limits:
     """Giới hạn theo bộ: bộ GVHD v4 có tên tiếng Anh kèm theo nên được nới (`progress_v4`); bộ
-    hội đồng v5, v6 nới riêng slide so sánh với văn liệu (`WORD_OVERRIDES` của từng bộ)."""
+    hội đồng v5, v6 nới riêng slide so sánh với văn liệu (`WORD_OVERRIDES` của từng bộ); v7, v8 nới
+    các bảng phụ lục chép từ báo cáo."""
     if "hoi_dong_v5" in path.name:
         from scripts.thesis_slides import defense_v5
         return Limits(slide_overrides=defense_v5.WORD_OVERRIDES)
     if "hoi_dong_v7" in path.name:
         from scripts.thesis_slides import defense_v7
         return Limits(slide_overrides=defense_v7.WORD_OVERRIDES)
+    if "hoi_dong_v8" in path.name:
+        from scripts.thesis_slides import defense_v7, v8_content
+        return Limits(slide_overrides=defense_v7.WORD_OVERRIDES + v8_content.TABLE_WORD_LIMITS)
     if "hoi_dong_v6" in path.name:
         from scripts.thesis_slides import defense_v6
         return Limits(slide_overrides=defense_v6.WORD_OVERRIDES)
