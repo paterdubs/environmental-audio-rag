@@ -1,7 +1,8 @@
-"""Bộ hội đồng v6, phần 3 (slide 6–9): điểm mới LBR, kể theo đúng quá trình nhóm làm.
+"""Bộ hội đồng v6, phần 3 (slide 6–11): điểm mới LBR, kể theo đúng quá trình nhóm làm.
 
-Bốn bước: đổi mô hình không vượt hệ cơ sở (3.1), phân rã lỗi tìm ra chỗ hỏng ở biên hộp (3.2),
-LBR sửa biên và chấm lại hộp sau mô hình (3.3), và kết quả ngoài mẫu là bước ngoặt (3.4). Hai biểu
+Đổi mô hình không vượt hệ cơ sở (3.1), phân rã lỗi tìm ra chỗ hỏng ở biên hộp (3.2), bốn bước của
+LBR trên một bản ghi thật (3.3), hai ví dụ sửa biên và chấm lại (3.4, 3.5; hình `figures_v6_lbr`
+trên dự đoán ngoài mẫu của hệ cơ sở), và kết quả ngoài mẫu là bước ngoặt (3.6). Hai biểu
 đồ 3.1 và 3.4 là cùng một hình c02 của bản gọn tách làm hai lần, cùng trục x (`figures_v6`), để
 thấy LBR nằm hẳn bên phải mọi hướng đổi mô hình. Số chép từ bản v3 (`report/KHOA_LUAN_v3.docx`,
 mục 4.5 và 6.2); lời đọc ở kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v6.md`.
@@ -15,6 +16,9 @@ from scripts.thesis_slides.plain import GREEN, MUTED, NAVY, RED, Num, Word
 
 SLIDE_FIG = ui.SLIDE_FIG
 SECTION = 3
+# Hai bản ghi chọn để minh họa (LBR tăng nhiều sự kiện khớp), không phải bản ghi đại diện.
+EXAMPLE_S0156 = "Bản ghi S-0156 (chuông), dự đoán ngoài mẫu; ví dụ chọn để minh họa"
+EXAMPLE_S0443 = "Bản ghi S-0443 (xưởng), dự đoán ngoài mẫu; ví dụ chọn để minh họa"
 
 
 def models(deck: Deck) -> None:
@@ -37,19 +41,31 @@ def diagnosis(deck: Deck) -> None:
     ], caption="Sự kiện bị hệ cơ sở bỏ sót, dự đoán ngoài mẫu", max_fig_h=3.1)
 
 
-def mechanism(deck: Deck) -> None:
-    slide = plain.page(deck, SECTION, "3.3 LBR: sửa biên và chấm lại hộp",
+def steps(deck: Deck) -> None:
+    slide = plain.page(deck, SECTION, "3.3 LBR: bốn bước trên một bản ghi",
                        "Học sau mô hình, không huấn luyện lại SED", tags=("propose",))
-    plain.figure_side(slide, SLIDE_FIG / "y07_lbr_mechanism.png", [
-        Word("**Bộ tinh chỉnh:** dời biên đầu, biên cuối", 19),
-        Word("**Bộ chấm lại:** giữ hay bỏ từng hộp", 19),
-        Word("**Học trên** dự đoán ngoài mẫu của hệ cơ sở", 19),
-        Word("Ebbers 2024: luật cố định · Schmid 2026: học trong mô hình", 16, MUTED),
-    ], fig_w=7.0, caption="Minh họa dựng tay", gap=0.45)
+    plain.figure_row(slide, SLIDE_FIG / "y11_lbr_steps.png", caption=EXAMPLE_S0156,
+                     max_fig_h=4.4)
+
+
+def refine(deck: Deck) -> None:
+    slide = plain.page(deck, SECTION, "3.4 Ví dụ: sửa biên",
+                       "Hộp của hệ cơ sở mở sớm; bộ tinh chỉnh dời biên vào trong dung sai",
+                       tags=("propose",))
+    plain.figure_row(slide, SLIDE_FIG / "y12_lbr_refine.png", caption=EXAMPLE_S0443,
+                     max_fig_h=4.4)
+
+
+def rescore(deck: Deck) -> None:
+    slide = plain.page(deck, SECTION, "3.5 Ví dụ: chấm lại hộp",
+                       "Hộp hệ cơ sở bỏ vì điểm dưới ngưỡng; bộ chấm lại giữ lại",
+                       tags=("propose",))
+    plain.figure_row(slide, SLIDE_FIG / "y13_lbr_rescore.png", caption=EXAMPLE_S0156,
+                     max_fig_h=4.4)
 
 
 def turning_point(deck: Deck) -> None:
-    slide = plain.page(deck, SECTION, "3.4 Bước ngoặt: kết quả ngoài mẫu",
+    slide = plain.page(deck, SECTION, "3.6 Bước ngoặt: kết quả ngoài mẫu",
                        "Chỉ LBR có khoảng tin cậy nằm hẳn bên phải 0", tags=("propose",))
     plain.figure_side(slide, SLIDE_FIG / "z14b_oof_lbr.png", [
         Num("0,2342 → 0,3332", "F1 ngoài mẫu: hệ cơ sở → LBR chính", GREEN, 30),
@@ -58,7 +74,7 @@ def turning_point(deck: Deck) -> None:
     ], fig_w=7.5, gap=0.5)
 
 
-SLIDES = [models, diagnosis, mechanism, turning_point]
+SLIDES = [models, diagnosis, steps, refine, rescore, turning_point]
 TEXT_SLIDES: frozenset[str] = frozenset()
 
 __all__ = ["SLIDES", "TEXT_SLIDES"]

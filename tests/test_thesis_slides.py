@@ -247,7 +247,9 @@ def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
 V6_FIGURES = sorted({
     *V5_FIGURES,
     *[ui.SLIDE_FIG / f"{name}.png" for name in (
-        "y10_flow", "z14a_oof_models", "z14b_oof_lbr", "z15_fn_breakdown")],
+        "y10_flow", "y11_lbr_steps", "y12_lbr_refine", "y13_lbr_rescore", "y15_cover_bg",
+        "y16_agenda", "y17_problem", "z14a_oof_models", "z14b_oof_lbr", "z15_fn_breakdown",
+        "z16_per_class", "z17_questions", "z18_conclusion")],
     ui.ROOT / "report" / "gon3_figures" / "n10_lbr_example.png",
 })
 
@@ -259,7 +261,7 @@ def test_defense_v6_council_deck_matches_its_script(tmp_path: Path):
     build_defense_slides.build(path, "v6")
     reference = check_numbers.corpus([defense_v6.REFERENCE])
 
-    assert defense_v6.TOTAL == 16
+    assert defense_v6.TOTAL == 19
     assert len(defense_v6.APPENDIX) == 10
     pres = Presentation(str(path))
     slides = list(pres.slides)
@@ -273,17 +275,19 @@ def test_defense_v6_council_deck_matches_its_script(tmp_path: Path):
     assert check_style.problems(path, defense_v6.TEXT_SLIDES, check_style.limits_for(path)) == []
     assert check_sync.problems(path, defense_v6.SCRIPT, reference, main=defense_v6.TOTAL,
                                glossary_rules=False) == []
-    # 10–15 phút trình bày: lời đọc 16 slide chính không quá 2.400 tiếng (khoảng 14 phút).
+    # 10–15 phút trình bày: lời đọc 19 slide chính không quá 2.600 tiếng (khoảng 15 phút).
     spoken = sum(len(s.notes_slide.notes_text_frame.text.split())
                  for s in slides[:defense_v6.TOTAL])
-    assert spoken <= 2400
+    assert spoken <= 2600
     titles = {n: _title(s) for n, s in enumerate(slides, start=1)}
     limits = dict(defense_v6.WORD_OVERRIDES)
     counts = dict(check_style.word_counts(path))
     assert all(counts[n] <= limits.get(titles[n], 80) for n in range(2, defense_v6.TOTAL))
     # Năm phần theo mạch người dùng duyệt; slide tìm ra chỗ hỏng và LBR mang nhãn đóng góp.
     assert "NHÓM TÌM RA" in _kicker(slides, "3.2 Tìm ra chỗ hỏng: biên hộp")
-    assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "3.3 LBR: sửa biên và chấm lại hộp")
+    assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "3.3 LBR: bốn bước trên một bản ghi")
+    # Theo yêu cầu dùng hình ví dụ thay cho chữ: mọi slide chính trừ cảm ơn đều có hình.
+    assert defense_v6.TEXT_SLIDES.isdisjoint(titles[n] for n in range(1, defense_v6.TOTAL))
     appendix_kicker = next(sh.text_frame.text for sh in slides[defense_v6.TOTAL].shapes
                            if sh.has_text_frame and sh.text_frame.text.startswith("PHỤ LỤC "))
     assert "DÀNH CHO HỎI ĐÁP" in appendix_kicker
@@ -437,3 +441,31 @@ def test_script_docx_shades_study_note_with_its_list(tmp_path: Path):
     assert fill(paragraphs["Để hiểu slide này"]) == script_docx.STUDY_FILL
     assert fill(paragraphs["Mức trần 0,4641"]) == script_docx.STUDY_FILL
     assert fill(paragraphs["Lời đọc 0,2965."]) is None
+
+
+def test_v6_example_match_uses_event_collars_one_to_one():
+    from scripts.thesis_slides import figures_v6_lbr
+
+    reference = [(10.0, 20.0), (30.0, 32.0)]
+    # Biên đầu lệch 0,15 s: khớp; lệch 0,3 s: không. Biên cuối: max(0,2 s; 20% độ dài sự kiện).
+    assert figures_v6_lbr._match(reference, [(10.15, 21.9)]) == [True]
+    assert figures_v6_lbr._match(reference, [(10.3, 20.0)]) == [False]
+    # Một sự kiện chỉ khớp với một hộp: hộp thứ hai trùng chỗ thì tính là lệch.
+    assert figures_v6_lbr._match(reference, [(10.0, 20.0), (10.05, 20.0)]) == [True, False]
+    # Sự kiện 2 s: dung sai biên cuối 0,4 s, nên lệch 0,3 s khớp, lệch 0,5 s thì không.
+    assert figures_v6_lbr._match(reference, [(30.1, 32.3)]) == [True]
+    assert figures_v6_lbr._match(reference, [(30.1, 32.5), (55.0, 56.0)]) == [False, False]
+
+
+def test_v6_per_class_f1_treats_class_without_predictions_as_zero():
+    from scripts.thesis_slides import figures_v6_results
+
+    evaluation = {"event_based_f1_per_class": {
+        "cats": {"f_measure": float("nan"), "recall": 0.0},
+        "birds": {"f_measure": 0.25, "recall": 0.3},
+    }}
+    assert figures_v6_results._f1(evaluation, "cats") == 0.0
+    assert figures_v6_results._f1(evaluation, "birds") == 0.25
+    evaluation["event_based_f1_per_class"]["cats"]["recall"] = 0.1
+    with pytest.raises(AssertionError):
+        figures_v6_results._f1(evaluation, "cats")

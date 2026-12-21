@@ -1,15 +1,17 @@
 # Kịch bản bảo vệ khóa luận trước hội đồng (bộ slide v6)
 
-Dùng cùng `report/slide_bao_ve_hoi_dong_v6.pptx`: 16 slide chính (bìa, nội dung, 13 slide của năm phần, cảm ơn) và 10 slide phụ lục. Năm phần: giới thiệu bài toán, luồng bài toán, điểm mới LBR, kết quả và độ đo, kết luận. Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v6`), không sửa ghi chú trong PowerPoint. Bản Word để cầm đọc: `scripts.thesis_slides.script_docx --source report/slide/kich_ban_bao_ve_hoi_dong_v6.md`.
+Dùng cùng `report/slide_bao_ve_hoi_dong_v6.pptx`: 19 slide chính (bìa, nội dung, 16 slide của năm phần, cảm ơn) và 10 slide phụ lục. Năm phần: giới thiệu bài toán, luồng bài toán, điểm mới LBR, kết quả và độ đo, kết luận. Tệp này là nguồn của ghi chú người nói trong PowerPoint: sửa lời ở đây rồi dựng lại slide (`scripts.build_defense_slides --style v6`), không sửa ghi chú trong PowerPoint. Bản Word để cầm đọc: `scripts.thesis_slides.script_docx --source report/slide/kich_ban_bao_ve_hoi_dong_v6.md`.
 
 **Cách dùng**
 
 - Chữ thường: đọc thành tiếng, giọng nói chuyện với hội đồng, không cần thuộc từng chữ. Dòng *Chỉ vào* (in nghiêng): lúc đó đưa chuột tới đâu, không đọc.
-- Thời lượng: khoảng 12–13 phút nếu đọc đủ. GVHD và giảng viên phản biện đã nghe báo cáo chi tiết, nên phần mở đầu chỉ cần để các thầy cô còn lại nắm được bài toán.
-- Slide có thể bỏ khi thiếu giờ (ghi "có thể bỏ" ở tiêu đề mục): slide 2 (nội dung), slide 5 (ứng dụng), slide 10 (độ đo), slide 14 (sơ đồ đóng góp). Bỏ cả bốn còn khoảng 10 phút. Khi bỏ slide nào, chỉ cần nói một câu nối sang slide sau.
-- Hai người trình bày: Phát đọc slide 1–7 (bài toán, luồng, và chỗ hỏng nhóm tìm ra), Tính đọc slide 8–16 (LBR, kết quả, kết luận). Chỗ đổi người có dấu ⇄.
+- Phần lớn slide là hình ví dụ thay cho chữ: nói theo hình, chỉ vào đúng chỗ đang nói.
+- Thời lượng: khoảng 14–15 phút nếu đọc đủ. GVHD và giảng viên phản biện đã nghe báo cáo chi tiết, nên phần mở đầu chỉ cần để các thầy cô còn lại nắm được bài toán.
+- Slide có thể bỏ khi thiếu giờ (ghi "có thể bỏ" ở tiêu đề mục): slide 2 (nội dung), slide 5 (ứng dụng), slide 10 (ví dụ chấm lại), slide 12 (độ đo), slide 14 (F1 theo lớp), slide 17 (sơ đồ đóng góp). Bỏ cả sáu còn khoảng 10–11 phút. Khi bỏ slide nào, chỉ cần nói một câu nối sang slide sau.
+- Hai người trình bày: Phát đọc slide 1–7 (bài toán, luồng, và chỗ hỏng nhóm tìm ra), Tính đọc slide 8–19 (LBR, kết quả, kết luận). Chỗ đổi người có dấu ⇄.
 - Mọi số hiện trên slide đều có trong lời đọc của slide đó (`check_sync` kiểm). Với câu có số, nói ý trước rồi mới đọc số, đọc chậm.
-- Nhãn màu sau tên phần ở góc trên (nhóm tìm ra, nhóm đề xuất, phát triển thêm, dùng lại) cho biết phần đó thuộc mức đóng góp nào; giải thích ở slide 14.
+- Hai bản ghi ở slide 8–10 (S-0156, S-0443) là ví dụ nhóm em chọn vì LBR sửa được nhiều sự kiện, không phải bản ghi đại diện; nếu hội đồng hỏi thì nói rõ như vậy, kết quả chung nằm ở slide 11 và 13.
+- Nhãn màu sau tên phần ở góc trên (nhóm tìm ra, nhóm đề xuất, phát triển thêm, dùng lại) cho biết phần đó thuộc mức đóng góp nào; giải thích ở slide 17.
 - Phụ lục (sau slide cảm ơn) không trình bày; mở khi hội đồng hỏi. Mỗi slide phụ lục có lời gợi ý trả lời ở cuối tệp này.
 
 ---
@@ -22,23 +24,31 @@ Dạ, nhóm em xin kính chào quý thầy cô trong hội đồng. Nhóm em g�
 
 ## Slide 2 · Nội dung (khoảng 15 giây, Phát, có thể bỏ)
 
-*Chỉ vào: năm phần.*
+*Chỉ vào: năm chặng, từ trái sang phải.*
 
-Bài trình bày gồm năm phần: bài toán, luồng xử lý, điểm mới của nhóm em là LBR, kết quả, và kết luận. Em trình bày phần đầu, bạn Tính trình bày từ phương pháp LBR trở đi ạ.
+Bài trình bày đi qua năm chặng: bài toán, luồng xử lý, điểm mới của nhóm em là LBR, kết quả, và kết luận. Chặng thứ ba tô xanh là phần chính. Em trình bày hai chặng đầu và chỗ hỏng nhóm em tìm ra; bạn Tính trình bày từ LBR trở đi ạ.
 
 ---
 
 ## Slide 3 · 1.1 Bài toán (khoảng 1 phút, Phát)
 
-Thưa quý thầy cô, một máy đo tiếng ồn hiện nay chỉ cho biết nơi đó ồn bao nhiêu. Nó không cho biết tiếng ồn là tiếng gì, bắt đầu lúc nào và kéo dài bao lâu. Đề tài của nhóm em trả lời đúng những câu đó.
+Thưa quý thầy cô, một máy đo tiếng ồn hiện nay chỉ cho biết nơi đó ồn bao nhiêu. Nó không cho biết đó là tiếng gì, bắt đầu lúc nào, kéo dài bao lâu.
 
-*Chỉ vào: hình bản ghi S-0009.*
+*Chỉ vào: sóng âm bên trái.*
 
-Đầu vào là một bản ghi âm dài, ví dụ bản ghi S-0009 này: có tiếng chim suốt bản ghi, tiếng sấm, máy bay, xe chạy qua, và có lúc các âm chồng lên nhau.
+Đầu vào là một bản ghi âm dài, ví dụ bản ghi S-0009 dài khoảng hai phút: có tiếng chim suốt bản ghi, tiếng sấm hoặc pháo, máy bay phản lực, xe chạy qua, và có lúc các âm chồng lên nhau.
 
-*Chỉ vào: ba dòng bên phải.*
+*Chỉ vào: ô 1.*
 
-Từ bản ghi đó, hệ thống cho ra ba thứ. Một là dòng thời gian sự kiện: âm gì, bắt đầu và kết thúc ở giây nào. Hai là câu mô tả, chỉ được viết từ dòng thời gian đó, nên máy kiểm tra được là có nói sai hay không. Ba là trả lời câu hỏi về các bản ghi đã lưu, luôn kèm bằng chứng là bản ghi nào, khoảng giây nào.
+Đầu ra thứ nhất là dòng thời gian sự kiện: mỗi loại âm một làn, mỗi thanh màu cho biết âm đó bắt đầu và kết thúc ở giây nào.
+
+*Chỉ vào: ô 2.*
+
+Thứ hai là câu mô tả. Câu này chỉ được viết từ dòng thời gian, nên máy kiểm tra được là có nói sai hay không.
+
+*Chỉ vào: ô 3.*
+
+Thứ ba là hỏi đáp: hỏi "xe chạy qua lúc nào", hệ thống trả lời khoảng giây nào và bấm vào là nghe lại đúng đoạn đó. Câu mô tả và câu trả lời trên hình là minh họa nhóm em viết từ nhãn gốc.
 
 Hệ thống chỉ nói về nguồn âm. Nói "có tiếng kính vỡ" là được; còn "có đột nhập" thì không, vì dữ liệu không đủ cơ sở cho kết luận đó.
 
@@ -50,7 +60,7 @@ Hệ thống chỉ nói về nguồn âm. Nói "có tiếng kính vỡ" là đư
 
 Hệ thống chạy theo ba bước. Bước một là phát hiện sự kiện, gọi tắt là SED: mô hình nghe bản ghi và cho ra các hộp sự kiện có giây bắt đầu, giây kết thúc. Ô màu xanh lá ngay sau đó là LBR, điểm mới của nhóm em, sẽ trình bày ở phần 3. Kết quả là dòng thời gian sự kiện. Từ dòng thời gian này, bước hai sinh câu mô tả, bước ba trả lời câu hỏi theo kiểu RAG: lọc đúng điều kiện trước, rồi xếp theo nghĩa.
 
-Mỗi bước gắn với một câu hỏi nghiên cứu. Câu hỏi 1: học thêm trên bộ DataSEC có giúp phát hiện tốt hơn không. Câu hỏi 2: ràng buộc câu mô tả vào danh sách sự kiện thì giảm ảo giác được bao nhiêu. Câu hỏi 3: kết hợp lọc điều kiện với tìm theo nghĩa có hơn dùng riêng từng cách không.
+Mỗi bước gắn với một câu hỏi nghiên cứu, ghi cạnh từng bước: học thêm DataSEC có giúp phát hiện không, ràng buộc câu mô tả có giảm ảo giác không, và kết hợp lọc với tìm theo nghĩa có hơn không.
 
 Điều quan trọng là: mô tả và hỏi đáp chỉ dùng những gì bước phát hiện tìm ra. Bước một bỏ sót thì hai bước sau cũng bỏ sót.
 
@@ -104,31 +114,65 @@ Trong số bị bỏ sót, phần lớn là không có hộp cùng lớp nào. N
 
 ---
 
-## Slide 8 · 3.3 LBR: sửa biên và chấm lại hộp (khoảng 1 phút, Tính)
+## Slide 8 · 3.3 LBR: bốn bước trên một bản ghi (khoảng 1 phút 15 giây, Tính)
 
-Dạ, em là Tính. Từ chẩn đoán đó, nhóm em đề xuất LBR, tức tinh chỉnh biên học được.
+Dạ, em là Tính. Từ chẩn đoán đó, nhóm em đề xuất LBR, tức tinh chỉnh biên học được. Em xin đi qua bốn bước trên một đoạn của bản ghi S-0156, tiếng chuông.
 
-*Chỉ vào: hình trên.*
+*Chỉ vào: ô 1.*
 
-LBR gồm hai bộ học nhỏ, là cây tăng cường gradient. Bộ thứ nhất là bộ tinh chỉnh: nó nhìn đường xác suất quanh biên của từng hộp và dời biên đầu, biên cuối về đúng chỗ.
+Bước một: lấy các hộp ứng viên từ bước ghép hộp, kể cả hộp có điểm chỉ từ 0,5, trong khi hệ cơ sở chỉ giữ hộp từ 0,9.
 
-*Chỉ vào: hình dưới.*
+*Chỉ vào: ô 2.*
 
-Bộ thứ hai là bộ chấm lại: nó tính xác suất mỗi hộp là đúng rồi quyết định giữ hay bỏ, nhờ đó lấy lại được các hộp mô hình đã nghe thấy nhưng trước đây bị loại.
+Bước hai: quanh mỗi biên, đọc đường xác suất của mô hình trong cửa sổ bốn giây về mỗi phía, thành 147 đặc trưng.
 
-Cả hai bộ học trên dự đoán ngoài mẫu của hệ cơ sở, theo kiểu học chéo lồng nhau để nhãn không lọt vào bước đo. LBR đứng sau mô hình, nên không phải huấn luyện lại SED.
+*Chỉ vào: ô 3.*
 
-*Chỉ vào: dòng xám.*
+Bước ba: bộ tinh chỉnh, là một mô hình cây tăng cường gradient, dự đoán biên nên dời bao nhiêu, rồi dời biên đầu và biên cuối.
 
-So với nghiên cứu gần nhất: Ebbers và cộng sự năm 2024 đặt biên bằng một luật cố định; Schmid và cộng sự năm 2026 đưa việc học biên vào trong mô hình, nên phải huấn luyện lại. LBR học sau mô hình.
+*Chỉ vào: ô 4.*
+
+Bước bốn: bộ chấm lại tính xác suất mỗi hộp là đúng, rồi quyết định giữ hay bỏ.
+
+Cả hai bộ học trên dự đoán ngoài mẫu của hệ cơ sở, theo kiểu học chéo lồng nhau để nhãn không lọt vào bước đo. Khác Ebbers năm 2024 đặt biên bằng luật cố định, và Schmid năm 2026 học biên trong mô hình, LBR học sau mô hình nên không phải huấn luyện lại SED.
 
 ---
 
-## Slide 9 · 3.4 Bước ngoặt: kết quả ngoài mẫu (khoảng 1 phút, Tính)
+## Slide 9 · 3.4 Ví dụ: sửa biên (khoảng 45 giây, Tính)
+
+*Chỉ vào: ba làn phía trên.*
+
+Ví dụ thứ nhất là bản ghi S-0443, tiếng xưởng, có năm sự kiện. Hệ cơ sở có đủ năm hộp, nhưng chỉ một hộp khớp: các hộp còn lại lệch biên quá dung sai. Sau LBR, cả năm hộp đều khớp.
+
+*Chỉ vào: hai ô phóng to.*
+
+Phóng to biên đầu của hai sự kiện: vạch xanh của hệ cơ sở nằm sớm hơn nhãn, ra ngoài dải dung sai 0,2 giây; vạch xanh lá sau LBR nằm trong dải. Đây đúng là kiểu lỗi mở sớm nhóm em thấy ở phần chẩn đoán.
+
+---
+
+## Slide 10 · 3.5 Ví dụ: chấm lại hộp (khoảng 45 giây, Tính, có thể bỏ)
+
+*Chỉ vào: đường xác suất và làn hộp ứng viên.*
+
+Ví dụ thứ hai là bản ghi S-0156 lúc nãy. Mô hình nghe thấy cả năm tiếng chuông: đường xác suất lên cao ở cả năm chỗ, và chỗ nào cũng có hộp ứng viên.
+
+*Chỉ vào: hộp viền đỏ đứt nét.*
+
+Nhưng hệ cơ sở chỉ giữ hộp có điểm từ 0,9, nên một hộp có điểm sát ngưỡng bị bỏ; trong các hộp còn lại cũng chỉ hai hộp khớp.
+
+*Chỉ vào: làn LBR chính.*
+
+LBR chấm lại nên giữ hộp đó, đồng thời sửa biên các hộp khác: cả năm sự kiện đều khớp. Đây là cùng loại lỗi với 789 sự kiện bị bỏ dù xác suất cao ở phần chẩn đoán.
+
+---
+
+## Slide 11 · 3.6 Bước ngoặt: kết quả ngoài mẫu (khoảng 1 phút, Tính)
+
+Hai ví dụ vừa rồi là chọn để minh họa. Còn đây là kết quả trên toàn bộ dữ liệu ngoài mẫu.
 
 *Chỉ vào: ba dòng xanh lá dưới cùng.*
 
-Đây là cùng biểu đồ lúc nãy, thêm ba cấu hình LBR. Bảy hướng đổi mô hình nằm quanh 0, còn LBR nằm hẳn bên phải. Đây là bước ngoặt của đề tài.
+Cùng biểu đồ ở slide 3.1, thêm ba cấu hình LBR: bảy hướng đổi mô hình nằm quanh 0, còn LBR nằm hẳn bên phải. Đây là bước ngoặt của đề tài.
 
 *Chỉ vào: các số bên phải.*
 
@@ -138,7 +182,7 @@ Nếu biết trước biên đúng và sửa hoàn hảo, mức trần là 0,464
 
 ---
 
-## Slide 10 · 4.1 Độ đo (khoảng 45 giây, Tính, có thể bỏ)
+## Slide 12 · 4.1 Độ đo (khoảng 45 giây, Tính, có thể bỏ)
 
 Sang phần 4, kết quả. Em xin nói nhanh cách đo trước.
 
@@ -152,7 +196,7 @@ Câu mô tả đo bằng tỷ lệ ảo giác và bỏ sót; truy hồi đo bằ
 
 ---
 
-## Slide 11 · 4.2 LBR trên tập kiểm tra (khoảng 1 phút, Tính)
+## Slide 13 · 4.2 LBR trên tập kiểm tra (khoảng 1 phút, Tính)
 
 LBR được chọn hoàn toàn trên dữ liệu ngoài mẫu, khóa lại, rồi mới mở tập kiểm tra một lần.
 
@@ -166,25 +210,41 @@ Hiệu micro so với hệ cơ sở là +0,1159, khoảng tin cậy 95% từ +0,
 
 ---
 
-## Slide 12 · 4.3 Ba câu hỏi nghiên cứu (khoảng 1 phút 15 giây, Tính)
+## Slide 14 · 4.3 F1 theo từng loại âm (khoảng 45 giây, Tính, có thể bỏ)
 
-Còn đây là câu trả lời cho ba câu hỏi nghiên cứu, cả những kết quả không như nhóm em mong đợi.
+*Chỉ vào: hai cột lớp, chấm xám rồi chấm xanh lá.*
 
-*Chỉ vào: câu hỏi 1.*
+Nhìn theo từng loại âm, vẫn trên 139 bản ghi kiểm tra: chấm xám là hệ cơ sở, chấm xanh lá là LBR chính. 16 trên 21 lớp tăng, nên cải thiện không đến từ một vài lớp.
 
-Câu hỏi 1: học thêm trên DataSEC chưa tạo ra khác biệt đo được. Hiệu là −0,0029, khoảng tin cậy chứa 0. Ngược lại, học trước trên AudioSet thì giúp rõ: từ 0,0360 khi học từ đầu lên 0,0621.
+*Chỉ vào: hai chấm đỏ.*
 
-*Chỉ vào: câu hỏi 2.*
+Hai lớp giảm nhẹ là nhạc và máy bay cánh quạt.
 
-Câu hỏi 2: khi viết tự do, mô hình ngôn ngữ hay thêm bối cảnh không có trong bằng chứng, từ 0,259 đến 0,403 số mô tả. Ràng buộc bằng ngữ pháp đưa lỗi này về 0; thêm điều kiện phải phủ mọi lớp thì cũng không còn bỏ sót.
+*Chỉ vào: các lớp ở mức 0.*
 
-*Chỉ vào: câu hỏi 3.*
-
-Câu hỏi 3: ở ba trong bốn kho, kết hợp lọc rồi xếp theo nghĩa lại thấp hơn chỉ tìm theo nghĩa, từ −0,075 đến −0,111 nDCG@10, dù mọi kết quả của nó đều đúng điều kiện. Lý do là bộ lọc loại mất các bản ghi mà bước phát hiện đã bỏ sót sự kiện. Nhóm em thêm chế độ bổ sung, lấp chỗ trống bằng kết quả gần nghĩa, và chế độ này cao hơn chỉ ngữ nghĩa từ +0,041 đến +0,097.
+Ba lớp vẫn bằng 0 ở cả hai hệ: chim, xe nổ máy và xe chạy qua. Đó là chỗ còn phải cải thiện.
 
 ---
 
-## Slide 13 · 4.4 Vì sao: độ phủ sự kiện (khoảng 1 phút, Tính)
+## Slide 15 · 4.4 Ba câu hỏi nghiên cứu (khoảng 1 phút 15 giây, Tính)
+
+Còn đây là câu trả lời cho ba câu hỏi nghiên cứu, cả những kết quả không như nhóm em mong đợi.
+
+*Chỉ vào: biểu đồ trái.*
+
+Câu hỏi 1: học thêm trên DataSEC chưa tạo ra khác biệt đo được: hai cột gần bằng nhau, hiệu là −0,0029, khoảng tin cậy chứa 0. Ngược lại, học trước trên AudioSet thì giúp rõ: từ 0,0360 khi học từ đầu lên 0,0621.
+
+*Chỉ vào: biểu đồ giữa.*
+
+Câu hỏi 2: khi viết tự do, mô hình ngôn ngữ hay thêm bối cảnh không có trong bằng chứng, từ 0,259 đến 0,403 số mô tả. Ràng buộc bằng ngữ pháp đưa lỗi này về 0 ở cả bốn hệ phát hiện.
+
+*Chỉ vào: biểu đồ phải.*
+
+Câu hỏi 3: ở ba trong bốn kho, kết hợp lọc rồi xếp theo nghĩa lại thấp hơn chỉ tìm theo nghĩa, từ −0,075 đến −0,111 nDCG@10, vì bộ lọc loại mất các bản ghi mà bước phát hiện đã bỏ sót sự kiện. Nhóm em thêm chế độ bổ sung, lấp chỗ trống bằng kết quả gần nghĩa; chế độ này cao nhất ở cả bốn kho, hơn chỉ ngữ nghĩa từ +0,041 đến +0,097.
+
+---
+
+## Slide 16 · 4.5 Vì sao: độ phủ sự kiện (khoảng 1 phút, Tính)
 
 Từ ba câu hỏi, nhóm em rút ra một nhận xét chung.
 
@@ -202,7 +262,7 @@ Lý do là mô tả và bộ lọc chỉ làm việc trên những sự kiện �
 
 ---
 
-## Slide 14 · 5.1 Dùng lại, phát triển thêm và đề xuất (khoảng 45 giây, Tính, có thể bỏ)
+## Slide 17 · 5.1 Dùng lại, phát triển thêm và đề xuất (khoảng 45 giây, Tính, có thể bỏ)
 
 Sang phần kết luận. Nhóm em xin nói rõ đâu là phần của nhóm em.
 
@@ -220,19 +280,19 @@ Hàng thứ hai là phần phát triển thêm từ ý đã có, như kiểm tr�
 
 ---
 
-## Slide 15 · 5.2 Kết luận (khoảng 45 giây, Tính)
+## Slide 18 · 5.2 Kết luận (khoảng 45 giây, Tính)
 
-Em xin tóm tắt kết luận.
+*Chỉ vào: hai cặp cột.*
 
-*Chỉ vào: từng dòng.*
+Hai cặp cột này tóm tắt đề tài. Nhờ LBR, F1 theo sự kiện trên tập kiểm tra tăng từ 0,1806 lên 0,2965. Nhưng độ phủ sự kiện gần như không đổi, 0,5351 và 0,5108; vì vậy mô tả và truy hồi chưa tốt lên theo.
 
-Điểm mới của đề tài là LBR: sửa biên sau mô hình, không huấn luyện lại SED, nâng F1 trên tập kiểm tra từ 0,1806 lên 0,2965. Nhận xét chung là độ phủ sự kiện quyết định mô tả và truy hồi đúng đến đâu.
+*Chỉ vào: hai dòng xám bên phải.*
 
 Hạn chế: tập kiểm tra còn nhỏ, chỉ 139 bản ghi, và hệ thống chưa được thử với bản ghi thu tại Việt Nam. Hướng phát triển là thu bản ghi tại Việt Nam để thử thực tế, và thử LBR trên bộ dữ liệu khác.
 
 ---
 
-## Slide 16 · Cảm ơn (khoảng 15 giây, Tính)
+## Slide 19 · Cảm ơn (khoảng 15 giây, Tính)
 
 Tóm lại trong một câu: LBR sửa đúng chỗ hỏng ở biên hộp; còn mô tả và câu trả lời đúng đến đâu là do độ phủ sự kiện, tức bước phát hiện tìm ra được bao nhiêu sự kiện. Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin cảm ơn quý thầy cô đã lắng nghe, và rất mong nhận được câu hỏi và góp ý của quý thầy cô ạ.
 

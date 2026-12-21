@@ -1,14 +1,15 @@
-"""Bộ bảo vệ bản v6: 16 slide cho buổi 10–15 phút, năm phần, cùng kiểu đơn giản của bộ v5.
+"""Bộ bảo vệ bản v6: 19 slide chính cho buổi 10–15 phút, năm phần, cùng kiểu đơn giản của bộ v5.
 
 Mạch theo người dùng (21/12): giới thiệu bài toán cho mọi thầy cô cùng hiểu, luồng bài toán, điểm
 mới LBR (bước ngoặt nhóm tìm ra), kết quả và độ đo, kết luận. GVHD và giảng viên phản biện đã nghe
 báo cáo chi tiết, nên phần lý thuyết, dữ liệu và biểu đồ từng câu hỏi chuyển xuống mười slide phụ
-lục (`defense6_appendix`), mở khi hội đồng hỏi. Bộ v5 giữ nguyên làm dự phòng.
+lục (`defense6_appendix`), mở khi hội đồng hỏi. Mọi slide chính (trừ cảm ơn) có hình ví dụ thay cho
+chữ, theo yêu cầu người dùng 21/12. Bộ v5 giữ nguyên làm dự phòng.
 
 Ghi chú người nói không viết trong mã: `apply_notes` đọc từng mục "## Slide N" (slide chính) và
 "## Phụ lục N" (phụ lục) của kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v6.md`. Số trên slide
 đối chiếu với bản nộp v3 (`report/KHOA_LUAN_v3.docx`):
-`check_sync --main 16 --no-glossary --source report/KHOA_LUAN_v3.docx`.
+`check_sync --main 19 --no-glossary --source report/KHOA_LUAN_v3.docx`.
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ SECTIONS = {
 SLIDES = [*defense6_intro.SLIDES, *defense6_lbr.SLIDES, *defense6_results.SLIDES]
 TOTAL = len(SLIDES)
 APPENDIX = defense6_appendix.APPENDIX
-# Slide không có hình, có chủ ý (nội dung, ba câu hỏi, kết luận, hai slide chữ ở phụ lục).
+# Slide không có hình, có chủ ý: chỉ còn hai slide chữ ở phụ lục.
 TEXT_SLIDES = (defense6_intro.TEXT_SLIDES | defense6_lbr.TEXT_SLIDES
                | defense6_results.TEXT_SLIDES | defense6_appendix.TEXT_SLIDES)
 WORD_OVERRIDES = defense6_appendix.WORD_OVERRIDES
