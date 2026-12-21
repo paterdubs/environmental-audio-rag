@@ -20,6 +20,10 @@ CHART_W, CHART_H = 7.4, 4.6
 def journey(deck: Deck) -> None:
     slide = plain.page(deck, 5, "5.1 Quá trình cải thiện qua các phiên bản",
                        "Mỗi phiên bản sửa một nguyên nhân đã đo được, không dò tham số mù")
+    journey_body(slide)
+
+
+def journey_body(slide) -> None:
     plain.figure_side(slide, GON / "r04_sed_journey.png", [
         Word("**v1 → v2:** giữ độ phân giải thời gian"),
         Word("**Hệ mốc:** Frame-MobileNet"),
@@ -65,6 +69,10 @@ def captioning(deck: Deck) -> None:
 def metrics(deck: Deck) -> None:
     slide = plain.page(deck, 6, "6. Độ đo",
                        "Đúng vị trí và tìm thấy là hai chuyện khác nhau, nên đo cả hai")
+    metrics_body(slide)
+
+
+def metrics_body(slide) -> None:
     plain.figure_row(slide, SLIDE_FIG / "x04_metric_concept.png", [
         Word("**F1 theo sự kiện:** lệch đầu ≤ 0,2 s", 18),
         Word("**Độ phủ:** dự đoán phủ ≥ 10% sự kiện", 18),
@@ -76,6 +84,10 @@ def metrics(deck: Deck) -> None:
 def rq1(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.1 Câu hỏi 1: học thêm trên DataSEC",
                        "Chưa có bằng chứng DataSEC giúp; học trước trên AudioSet thì giúp rõ")
+    rq1_body(slide)
+
+
+def rq1_body(slide) -> None:
     plain.figure_side(slide, SLIDE_FIG / "z12_rq1_seeds.png", [
         Num("−0,0029", "C − B, khoảng tin cậy [−0,0254; 0,0199] chứa 0"),
         Num("0,0360 → 0,0621", "A → B: tiền huấn luyện giúp rõ", GREEN, 30),
@@ -86,6 +98,10 @@ def lbr_test(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.2 LBR trên tập kiểm tra",
                        "Cải thiện rõ nhất của đề tài: khoảng tin cậy không chứa 0",
                        tags=("propose",))
+    lbr_test_body(slide)
+
+
+def lbr_test_body(slide) -> None:
     top = plain.CONTENT_TOP + (plain.CONTENT_H - CHART_H) / 2
     mid.bars(slide, LEFT, top, CHART_W, CHART_H, ["Micro", "Macro"], [
         mid.series("Hệ mốc", [0.1643, 0.1206], 4, [NAVY]),
@@ -106,6 +122,10 @@ def rq2(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.3 Câu hỏi 2: mô tả có ràng buộc",
                        "Ràng buộc loại lỗi của bộ sinh; lỗi còn lại đến từ bước phát hiện",
                        tags=("extend",))
+    rq2_body(slide)
+
+
+def rq2_body(slide) -> None:
     plain.figure_side(slide, SLIDE_FIG / "z13_rq2_errors.png", [
         Num("0,259–0,403", "suy diễn bối cảnh khi viết tự do; ràng buộc: 0", RED),
         Num("0,081", "bỏ sót lớn nhất của ràng buộc"),
@@ -117,6 +137,10 @@ def rq3(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.4 Câu hỏi 3: truy hồi kết hợp",
                        "Chế độ bổ sung lấp chỗ trống do bỏ sót, phần gần khớp để riêng",
                        tags=("extend",))
+    rq3_body(slide)
+
+
+def rq3_body(slide) -> None:
     plain.figure_side(slide, SLIDE_FIG / "z10_backfill_paired.png", [
         Num("+0,041…+0,097", "so với chỉ ngữ nghĩa", GREEN, 32),
         Num("349 / 705", "cặp liên quan bị bộ lọc loại", RED),
@@ -128,6 +152,10 @@ def thesis(deck: Deck) -> None:
     slide = plain.page(deck, 7, "7.5 Nhận xét chung: vai trò của độ phủ",
                        "Độ phủ sự kiện, không phải F1, quyết định mô tả và truy hồi",
                        tags=("found",))
+    thesis_body(slide)
+
+
+def thesis_body(slide) -> None:
     plain.figure_row(slide, SLIDE_FIG / "x03_coverage_chain.png", [
         Word("SED bỏ sót  →  mô tả bỏ sót  →  truy hồi bỏ sót", 24, NAVY),
     ], max_fig_h=3.9, gap=0.6)

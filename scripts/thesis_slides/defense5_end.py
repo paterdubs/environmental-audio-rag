@@ -44,6 +44,10 @@ COMPARISON = [
 def contribution_map(deck: Deck) -> None:
     slide = plain.page(deck, SECTION, "8.1 Dùng lại, phát triển thêm và đề xuất",
                        "Mô hình, thư viện là của người khác; phần của nhóm là các ô có màu")
+    contribution_map_body(slide)
+
+
+def contribution_map_body(slide) -> None:
     plain.figure_row(slide, SLIDE_FIG / "y09_contribution_map.png", caption="Sơ đồ dựng tay",
                      max_fig_h=4.3)
 
@@ -54,6 +58,10 @@ def comparison(deck: Deck) -> None:
     Mọi hàng cao bằng nhau (đủ cho hai công trình, mỗi công trình một dòng), chữ căn giữa hàng,
     để nhịp các hàng đều nhau."""
     slide = plain.page(deck, SECTION, COMPARE_TITLE)
+    comparison_body(slide)
+
+
+def comparison_body(slide) -> None:
     head_w, col_gap = 2.25, 0.35
     other_x = LEFT + 0.2 + head_w + col_gap
     other_w = 5.0
@@ -115,16 +123,20 @@ def conclusion(deck: Deck) -> None:
 
 
 def closing(deck: Deck) -> None:
+    closing_slide(deck, "CẢM ƠN THẦY ĐÃ LẮNG NGHE",
+                  "Mô tả và câu trả lời đúng đến đâu là do SED tìm ra bao nhiêu sự kiện.",
+                  "Nhóm em rất mong nhận được câu hỏi và góp ý của thầy.")
+
+
+def closing_slide(deck: Deck, thanks: str, headline: str, invite: str, *,
+                  headline_pt: int = 34) -> None:
     """Slide cảm ơn nền tối: một câu tóm tắt lớn ở giữa, tên nhóm và GVHD phía dưới."""
     slide = deck.dark()
     plain.corner(slide, dark=True)
-    kit.text(slide, 0.9, 1.9, 11.5, 0.45, "CẢM ƠN THẦY ĐÃ LẮNG NGHE", size=18, bold=True,
-             color=mid.YELLOW)
-    kit.text(slide, 0.9, 2.5, 11.5, 1.7, "Mô tả và câu trả lời đúng đến đâu là do SED tìm ra bao "
-             "nhiêu sự kiện.", size=34, bold=True, color=WHITE)
+    kit.text(slide, 0.9, 1.9, 11.5, 0.45, thanks, size=18, bold=True, color=mid.YELLOW)
+    kit.text(slide, 0.9, 2.5, 11.5, 1.7, headline, size=headline_pt, bold=True, color=WHITE)
     kit.box(slide, 0.9, 4.55, 11.5, 0.015, fill="3E5A80", line=None)
-    kit.text(slide, 0.9, 4.75, 11.5, 0.45, "Nhóm em rất mong nhận được câu hỏi và góp ý của thầy.",
-             size=20, color="D6E2F0")
+    kit.text(slide, 0.9, 4.75, 11.5, 0.45, invite, size=20, color="D6E2F0")
     kit.text(slide, 0.9, 6.3, 11.5, 0.4, "Phạm Hoàng Phát · Thân Trọng Tính  —  GVHD: "
              + ", ".join(ADVISORS), size=15, color="A9BCD3")
 

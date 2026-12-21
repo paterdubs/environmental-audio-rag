@@ -104,6 +104,33 @@ def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
     khóa của `LEVELS`, ghi sau tên phần.
     """
     slide = deck.content(section, heading)
+    _dress(slide, f"0{section}", chrome)
+    if chrome:
+        kit.text(slide, LEFT, 0.3, KICKER_W, 0.32, kicker(section, deck.sections[section], tags),
+                 size=KICKER_PT, bold=True, color=BLUE)
+        tracker(slide, section, count=len(deck.sections))
+    if lead:
+        kit.text(slide, LEFT, 1.24, WIDTH - 1.5, 0.42, lead, size=LEAD_PT, color=MUTED)
+    return slide
+
+
+def appendix_page(deck: Deck, heading: str, lead: str | None = None, *,
+                  tags: Sequence[str] = ()):
+    """Slide phụ lục cùng kiểu `page`, nhưng dòng trên cùng ghi "PHỤ LỤC N · DÀNH CHO HỎI ĐÁP"
+    (màu xám) và không có vạch tiến độ; chân trang do `Deck.appendix_slide` ghi."""
+    slide = deck.appendix_slide(heading)
+    _dress(slide, "PL", True)
+    runs = [kit.Run(f"PHỤ LỤC {deck.appendix} · DÀNH CHO HỎI ĐÁP", bold=True, color=MUTED),
+            *_tag_runs(tags)]
+    kit.text(slide, LEFT, 0.3, KICKER_W + 3.0, 0.32, runs, size=KICKER_PT, bold=True,
+             color=MUTED)
+    if lead:
+        kit.text(slide, LEFT, 1.24, WIDTH - 1.5, 0.42, lead, size=LEAD_PT, color=MUTED)
+    return slide
+
+
+def _dress(slide, badge: str, chrome: bool) -> None:
+    """Nền nhạt, tiêu đề cỡ lớn đặt lại chỗ, bỏ ô số phần của khung chung, khung trắng, họa tiết."""
     fill = slide.background.fill
     fill.solid()
     fill.fore_color.rgb = kit.rgb(PAGE_BG)
@@ -114,22 +141,19 @@ def page(deck: Deck, section: int, heading: str, lead: str | None = None, *,
             for paragraph in shape.text_frame.paragraphs:
                 for run in paragraph.runs:
                     run.font.size = Pt(TITLE_PT)
-        elif shape.has_text_frame and shape.text_frame.text == f"0{section}":
+        elif shape.has_text_frame and shape.text_frame.text == badge:
             shape._element.getparent().remove(shape._element)
     panel(slide, 1.78 if chrome else 1.25)
     corner(slide)
-    if chrome:
-        kit.text(slide, LEFT, 0.3, KICKER_W, 0.32, kicker(section, deck.sections[section], tags),
-                 size=KICKER_PT, bold=True, color=BLUE)
-        tracker(slide, section)
-    if lead:
-        kit.text(slide, LEFT, 1.24, WIDTH - 1.5, 0.42, lead, size=LEAD_PT, color=MUTED)
-    return slide
 
 
 def kicker(section: int, name: str, tags: Sequence[str] = ()) -> list[kit.Run]:
     """Dòng tên phần, rồi mỗi nhãn mức đóng góp một ô vuông màu và chữ cùng màu."""
-    runs = [kit.Run(f"PHẦN {section} · {name.upper()}", bold=True, color=BLUE)]
+    return [kit.Run(f"PHẦN {section} · {name.upper()}", bold=True, color=BLUE), *_tag_runs(tags)]
+
+
+def _tag_runs(tags: Sequence[str]) -> list[kit.Run]:
+    runs = []
     for key in tags:
         label, color = LEVELS[key]
         runs.append(kit.Run(f"     ■ {label}", bold=True, color=color))
@@ -171,10 +195,12 @@ def corner(slide, *, dark: bool = False) -> None:
              "Corner yellow")
 
 
-def tracker(slide, section: int, *, w: float = 0.34, h: float = 0.08, gap: float = 0.07) -> None:
-    """Tám vạch ngắn ở góc phải trên: phần đã qua xanh nhạt, phần đang trình bày xanh đậm."""
-    x = TRACK_RIGHT - SECTIONS * w - (SECTIONS - 1) * gap
-    for index in range(1, SECTIONS + 1):
+def tracker(slide, section: int, *, count: int = SECTIONS, w: float = 0.34, h: float = 0.08,
+            gap: float = 0.07) -> None:
+    """Mỗi phần một vạch ngắn ở góc phải trên (bộ v5 tám, bộ v6 năm): phần đã qua xanh nhạt, phần
+    đang trình bày xanh đậm."""
+    x = TRACK_RIGHT - count * w - (count - 1) * gap
+    for index in range(1, count + 1):
         color = NAVY if index == section else TRACK_DONE if index < section else TRACK_TODO
         kit.box(slide, x + (index - 1) * (w + gap), 0.42, w, h, fill=color, line=None)
 
@@ -336,5 +362,6 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
 
 
 __all__ = ["AMBER", "BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "LEVELS", "MUTED", "NAVY", "Num",
-           "RED", "TOP", "WIDTH", "Word", "column", "corner", "figure", "figure_row", "figure_side",
-           "fit", "kicker", "page", "panel", "picture", "row", "text_rows", "tracker", "words"]
+           "RED", "TOP", "WIDTH", "Word", "appendix_page", "column", "corner", "figure",
+           "figure_row", "figure_side", "fit", "kicker", "page", "panel", "picture", "row",
+           "text_rows", "tracker", "words"]

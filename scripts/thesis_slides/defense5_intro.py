@@ -62,7 +62,12 @@ def cover(deck: Deck) -> None:
 
 
 def agenda(deck: Deck) -> None:
-    """Hai cột: số phần lớn, tên phần đậm, các mục con xám; cả lưới căn giữa theo chiều dọc."""
+    agenda_grid(deck, AGENDA, split=4)
+
+
+def agenda_grid(deck: Deck, items: list[tuple[str, str]], *, split: int) -> None:
+    """Hai cột (mục 1..split bên trái): số phần lớn, tên phần đậm, các mục con xám; cả lưới căn
+    giữa theo chiều dọc. Bộ v5 tám phần chia 4 + 4, bộ v6 năm phần chia 3 + 2."""
     slide = plain.page(deck, 1, AGENDA_TITLE, chrome=False)
     col_w, num_w, gap = 5.75, 0.62, 0.42
     text_w = col_w - num_w
@@ -70,7 +75,7 @@ def agenda(deck: Deck) -> None:
     def item_h(sub: str) -> float:
         return 0.5 + plain._lines(sub, text_w, 16) * plain._line_h(16)
 
-    columns = [AGENDA[:4], AGENDA[4:]]
+    columns = [items[:split], items[split:]]
     heights = [sum(item_h(sub) for _, sub in col) + gap * (len(col) - 1) for col in columns]
     top = plain.CONTENT_TOP - 0.35 + (plain.CONTENT_H + 0.35 - max(heights)) / 2
     number = 1
@@ -111,12 +116,20 @@ def questions(deck: Deck) -> None:
 def overview(deck: Deck) -> None:
     slide = plain.page(deck, 2, "2.1 Kiến trúc hệ thống",
                        "Huấn luyện một lần rồi khóa; khi phục vụ có hai luồng: phân tích, hỏi đáp")
+    overview_body(slide)
+
+
+def overview_body(slide) -> None:
     plain.figure_row(slide, GON / "o01_system_overview.png", max_fig_h=5.45)
 
 
 def interface(deck: Deck) -> None:
     slide = plain.page(deck, 2, "2.2 Giao diện ứng dụng",
                        "Chạy trên CPU; mỗi câu trả lời bấm vào là nghe lại được đoạn âm thanh")
+    interface_body(slide)
+
+
+def interface_body(slide) -> None:
     plain.figure_side(slide, SHOTS / "01-overview.png", [
         Num("3,89 s", "phân tích một bản ghi, CPU"),
         Num("0,072", "hệ số thời gian thực"),
@@ -162,6 +175,10 @@ def datasets(deck: Deck) -> None:
     slide = plain.page(deck, 4, "4.1 Hai bộ dữ liệu: DataSEC và DataSED",
                        "Một bộ nhãn yếu để học thêm, một bộ nhãn mạnh để đo kết quả",
                        tags=("reuse",))
+    datasets_body(slide)
+
+
+def datasets_body(slide) -> None:
     plain.figure_side(slide, GON / "r01_data_profile.png", [
         Num("5.048", "đoạn DataSEC · 23,71 giờ · nhãn yếu"),
         Num("717", "bản ghi DataSED · 18,68 giờ · nhãn mạnh"),
@@ -172,6 +189,10 @@ def dedup(deck: Deck) -> None:
     slide = plain.page(deck, 4, "4.2 Kiểm trùng và chia tập",
                        "Kiểm trùng giữa hai bộ dữ liệu trước khi chia tập, để không rò dữ liệu",
                        tags=("extend", "found"))
+    dedup_body(slide)
+
+
+def dedup_body(slide) -> None:
     plain.figure_side(slide, SLIDE_FIG / "y08_duplicate_pair.png", [
         Num("1,000000", "độ giống trên 35 s", RED),
         Num("11", "đoạn DataSEC bị loại"),

@@ -26,6 +26,7 @@ from scripts.thesis_slides import (  # noqa: E402
     defense_v3,
     defense_v4,
     defense_v5,
+    defense_v6,
     figures,
     glossary,
     mid,
@@ -241,6 +242,51 @@ def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
     # Nhãn mức đóng góp: LBR là phần nhóm đề xuất, các slide lý thuyết là phần dùng lại.
     assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "5.3 Phương pháp cải thiện: LBR")
     assert "DÙNG LẠI" in _kicker(slides, "3.2 Học chuyển giao")
+
+
+V6_FIGURES = sorted({
+    *V5_FIGURES,
+    *[ui.SLIDE_FIG / f"{name}.png" for name in (
+        "y10_flow", "z14a_oof_models", "z14b_oof_lbr", "z15_fn_breakdown")],
+    ui.ROOT / "report" / "gon3_figures" / "n10_lbr_example.png",
+})
+
+
+@pytest.mark.skipif(not (defense_v6.REFERENCE.exists() and all(p.exists() for p in V6_FIGURES)),
+                    reason="cần báo cáo v3 và hình sinh sẵn")
+def test_defense_v6_council_deck_matches_its_script(tmp_path: Path):
+    path = tmp_path / "slide_bao_ve_hoi_dong_v6.pptx"
+    build_defense_slides.build(path, "v6")
+    reference = check_numbers.corpus([defense_v6.REFERENCE])
+
+    assert defense_v6.TOTAL == 16
+    assert len(defense_v6.APPENDIX) == 10
+    pres = Presentation(str(path))
+    slides = list(pres.slides)
+    assert len(slides) == defense_v6.TOTAL + len(defense_v6.APPENDIX)
+    for index, slide in enumerate(slides, start=1):
+        joined = _texts(slide)
+        assert "**" not in joined and "`" not in joined, index
+        assert slide.notes_slide.notes_text_frame.text.strip(), index
+    # Số trên slide và trong kịch bản lấy từ bản nộp mới nhất (báo cáo v3), không từ bản gọn.
+    assert check_numbers.missing(path, reference) == []
+    assert check_style.problems(path, defense_v6.TEXT_SLIDES, check_style.limits_for(path)) == []
+    assert check_sync.problems(path, defense_v6.SCRIPT, reference, main=defense_v6.TOTAL,
+                               glossary_rules=False) == []
+    # 10–15 phút trình bày: lời đọc 16 slide chính không quá 2.400 tiếng (khoảng 14 phút).
+    spoken = sum(len(s.notes_slide.notes_text_frame.text.split())
+                 for s in slides[:defense_v6.TOTAL])
+    assert spoken <= 2400
+    titles = {n: _title(s) for n, s in enumerate(slides, start=1)}
+    limits = dict(defense_v6.WORD_OVERRIDES)
+    counts = dict(check_style.word_counts(path))
+    assert all(counts[n] <= limits.get(titles[n], 80) for n in range(2, defense_v6.TOTAL))
+    # Năm phần theo mạch người dùng duyệt; slide tìm ra chỗ hỏng và LBR mang nhãn đóng góp.
+    assert "NHÓM TÌM RA" in _kicker(slides, "3.2 Tìm ra chỗ hỏng: biên hộp")
+    assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "3.3 LBR: sửa biên và chấm lại hộp")
+    appendix_kicker = next(sh.text_frame.text for sh in slides[defense_v6.TOTAL].shapes
+                           if sh.has_text_frame and sh.text_frame.text.startswith("PHỤ LỤC "))
+    assert "DÀNH CHO HỎI ĐÁP" in appendix_kicker
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),

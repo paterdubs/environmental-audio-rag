@@ -5,6 +5,9 @@ lớn hơn 12 (65/97, để không lẫn với ngày tháng). Một số đượ
 xuất hiện trong văn bản DOCX (đoạn và bảng). Số không tìm thấy được in ra; mã thoát 1 nếu có.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_tien_do_gvhd.pptx
+
+`--source` thay nguồn mặc định (bản gọn và bản tóm tắt) bằng DOCX khác, ví dụ bộ v6 đối chiếu với
+bản nộp v3: `--source report/KHOA_LUAN_v3.docx`.
 """
 
 from __future__ import annotations
@@ -46,8 +49,15 @@ def docx_text(path: Path) -> str:
     return "\n".join(parts)
 
 
-def corpus() -> str:
-    return "\n".join(docx_text(path) for path in SOURCES if path.exists())
+def corpus(paths: Iterable[Path] | None = None) -> str:
+    """Văn bản của các DOCX nguồn; mặc định `SOURCES` (bỏ qua tệp chưa có)."""
+    if paths is None:
+        return "\n".join(docx_text(path) for path in SOURCES if path.exists())
+    paths = list(paths)
+    for path in paths:
+        if not path.exists():
+            raise FileNotFoundError(f"Không có DOCX nguồn {path}")
+    return "\n".join(docx_text(path) for path in paths)
 
 
 def slide_texts(path: Path) -> Iterable[tuple[int, str]]:
@@ -128,8 +138,10 @@ def missing(pptx: Path, reference: str) -> list[tuple[int, str, str]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pptx", type=Path, nargs="+")
+    parser.add_argument("--source", type=Path, action="append",
+                        help="DOCX nguồn thay cho mặc định; lặp lại để dùng nhiều tệp")
     args = parser.parse_args()
-    reference = corpus()
+    reference = corpus(args.source)
     failures = 0
     for path in args.pptx:
         rows = missing(path, reference)

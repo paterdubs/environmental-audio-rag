@@ -18,6 +18,9 @@ giới hạn luật 1–2 ở slide 1..N, `--no-glossary` bỏ luật 3, 4 và b
     .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync \
         report/slide_bao_ve_hoi_dong_v4.pptx \
         --script report/slide/kich_ban_bao_ve_hoi_dong_v4.md --main 16 --no-glossary
+
+Bộ hội đồng v6 lấy số từ bản nộp v3, nên luật 5 đối chiếu với DOCX đó: `--source
+report/KHOA_LUAN_v3.docx` (lặp lại để dùng nhiều tệp; mặc định như `check_numbers`).
 """
 
 from __future__ import annotations
@@ -156,8 +159,11 @@ def main() -> None:
     parser.add_argument("--main", type=int, help="chỉ đối chiếu slide 1..N (bỏ phụ lục)")
     parser.add_argument("--no-glossary", action="store_true",
                         help="bỏ luật cặp thuật ngữ, chữ viết tắt cấm và bảng thuật ngữ")
+    parser.add_argument("--source", type=Path, action="append",
+                        help="DOCX nguồn của luật 5 thay cho mặc định của check_numbers")
     args = parser.parse_args()
-    found = problems(args.pptx, args.script, main=args.main,
+    reference = check_numbers.corpus(args.source) if args.source else None
+    found = problems(args.pptx, args.script, reference, main=args.main,
                      glossary_rules=not args.no_glossary)
     print(f"{args.pptx.name} ↔ {args.script.name}: {len(found)} lệch")
     for line in found:

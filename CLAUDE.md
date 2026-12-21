@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 21/12/2026 — Slide hội đồng v6 cho 10–15 phút trình bày (`report/slide_bao_ve_hoi_dong_v6.{pptx,pdf}`).** Người dùng có 10–15 phút trình bày và 10–15 phút hỏi đáp; GVHD và phản biện đã nắm sâu hệ thống. Duyệt mạch năm phần (giới thiệu bài toán, luồng bài toán, điểm mới LBR, kết quả và độ đo, kết luận) và bố cục 16 slide; người dùng tự bỏ slide khi thiếu giờ (kịch bản ghi slide 2, 5, 10, 14 có thể bỏ, còn khoảng 10 phút). Phần 3 kể LBR theo mạch: bảy hướng đổi mô hình không vượt hệ cơ sở → tìm ra chỗ hỏng ở biên hộp (592/3.294 khớp, 789 sự kiện bị bỏ dù xác suất ≥ 0,9) → cơ chế LBR → bước ngoặt ngoài mẫu 0,2342 → 0,3332. 10 slide phụ lục "dành cho hỏi đáp" sau slide cảm ơn (kiến trúc, dữ liệu, kiểm trùng, ví dụ S-0446, cái giá của LBR, quá trình cải thiện, ba câu hỏi, so với văn liệu). Bốn hình mới `report/slide_figures/y10_flow, z14a_oof_models, z14b_oof_lbr, z15_fn_breakdown` (`scripts.thesis_slides.figures_v6`, cùng dữ liệu với c02 và `lbr_diagnosis_20261109`). Nội dung ở `defense6_{intro,lbr,results,appendix}`, ghép ở `defense_v6`; tách thân slide v5 thành hàm `*_body` để dùng lại (bộ v5 dựng lại trùng nội dung). Kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v6.{md,docx,pdf}` (Phát slide 1–7, Tính 8–16, khoảng 13 phút; phụ lục có gợi ý trả lời). Số đối chiếu với bản nộp mới nhất `KHOA_LUAN_v3.docx` (`check_numbers`/`check_sync` có thêm `--source`); vì vậy đổi "29–57%" của v5 (không có trong v3) thành 27% và viết rõ kết hợp thua chỉ ngữ nghĩa ở ba trong bốn kho. Không số mới, không train, không mở test.
+
 **Cập nhật 20/12/2026 (tiếp) — Báo cáo version 3 rút gọn (`report/KHOA_LUAN_v3.{docx,pdf}`, 110 trang).** Người dùng thấy v2 nhiều chữ, khó đọc, thuật ngữ khó; muốn 100–110 trang và tên hình/bảng ngắn hơn trong hai danh mục. Nguồn mới `report/gon4_src/` (sao từ `gon3_src`; v2 giữ nguyên). Thân bài Chương 1–7 từ 27.442 xuống 21.616 từ; câu ngắn, bớt thuật ngữ, viết đầy đủ viết tắt ở lần đầu. Mọi chú thích hình/bảng rút còn vài từ (ví dụ "Kết quả chính", "Tổng quan hệ thống"); hai danh mục tự sinh lại. Bỏ 5 hình (Chương 6: hiệu RQ1 theo seed, các hiệu chính, trần độ phân giải; Chương 5: luồng hỏi đáp trùng sơ đồ ba khâu RAG, ảnh chip) và 2 bảng (công nghệ trùng Hình 5.1, F1 theo lớp hệ cơ sở trùng hình F1 theo lớp); số vẫn có trong lời văn. Giữ nguyên mục 4.3, 4.5, 4.7, hình chuỗi phép tính và hình dòng thời gian. Không số mới (so với `gon3_src`), không train, không mở test.
 
 **Cập nhật 20/12/2026 — Báo cáo version 2 theo góp ý của thầy (`report/KHOA_LUAN_v2.{docx,pdf}`, 131 trang).** Thầy chỉ ra bốn chỗ thiếu; người dùng duyệt kế hoạch và yêu cầu làm trên bản sao. Nguồn mới `report/gon3_src/` (sao từ `gon2_src`; `KHOA_LUAN.docx` cũ giữ nguyên). (1) RAG: mục 2.6 có công thức RAG, bảng so với RAG gốc; mục 4.7 tách khâu R (bước 3.4–3.6), A (3.7), G (3.8, mẫu câu tất định, không dùng mô hình ngôn ngữ theo yêu cầu người dùng); mô hình ngôn ngữ chỉ ở bước hiểu câu hỏi. (2) Chương 4 viết lại theo ba chức năng, mục 4.6 sinh mô tả và 4.7 truy vấn chi tiết ngang mục phát hiện (bước, công thức, ví dụ). (3) Mục 4.5 "Tinh chỉnh biên và chấm lại hộp sự kiện (LBR)": động cơ, đặc trưng 147 chiều, đích, mô hình, học chéo lồng nhau, ba cấu hình, ví dụ S-0446 (`scripts.build_lbr_example`). (4) Sơ đồ tổng quan mở rộng từ hình cũ, giữ phong cách: N1–N7, 1.1–1.10, 2.1–2.5, 3.1–3.8, LBR viền đậm (`scripts.build_system_overview_v2` → `report/gon3_figures/o01v2_*`; đánh số Hình 1.2). Thêm mục 4.3 "Vì sao chọn Frame-MobileNet" (hai vòng chọn trên tập phát triển, ghi rõ không chứng minh hơn mọi mô hình). Ba sơ đồ khối mới `lbrnested`, `captionflow`, `ragflow`. Không train, không mở test, không số mới.
@@ -865,6 +867,10 @@ powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.thesis_slides.figures_v5        # hình nền trắng y01–y09 của bộ v5
 .venv/Scripts/python.exe -m scripts.build_defense_slides --style v5   # hội đồng 26 slide kiểu đơn giản, ghi chú từ kich_ban_bao_ve_hoi_dong_v5.md
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v5.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v5.md --main 26 --no-glossary
+.venv/Scripts/python.exe -m scripts.thesis_slides.figures_v6        # hình y10, z14a, z14b, z15 của bộ v6
+.venv/Scripts/python.exe -m scripts.build_defense_slides --style v6   # hội đồng 16 slide + 10 phụ lục, ghi chú từ kich_ban_bao_ve_hoi_dong_v6.md
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v6.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v6.md --main 16 --no-glossary --source report/KHOA_LUAN_v3.docx
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v6.pptx --source report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
 powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx -Pdf report/slide_bao_ve_hoi_dong_v3.pdf
 ```
@@ -911,6 +917,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-21 — Slide hội đồng v6 (16 slide + 10 phụ lục)
+
+Người dùng chạy /plan; bản 16 slide bị chê hơi dài, bản 11 slide được đề xuất, rồi người dùng quay lại bố cục 16 slide vì sẽ tự bỏ slide khi thiếu giờ. Tách thân slide v5 thành hàm dùng lại; dựng lại v5 và so từng mục trong tệp nén: chỉ khác dấu thời gian trong bảng tính nhúng của biểu đồ. Bộ kiểm số với báo cáo v3 bắt "29–57%" (có ở bản gọn, không có ở v3) nên đổi sang 27%; đọc lại mục RQ3 của v3 thì thấy kết hợp thua chỉ ngữ nghĩa ở ba kho chứ không phải bốn (kho LBR ứng dụng đảo chiều), đã sửa câu trong kịch bản. `check_style` bắt slide 4.3 (95 tiếng) và câu kết slide cảm ơn (24 tiếng một khung), đã rút. Xem 26 slide trên PDF xuất bằng PowerPoint: chữ trong bốn hình mới chỉ khoảng 11 pt khi đặt lên slide, vẽ lại với chữ lớn và khung hẹp hơn. Gate: ruff sạch, pytest 1386 pass.
 
 ### 2026-12-20 (tiếp) — Báo cáo version 3 rút gọn
 

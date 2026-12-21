@@ -127,18 +127,21 @@ def word_counts(path: Path) -> list[tuple[int, int]]:
 
 
 def known_text_slides() -> frozenset[str]:
-    from scripts.thesis_slides import defense_v3, defense_v5, progress_v3, progress_v4
+    from scripts.thesis_slides import defense_v3, defense_v5, defense_v6, progress_v3, progress_v4
 
-    return (defense_v3.TEXT_SLIDES | defense_v5.TEXT_SLIDES | progress_v3.TEXT_SLIDES
-            | progress_v4.TEXT_SLIDES)
+    return (defense_v3.TEXT_SLIDES | defense_v5.TEXT_SLIDES | defense_v6.TEXT_SLIDES
+            | progress_v3.TEXT_SLIDES | progress_v4.TEXT_SLIDES)
 
 
 def limits_for(path: Path) -> Limits:
     """Giới hạn theo bộ: bộ GVHD v4 có tên tiếng Anh kèm theo nên được nới (`progress_v4`); bộ
-    hội đồng v5 nới riêng slide so sánh với văn liệu (`defense_v5.WORD_OVERRIDES`)."""
+    hội đồng v5, v6 nới riêng slide so sánh với văn liệu (`WORD_OVERRIDES` của từng bộ)."""
     if "hoi_dong_v5" in path.name:
         from scripts.thesis_slides import defense_v5
         return Limits(slide_overrides=defense_v5.WORD_OVERRIDES)
+    if "hoi_dong_v6" in path.name:
+        from scripts.thesis_slides import defense_v6
+        return Limits(slide_overrides=defense_v6.WORD_OVERRIDES)
     if "gvhd_v4" not in path.name:
         return DEFAULT_LIMITS
     from scripts.thesis_slides import progress_v4
