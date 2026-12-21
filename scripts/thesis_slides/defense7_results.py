@@ -63,14 +63,12 @@ def questions(deck: KltnDeck) -> None:
 
 def conclusion(deck: KltnDeck) -> None:
     slide = kltn_theme.page(deck, 5, CONCLUSION_TITLE, "Một cải thiện rõ và một nhận xét chung")
-    plain.figure_side(slide, SLIDE_FIG / "z18_conclusion.png", [
-        Word("**Điểm mới:** LBR, sửa biên sau mô hình", 20),
-        Word("**Nhận xét:** độ phủ sự kiện quyết định mô tả và truy hồi", 20),
-        Word("**Hạn chế:** 139 bản ghi kiểm tra; chưa thử bản ghi thu tại Việt Nam", 18,
-             MUTED),
-        Word("**Hướng tới:** thu bản ghi tại Việt Nam; thử LBR trên bộ dữ liệu khác", 18,
-             MUTED),
-    ], fig_w=5.4, caption="Tập kiểm tra: hệ cơ sở → LBR chính", gap=0.55)
+    plain.figure_side(slide, SLIDE_FIG / "z21_conclusion.png", [
+        Word("**Điểm mới:** LBR", 22),
+        Word("**Nhận xét:** độ phủ quyết định mô tả, truy hồi", 22),
+        Word("**Hạn chế:** 139 bản ghi kiểm tra", 20, MUTED),
+        Word("**Hướng tới:** dữ liệu Việt Nam", 20, MUTED),
+    ], fig_w=6.6, caption="Tập kiểm tra; LBR ứng dụng ở điểm ưu tiên phát hiện", gap=0.5)
 
 
 SLIDES = [out_of_sample, test_result, configs, questions, conclusion]

@@ -515,7 +515,8 @@ V7_FIGURES = sorted({
     *V6_FIGURES,
     defense7_model.OVERVIEW,
     *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y03_rag_grammar",
-                                                "y11_lbr_steps", "z20_lbr_configs")],
+                                                "y11_lbr_steps", "z20_lbr_configs",
+                                                "z21_conclusion")],
 })
 
 
