@@ -23,12 +23,15 @@ from scripts.thesis_slides import (  # noqa: E402
     check_style,
     check_sync,
     defense,
+    defense7_results,
     defense_v3,
     defense_v4,
     defense_v5,
     defense_v6,
+    defense_v7,
     figures,
     glossary,
+    kltn_theme,
     mid,
     progress,
     progress_v3,
@@ -504,3 +507,66 @@ def test_v6_per_class_f1_treats_class_without_predictions_as_zero():
     evaluation["event_based_f1_per_class"]["cats"]["recall"] = 0.1
     with pytest.raises(AssertionError):
         figures_v6_results._f1(evaluation, "cats")
+
+
+V7_FIGURES = sorted({
+    *V6_FIGURES,
+    *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y02_transfer",
+                                                "y03_rag_grammar", "y11_lbr_steps")],
+})
+
+
+@pytest.mark.skipif(not (kltn_theme.TEMPLATE.exists() and defense_v7.REFERENCE.exists()
+                         and all(p.exists() for p in V7_FIGURES)),
+                    reason="cần mẫu slide KLTN, báo cáo v3 và hình sinh sẵn")
+def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
+    path = tmp_path / "slide_bao_ve_hoi_dong_v7.pptx"
+    build_defense_slides.build(path, "v7")
+    reference = check_numbers.corpus([defense_v7.REFERENCE])
+    pres = Presentation(str(path))
+    slides = list(pres.slides)
+
+    # Mẫu của thầy: bìa, NỘI DUNG (SmartArt), năm phần, liên hệ, cảm ơn; bỏ công trình công bố.
+    assert defense_v7.TOTAL == 23 and len(defense_v7.APPENDIX) == 11
+    assert len(slides) == defense_v7.TOTAL + len(defense_v7.APPENDIX)
+    texts = [_texts(slide) for slide in slides]
+    assert "KHOA CÔNG NGHỆ THÔNG TIN" in texts[0] and "23/12/2026" in texts[0]
+    assert "TS. HUỲNH CÔNG BẰNG" in texts[0] and "TS. NGUYỄN MINH HẠNH" in texts[0]
+    assert "NỘI DUNG" in texts[1]
+    assert any(sh._element.tag.endswith("graphicFrame") for sh in slides[1].shapes)  # SmartArt
+    assert "THÔNG TIN LIÊN HỆ" in texts[defense_v7.TOTAL - 2]
+    assert "CẢM ƠN" in texts[defense_v7.TOTAL - 1]
+    assert not any("CÔNG TRÌNH CÔNG BỐ" in text for text in texts)
+    # Năm phần đúng thứ tự của mẫu: tiêu đề slide nội dung đánh số 1.x … 5.x, in hoa.
+    titles = [_title(slide) for slide in slides[2:defense_v7.TOTAL - 2]]
+    assert [int(t.split(".")[0]) for t in titles] == sorted(int(t.split(".")[0]) for t in titles)
+    assert {int(t.split(".")[0]) for t in titles} == {1, 2, 3, 4, 5}
+    assert all(t == t.upper() for t in titles)
+    for slide in slides[2:]:
+        assert any(sh.name == "Logo" for sh in slide.shapes) or "LIÊN HỆ" in _texts(slide) \
+            or "CẢM ƠN" in _texts(slide)
+        assert slide.notes_slide.notes_text_frame.text.strip()
+    # Chữ Times New Roman như mẫu, ở slide nội dung.
+    fonts = {run.font.name for sh in slides[2].shapes if sh.has_text_frame
+             for para in sh.text_frame.paragraphs for run in para.runs}
+    assert fonts == {"Times New Roman"}
+    # Số đối chiếu với báo cáo v3; số trên slide có trong lời đọc; phong cách đạt.
+    assert check_numbers.missing(path, reference) == []
+    assert check_style.problems(path, defense_v7.TEXT_SLIDES, check_style.limits_for(path)) == []
+    assert check_sync.problems(path, defense_v7.SCRIPT, reference, main=defense_v7.TOTAL,
+                               glossary_rules=False) == []
+    # Khoảng 15 phút: ghi chú bộ chính (kể cả dòng "Chỉ vào") không quá 2.650 tiếng.
+    spoken = sum(len(s.notes_slide.notes_text_frame.text.split())
+                 for s in slides[:defense_v7.TOTAL])
+    assert spoken <= 2650
+    test_slide = next(s for s in slides if _title(s) == defense7_results.TEST_TITLE.upper())
+    assert "+64%" in _texts(test_slide) and "+72%" in _texts(test_slide)
+    assert "NHÓM ĐỀ XUẤT" in _tags(slides, "3.3 LBR: Ý TƯỞNG")
+    footer = _texts(slides[defense_v7.TOTAL])
+    assert "Phụ lục 1 ·" in footer and "dùng khi được hỏi" in footer
+
+
+def test_kltn_title_size_shrinks_long_titles():
+    assert kltn_theme.title_size("1.1 BÀI TOÁN") == kltn_theme.TITLE_PT
+    long = "5.2 KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN RẤT DÀI HƠN MỘT DÒNG TIÊU ĐỀ"
+    assert kltn_theme.TITLE_MIN_PT <= kltn_theme.title_size(long) < kltn_theme.TITLE_PT

@@ -31,6 +31,7 @@ from scripts.thesis_slides import mid
 from scripts.thesis_slides.check_numbers import PAGE_FOOTER
 
 WORD = re.compile(r"\w")
+DECORATIVE = frozenset({"Background", "Logo"})
 APPENDIX_FOOTER = re.compile(r"^Phụ lục \d+ ·")
 
 
@@ -70,8 +71,9 @@ def _slide_problems(index: int, slide, text_slides: frozenset[str], limits: Limi
             if sizes and min(sizes) < limits.min_pt * 100:
                 found.append(f"slide {index}: biểu đồ có chữ {min(sizes) / 100:g} pt")
         elif shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
-            # Ảnh nền template (bộ v6, `iuh_theme.background`) không phải hình minh họa.
-            has_visual = has_visual or shape.name != "Background"
+            # Ảnh nền template (bộ v6, `iuh_theme.background`) và logo của mẫu KLTN (bộ v7,
+            # `kltn_theme`) không phải hình minh họa.
+            has_visual = has_visual or shape.name not in DECORATIVE
         elif shape.has_table:
             has_visual = has_visual or appendix
             for cell in _table_cells(shape):
@@ -128,10 +130,17 @@ def word_counts(path: Path) -> list[tuple[int, int]]:
 
 
 def known_text_slides() -> frozenset[str]:
-    from scripts.thesis_slides import defense_v3, defense_v5, defense_v6, progress_v3, progress_v4
+    from scripts.thesis_slides import (
+        defense_v3,
+        defense_v5,
+        defense_v6,
+        defense_v7,
+        progress_v3,
+        progress_v4,
+    )
 
     return (defense_v3.TEXT_SLIDES | defense_v5.TEXT_SLIDES | defense_v6.TEXT_SLIDES
-            | progress_v3.TEXT_SLIDES | progress_v4.TEXT_SLIDES)
+            | defense_v7.TEXT_SLIDES | progress_v3.TEXT_SLIDES | progress_v4.TEXT_SLIDES)
 
 
 def limits_for(path: Path) -> Limits:
@@ -140,6 +149,9 @@ def limits_for(path: Path) -> Limits:
     if "hoi_dong_v5" in path.name:
         from scripts.thesis_slides import defense_v5
         return Limits(slide_overrides=defense_v5.WORD_OVERRIDES)
+    if "hoi_dong_v7" in path.name:
+        from scripts.thesis_slides import defense_v7
+        return Limits(slide_overrides=defense_v7.WORD_OVERRIDES)
     if "hoi_dong_v6" in path.name:
         from scripts.thesis_slides import defense_v6
         return Limits(slide_overrides=defense_v6.WORD_OVERRIDES)

@@ -9,6 +9,8 @@ ghi chú của nó đọc từ kịch bản viết tay `report/slide/kich_ban_ba
 không ghi đè kịch bản đó. `--style v5` dựng bộ 26 slide kiểu đơn giản (hình lớn, từ khóa),
 ghi chú đọc từ `kich_ban_bao_ve_hoi_dong_v5.md`. `--style v6` dựng bộ 16 slide cho buổi 10–15 phút
 (năm phần, điểm mới LBR) cùng 10 slide phụ lục, ghi chú đọc từ `kich_ban_bao_ve_hoi_dong_v6.md`.
+`--style v7` dựng bộ theo mẫu slide KLTN của thầy (`report/KLTN_Slide.pptx`), năm phần, 23 slide
+chính và 11 phụ lục, ghi chú từ `kich_ban_bao_ve_hoi_dong_v7.md`.
 
     .venv/Scripts/python.exe -m scripts.build_defense_slides
     powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx `
@@ -28,14 +30,16 @@ from scripts.thesis_slides import (
     defense_v4,
     defense_v5,
     defense_v6,
+    defense_v7,
     output,
     ui,
 )
 
 STYLES: dict[str, ModuleType] = {"v1": defense, "v3": defense_v3, "v4": defense_v4,
-                                 "v5": defense_v5, "v6": defense_v6}
+                                 "v5": defense_v5, "v6": defense_v6,
+                                 "v7": defense_v7}
 # Bộ có kịch bản viết tay làm nguồn ghi chú: không sinh lại kịch bản từ ghi chú.
-HANDWRITTEN = {"v4", "v5", "v6"}
+HANDWRITTEN = {"v4", "v5", "v6", "v7"}
 DEFAULT_STYLE = "v3"
 
 
@@ -51,7 +55,11 @@ OUTPUT, SCRIPT = default_paths(DEFAULT_STYLE)
 
 def build(path: Path, style: str = DEFAULT_STYLE) -> None:
     content = STYLES[style]
-    deck = ui.open_deck(content.FOOTER, content.SECTIONS, content.TOTAL)
+    # Bộ v7 dựng trên mẫu slide KLTN của thầy (`kltn_theme`), các bộ khác trên mẫu IUH cũ.
+    if hasattr(content, "open_deck"):
+        deck = content.open_deck()
+    else:
+        deck = ui.open_deck(content.FOOTER, content.SECTIONS, content.TOTAL)
     content.build_slides(deck)
     output.save(deck, path)
 
