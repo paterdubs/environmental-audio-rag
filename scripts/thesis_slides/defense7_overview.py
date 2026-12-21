@@ -1,10 +1,10 @@
-"""Bộ hội đồng v7, phần 1–2: bìa, nội dung, Tổng quan (1.1–1.2), Cơ sở lý thuyết (2.1–2.2).
+"""Bộ hội đồng v7, phần 1–2: bìa, nội dung, Tổng quan (1.1–1.2), Cơ sở lý thuyết (2.1–2.3).
 
 Bố cục năm phần theo mẫu của thầy (21/12): Tổng quan, Cơ sở lý thuyết, Mô hình đề xuất, Thực
 nghiệm, Kết luận. Bản rút gọn (21/12, người dùng thấy 23 slide dài và lan man): bài toán và ba câu
-hỏi nghiên cứu chung một slide; lý thuyết còn hai slide (phát hiện sự kiện kèm độ đo, RAG kèm
-giải mã có ràng buộc). Hình lấy lại từ bộ v6 (bài toán S-0009) và bộ v5; số đối chiếu với báo
-cáo v3.
+hỏi nghiên cứu chung một slide. Lý thuyết (người dùng 21/12: giới thiệu nhanh, bỏ giải mã có ràng
+buộc) gồm ba slide: ba chức năng chính trên S-0009 (z22), học chuyển giao (y02), độ đo của từng
+chức năng (x04). Số đối chiếu với báo cáo v3 (mục 2.2, 2.4).
 """
 
 from __future__ import annotations
@@ -16,6 +16,9 @@ from scripts.thesis_slides.plain import Word
 SLIDE_FIG = ui.SLIDE_FIG
 SKETCH = "Sơ đồ dựng tay"
 PROBLEM_TITLE = "1.1 Bài toán và câu hỏi nghiên cứu"
+FUNCTIONS_TITLE = "2.1 Ba chức năng chính"
+TRANSFER_TITLE = "2.2 Học chuyển giao"
+METRICS_TITLE = "2.3 Độ đo"
 
 
 def problem(deck: KltnDeck) -> None:
@@ -36,29 +39,40 @@ def data(deck: KltnDeck) -> None:
     defense5_intro.datasets_body(slide)
 
 
-def theory_sed(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 2, "2.1 Phát hiện sự kiện và độ đo",
-                            "Từ sóng âm đến hộp sự kiện có giây bắt đầu và giây kết thúc",
+def functions(deck: KltnDeck) -> None:
+    slide = kltn_theme.page(deck, 2, FUNCTIONS_TITLE,
+                            "Bước sau dùng đầu ra của bước trước")
+    plain.figure_row(slide, SLIDE_FIG / "z22_three_functions.png", [
+        Word("**Phát hiện:** lớp âm, lúc bắt đầu, lúc kết thúc", 18),
+        Word("**Sinh mô tả:** chỉ nói điều có trong dòng thời gian", 18),
+        Word("**Truy vấn:** tìm bản ghi, trả lời kèm đoạn thời gian", 18),
+    ], caption="Bản ghi S-0009, nhãn gốc; câu mô tả và câu trả lời là minh họa",
+        max_fig_h=3.6, gap=0.4)
+
+
+def transfer(deck: KltnDeck) -> None:
+    slide = kltn_theme.page(deck, 2, TRANSFER_TITLE,
+                            "Học trên dữ liệu lớn trước, rồi huấn luyện tiếp trên dữ liệu nhỏ",
                             tags=("reuse",))
-    plain.figure_row(slide, SLIDE_FIG / "y01_sed_pipeline.png", [
-        Word("**Nhãn mạnh:** biết lúc bắt đầu, kết thúc", 19),
-        Word("**F1 theo sự kiện:** đúng lớp, biên lệch trong dung sai 0,2 s", 19),
-        Word("**cSEBB:** đặt biên nơi xác suất đổi hướng", 19),
-    ], caption="Minh họa dựng tay", max_fig_h=3.3)
+    plain.figure_row(slide, SLIDE_FIG / "y02_transfer.png", [
+        Word("**AudioSet:** hơn 5.000 giờ, 527 lớp", 19),
+        Word("**DataSEC:** cùng miền môi trường, nhãn theo đoạn", 19),
+        Word("**DataSED:** nhãn mạnh, nơi đo kết quả", 19),
+    ], caption=SKETCH, max_fig_h=3.0)
 
 
-def theory_rag(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 2, "2.2 RAG và giải mã có ràng buộc",
-                            "Lọc cứng trước, xếp theo nghĩa sau; ngữ pháp chặn từ ngoài danh sách",
-                            tags=("reuse", "extend"))
-    plain.figure_row(slide, SLIDE_FIG / "y03_rag_grammar.png", [
-        Word("**Ảo giác:** nhắc điều không có trong nguồn", 19),
-        Word("**Lọc trước:** điều kiện cứng luôn đúng", 19),
-        Word("**BGE-M3:** hỏi tiếng Việt và tiếng Anh", 19),
-    ], caption=SKETCH, max_fig_h=3.3)
+def metrics(deck: KltnDeck) -> None:
+    slide = kltn_theme.page(deck, 2, METRICS_TITLE,
+                            "Mỗi chức năng một thước đo chính", tags=("reuse",))
+    plain.figure_row(slide, SLIDE_FIG / "x04_metric_concept.png", [
+        Word("**Phát hiện:** F1 theo sự kiện, độ phủ sự kiện", 18),
+        Word("**Mô tả:** tỷ lệ ảo giác, tỷ lệ bỏ sót", 18),
+        Word("**Truy vấn:** nDCG@10, khẳng định thiếu bằng chứng", 18),
+    ], caption="Một sự kiện dài 6 s, bốn dự đoán; minh họa dựng tay", max_fig_h=3.2)
 
 
-SLIDES = [kltn_theme.cover, kltn_theme.agenda, problem, data, theory_sed, theory_rag]
+SLIDES = [kltn_theme.cover, kltn_theme.agenda, problem, data, functions, transfer, metrics]
 TEXT_SLIDES: frozenset[str] = frozenset()
 
-__all__ = ["PROBLEM_TITLE", "SLIDES", "TEXT_SLIDES"]
+__all__ = ["FUNCTIONS_TITLE", "METRICS_TITLE", "PROBLEM_TITLE", "SLIDES", "TEXT_SLIDES",
+           "TRANSFER_TITLE"]

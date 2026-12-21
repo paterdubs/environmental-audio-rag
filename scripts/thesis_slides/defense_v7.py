@@ -2,8 +2,8 @@
 
 Thầy gửi mẫu `report/KLTN_Slide.pptx` (21/12) và quy định bố cục năm phần: 1. Tổng quan, 2. Cơ sở
 lý thuyết, 3. Mô hình đề xuất, 4. Thực nghiệm, 5. Kết luận; slide "công trình công bố" của mẫu bỏ
-vì nhóm chưa có công bố. Bản rút gọn (21/12, người dùng thấy 23 slide dài và lan man): bộ chính 16
-slide gồm bìa, nội dung (SmartArt của mẫu), 12 slide của năm phần, thông tin liên hệ, cảm ơn; kiến
+vì nhóm chưa có công bố. Bản rút gọn (21/12, người dùng thấy 23 slide dài và lan man): bộ chính 17
+slide gồm bìa, nội dung (SmartArt của mẫu), 13 slide của năm phần, thông tin liên hệ, cảm ơn; kiến
 trúc tổng quan là Hình 1.2 của báo cáo v3; slide 4.3 đặt LBR chính và LBR ứng dụng cạnh nhau.
 
 Phụ lục 16 slide đặt sau slide cảm ơn (`defense7_appendix`): mười bảng số liệu chép từ báo cáo v3,

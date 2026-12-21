@@ -8,6 +8,10 @@
 - `z21_conclusion.png`: hai chỉ số cho slide kết luận, F1 theo sự kiện (micro) và độ phủ sự kiện,
   với hệ cơ sở, LBR chính và LBR ứng dụng ở điểm ưu tiên phát hiện (cấu hình của ứng dụng). Cùng
   nguồn với z20; người dùng (21/12) cần thêm cột LBR ứng dụng ở slide kết luận.
+- `z22_three_functions.png`: ba chức năng chính cho slide 2.1 trên bản ghi S-0009, mỗi chức năng
+  một cột "vào → ra": sóng âm → dòng thời gian (nhãn gốc), dòng thời gian → câu mô tả, câu hỏi →
+  đoạn thời gian. Câu mô tả và câu trả lời là minh họa viết từ chính các mốc của nhãn gốc, cùng
+  câu với hình bài toán y17.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.figures_v7
 """
@@ -19,6 +23,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
+from scripts.thesis_slides import figures_v6_story as story
 from scripts.thesis_slides.figures import BLUE, GREEN, NAVY, TEXT
 from scripts.thesis_slides.figures_v5 import BG, LINE
 from scripts.thesis_slides.figures_v6_results import LIGHT, SANS, _vn
@@ -111,11 +116,74 @@ def conclusion_figure(path: Path) -> None:
         plt.close(fig)
 
 
+FUNCTIONS_SIZE = (13.0, 4.4)
+# Ba cột (tỷ lệ chiều ngang của hình) và hai vùng "vào" (trên), "ra" (dưới) theo chiều dọc.
+COLUMNS = ((0.0, 0.29), (0.355, 0.645), (0.71, 0.99))
+FUNCTION_TITLES = ("1. Phát hiện sự kiện", "2. Sinh mô tả", "3. Truy vấn")
+TOP_BAND, BOTTOM_BAND = (0.56, 0.84), (0.06, 0.40)
+
+
+def _arrow(fig, x0: float, y0: float, x1: float, y1: float) -> None:
+    ax = fig.add_axes([0, 0, 1, 1], facecolor="none")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops={"arrowstyle": "-|>", "color": NAVY, "lw": 2.5, "mutation_scale": 24})
+
+
+def _timeline(fig, column: tuple[float, float], band: tuple[float, float], events,
+              duration: float) -> None:
+    x0, x1 = column
+    ax = fig.add_axes([x0, band[0], x1 - x0, band[1] - band[0]], facecolor=BG)
+    story._lanes(ax, events, duration, size=12, labels=False)
+
+
+def functions_figure(path: Path) -> None:
+    """Ba cột vào → ra; dòng thời gian ra ở cột 1 chính là đầu vào của cột 2."""
+    audio, duration, events = story._events()
+    width, height = FUNCTIONS_SIZE
+    with plt.rc_context(SANS):
+        fig = plt.figure(figsize=FUNCTIONS_SIZE, facecolor=BG)
+        for (x0, _), title in zip(COLUMNS, FUNCTION_TITLES, strict=True):
+            fig.text(x0, 0.93, title, fontsize=19, fontweight="bold", color=NAVY)
+        for (x0, x1) in COLUMNS:
+            mid = (x0 + x1) / 2
+            _arrow(fig, mid, TOP_BAND[0] - 0.03, mid, BOTTOM_BAND[1] + 0.03)
+        for left, right in zip(COLUMNS[:-1], COLUMNS[1:], strict=True):
+            _arrow(fig, left[1] + 0.01, 0.48, right[0] - 0.01, 0.48)
+        # Cột 1: sóng âm → dòng thời gian
+        x0, x1 = COLUMNS[0]
+        wave = fig.add_axes([x0, TOP_BAND[0], x1 - x0, TOP_BAND[1] - TOP_BAND[0]], facecolor=BG)
+        story._waveform(wave, audio, duration, events)
+        _timeline(fig, COLUMNS[0], BOTTOM_BAND, events, duration)
+        # Cột 2: dòng thời gian → câu mô tả
+        _timeline(fig, COLUMNS[1], TOP_BAND, events, duration)
+        canvas = story._canvas(fig)
+        x0, x1 = COLUMNS[1]
+        story._bubble(canvas, x0 * width, BOTTOM_BAND[0] * height, (x1 - x0) * width,
+                      (BOTTOM_BAND[1] - BOTTOM_BAND[0]) * height, story.CAPTION,
+                      fill=story.PAGE, edge=LINE, size=14, chars=36)
+        # Cột 3: câu hỏi → đoạn thời gian
+        x0, x1 = COLUMNS[2]
+        box_h = 0.62
+        story._bubble(canvas, x0 * width, (TOP_BAND[0] + TOP_BAND[1]) / 2 * height - box_h / 2,
+                      (x1 - x0) * width, box_h, story.QUESTION, fill="#DCEBF7", edge=BLUE,
+                      size=15)
+        story._bubble(canvas, x0 * width,
+                      (BOTTOM_BAND[0] + BOTTOM_BAND[1]) / 2 * height - box_h / 2,
+                      (x1 - x0) * width, box_h, story.ANSWER, fill="white", edge=GREEN,
+                      ink=GREEN, size=15, weight="bold")
+        fig.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.05, facecolor=BG)
+        plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     lbr_configs_figure(OUT / "z20_lbr_configs.png")
     conclusion_figure(OUT / "z21_conclusion.png")
-    print(f"Đã ghi z20, z21 vào {OUT}")
+    functions_figure(OUT / "z22_three_functions.png")
+    print(f"Đã ghi z20, z21, z22 vào {OUT}")
 
 
 if __name__ == "__main__":

@@ -25,6 +25,7 @@ from scripts.thesis_slides import (  # noqa: E402
     defense,
     defense7_appendix,
     defense7_model,
+    defense7_overview,
     defense7_results,
     defense_v3,
     defense_v4,
@@ -514,9 +515,9 @@ def test_v6_per_class_f1_treats_class_without_predictions_as_zero():
 V7_FIGURES = sorted({
     *V6_FIGURES,
     defense7_model.OVERVIEW,
-    *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y03_rag_grammar",
+    *[ui.SLIDE_FIG / f"{name}.png" for name in ("y02_transfer", "x04_metric_concept",
                                                 "y11_lbr_steps", "z20_lbr_configs",
-                                                "z21_conclusion")],
+                                                "z21_conclusion", "z22_three_functions")],
 })
 
 
@@ -531,8 +532,8 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     slides = list(pres.slides)
 
     # Mẫu của thầy: bìa, NỘI DUNG (SmartArt), năm phần, liên hệ, cảm ơn; bỏ công trình công bố.
-    # Bản rút gọn: 16 slide chính; phụ lục 16 slide gồm bảng số liệu của báo cáo.
-    assert defense_v7.TOTAL == 16 and len(defense_v7.APPENDIX) == 16
+    # Bản rút gọn: 17 slide chính; phụ lục 16 slide gồm bảng số liệu của báo cáo.
+    assert defense_v7.TOTAL == 17 and len(defense_v7.APPENDIX) == 16
     assert len(slides) == defense_v7.TOTAL + len(defense_v7.APPENDIX)
     texts = [_texts(slide) for slide in slides]
     assert "KHOA CÔNG NGHỆ THÔNG TIN" in texts[0] and "23/12/2026" in texts[0]
@@ -566,6 +567,12 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     test_slide = next(s for s in slides if _title(s) == defense7_results.TEST_TITLE.upper())
     assert "+64%" in _texts(test_slide) and "+72%" in _texts(test_slide)
     assert "NHÓM ĐỀ XUẤT" in _tags(slides, defense7_model.STEPS_TITLE.upper())
+    # Cơ sở lý thuyết: ba chức năng, học chuyển giao, độ đo; không còn giải mã có ràng buộc.
+    theory = [t for t in titles if t.startswith("2.")]
+    assert theory == [defense7_overview.FUNCTIONS_TITLE.upper(),
+                      defense7_overview.TRANSFER_TITLE.upper(),
+                      defense7_overview.METRICS_TITLE.upper()]
+    assert not any("RÀNG BUỘC" in text for text in texts[:defense_v7.TOTAL])
     # LBR chính và LBR ứng dụng trên cùng một trang.
     configs = next(s for s in slides if _title(s) == defense7_results.CONFIGS_TITLE.upper())
     assert "0,2965" in _texts(configs) and "0,8203" in _texts(configs)
