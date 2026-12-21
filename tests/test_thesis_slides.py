@@ -515,7 +515,7 @@ V7_FIGURES = sorted({
     *V6_FIGURES,
     defense7_model.OVERVIEW,
     *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y03_rag_grammar",
-                                                "y11_lbr_steps")],
+                                                "y11_lbr_steps", "z20_lbr_configs")],
 })
 
 
@@ -530,8 +530,8 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     slides = list(pres.slides)
 
     # Mẫu của thầy: bìa, NỘI DUNG (SmartArt), năm phần, liên hệ, cảm ơn; bỏ công trình công bố.
-    # Bản rút gọn: 15 slide chính; phụ lục 15 slide gồm bảng số liệu của báo cáo.
-    assert defense_v7.TOTAL == 15 and len(defense_v7.APPENDIX) == 15
+    # Bản rút gọn: 16 slide chính; phụ lục 16 slide gồm bảng số liệu của báo cáo.
+    assert defense_v7.TOTAL == 16 and len(defense_v7.APPENDIX) == 16
     assert len(slides) == defense_v7.TOTAL + len(defense_v7.APPENDIX)
     texts = [_texts(slide) for slide in slides]
     assert "KHOA CÔNG NGHỆ THÔNG TIN" in texts[0] and "23/12/2026" in texts[0]
@@ -565,6 +565,9 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     test_slide = next(s for s in slides if _title(s) == defense7_results.TEST_TITLE.upper())
     assert "+64%" in _texts(test_slide) and "+72%" in _texts(test_slide)
     assert "NHÓM ĐỀ XUẤT" in _tags(slides, defense7_model.STEPS_TITLE.upper())
+    # LBR chính và LBR ứng dụng trên cùng một trang.
+    configs = next(s for s in slides if _title(s) == defense7_results.CONFIGS_TITLE.upper())
+    assert "0,2965" in _texts(configs) and "0,8203" in _texts(configs)
     # Phụ lục mở đầu bằng hai vòng chọn bộ mã hóa (Bảng 4.3, 4.4), mỗi slide là một bảng.
     first = slides[defense_v7.TOTAL]
     assert _title(first) == defense7_appendix.ROUND1_TITLE.upper()
@@ -573,7 +576,7 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
         table = next(sh for sh in slide.shapes if sh.has_table)
         assert "Frame-MobileNet" in " ".join(c.text for r in table.table.rows for c in r.cells)
     tables = sum(any(sh.has_table for sh in s.shapes) for s in slides[defense_v7.TOTAL:])
-    assert tables == 9
+    assert tables == 10
 
 
 def test_kltn_title_size_shrinks_long_titles():

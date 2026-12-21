@@ -2,11 +2,11 @@
 
 Thầy gửi mẫu `report/KLTN_Slide.pptx` (21/12) và quy định bố cục năm phần: 1. Tổng quan, 2. Cơ sở
 lý thuyết, 3. Mô hình đề xuất, 4. Thực nghiệm, 5. Kết luận; slide "công trình công bố" của mẫu bỏ
-vì nhóm chưa có công bố. Bản rút gọn (21/12, người dùng thấy 23 slide dài và lan man): bộ chính 15
-slide gồm bìa, nội dung (SmartArt của mẫu), 11 slide của năm phần, thông tin liên hệ, cảm ơn; kiến
-trúc tổng quan là Hình 1.2 của báo cáo v3.
+vì nhóm chưa có công bố. Bản rút gọn (21/12, người dùng thấy 23 slide dài và lan man): bộ chính 16
+slide gồm bìa, nội dung (SmartArt của mẫu), 12 slide của năm phần, thông tin liên hệ, cảm ơn; kiến
+trúc tổng quan là Hình 1.2 của báo cáo v3; slide 4.3 đặt LBR chính và LBR ứng dụng cạnh nhau.
 
-Phụ lục 15 slide đặt sau slide cảm ơn (`defense7_appendix`): chín bảng số liệu chép từ báo cáo v3,
+Phụ lục 16 slide đặt sau slide cảm ơn (`defense7_appendix`): mười bảng số liệu chép từ báo cáo v3,
 mở đầu bằng hai vòng chọn bộ mã hóa trước khi chọn Frame-MobileNet, cùng vài hình của bộ v6.
 
 Bộ này không có ghi chú người nói (người dùng 21/12: "không cần kịch bản ở dưới"), nên không có
@@ -46,7 +46,8 @@ SLIDES = [*defense7_overview.SLIDES, *defense7_model.SLIDES, *defense7_results.S
 TOTAL = len(SLIDES)
 APPENDIX = [
     defense7_appendix.round1, defense7_appendix.round2, defense7_appendix.sed_test,
-    defense7_appendix.lbr_context, defense6_lbr.refine, defense6_lbr.rescore,
+    defense7_appendix.four_measures, defense7_appendix.lbr_context, defense6_lbr.refine,
+    defense6_lbr.rescore,
     defense6_appendix.lbr_cost, defense7_appendix.per_class, defense7_appendix.data,
     defense7_appendix.classifier, defense7_appendix.rq1, defense7_appendix.rq2,
     defense7_appendix.rq3, defense7_appendix.contribution, defense6_appendix.comparison,

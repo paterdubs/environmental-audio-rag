@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 21/12/2026 (tiếp 4) — Slide v7 thêm trang so LBR chính và LBR ứng dụng.** Người dùng muốn F1 của LBR chính và LBR ứng dụng trên cùng một trang. Slide chính mới 4.3 "LBR chính và LBR ứng dụng" (ba câu hỏi đổi thành 4.4): hình `report/slide_figures/z20_lbr_configs.png` (`scripts.thesis_slides.figures_v7`, đọc `docs/measurements/calibration_20261123.json`) gồm năm ô F1 micro 0,2 s, F1 macro, F1 micro 1 s, F1 theo đoạn 1 s, độ phủ sự kiện cho hệ cơ sở, LBR chính, LBR ứng dụng ở điểm F1 và ở điểm ưu tiên phát hiện; số lớn 0,2965 (LBR chính) và 0,8203 (độ phủ LBR ứng dụng ưu tiên phát hiện). Phụ lục thêm Bảng 6.7 "F1 theo bốn cách đo" kèm hàng đồng thuận hai lần gán nhãn. Nay 16 slide chính, 16 phụ lục, mười bảng. Số khớp Bảng 6.6, 6.7 của báo cáo v3. Không số mới, không train, không mở test.
+
 **Cập nhật 21/12/2026 (tiếp 3) — Slide v7 rút gọn, phụ lục bảng số liệu, bỏ kịch bản.** Người dùng: 23 slide dài và lan man; bỏ ghi chú người nói và kịch bản; phụ lục cần bảng so sánh các mô hình trước khi chọn Frame-MobileNet và vài bảng số liệu quan trọng; hình kiến trúc lấy từ `KHOA_LUAN_v3.pdf`. Bộ chính còn 15 slide: bìa, nội dung, 1.1 bài toán và ba câu hỏi, 1.2 dữ liệu, 2.1 phát hiện sự kiện và độ đo, 2.2 RAG và giải mã có ràng buộc, 3.1 kiến trúc tổng quan (Hình 1.2 của báo cáo, `report/gon3_figures/o01v2_system_overview.png`), 3.2 chỗ hỏng hệ cơ sở, 3.3 LBR, 4.1 ngoài mẫu (+42%), 4.2 tập kiểm tra (+64%, +72%), 4.3 ba câu hỏi, 5.1 kết luận, liên hệ, cảm ơn. Phụ lục 15 slide (`defense7_appendix`): chín bảng chép đúng từ báo cáo v3 (Bảng 4.3, 4.4 hai vòng chọn bộ mã hóa ở đầu; 6.6, 6.5, 3.1 + 3.2, 6.2, 6.4, 6.9, 6.10; bỏ khoảng tin cậy trong ô ở 6.9, 6.10 và ghi rõ), cùng ví dụ sửa biên, chấm lại, cái giá của LBR, F1 theo lớp, đóng góp, so với văn liệu. Bốn slide bảng được 160 tiếng (`defense7_appendix.WORD_OVERRIDES`). Xóa `kich_ban_bao_ve_hoi_dong_v7.{md,docx,pdf}`; kịch bản các bộ cũ giữ vì bộ cũ dựng ghi chú từ đó. Kiểm số bằng `check_numbers --source report/KHOA_LUAN_v3.docx` (không còn check_sync). Không số mới, không train, không mở test.
 
 **Cập nhật 21/12/2026 (tiếp 2) — Slide v7 theo mẫu của thầy (`report/slide_bao_ve_hoi_dong_v7.{pptx,pdf}`).** Thầy gửi mẫu `report/KLTN_Slide.pptx`; người dùng yêu cầu đổi gấp sang mẫu, bố cục năm phần 1 Tổng quan > 2 Cơ sở lý thuyết > 3 Mô hình đề xuất > 4 Thực nghiệm > 5 Kết luận, 15 phút, tái dùng hình và lời từ v6. Bộ v7 mở thẳng tệp mẫu (bìa, slide NỘI DUNG SmartArt năm phần, liên hệ, cảm ơn; bỏ slide công trình công bố theo người dùng), slide nội dung nền trắng, logo IUH góc trái, tiêu đề in hoa xanh 2E58A6, chữ Times New Roman (`kltn_theme`). 23 slide chính (bìa, nội dung, 1.1–5.2, liên hệ, cảm ơn) và 11 slide phụ lục lấy từ v6. Bìa và slide liên hệ ghi email hai sinh viên và hai giảng viên do người dùng đưa; ngày giữ như mẫu 23/12/2026; lớp ghi KHDL18A (mẫu ghi DHKHDL18, người dùng xem lại). Nội dung ở `defense7_{overview,model,results}`, ghép ở `defense_v7`. Kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v7.{md,docx,pdf}` (Phát 1–11, Tính 12–23; khoảng 2.550 tiếng, 15 phút; slide 8, 18, 20 có thể bỏ). `check_style` không tính logo là hình minh họa. Không số mới, không train, không mở test.
@@ -877,7 +879,8 @@ powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.build_defense_slides --style v6   # hội đồng 19 slide + 10 phụ lục, ghi chú từ kich_ban_bao_ve_hoi_dong_v6.md
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v6.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v6.md --main 19 --no-glossary --source report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v6.pptx --source report/KHOA_LUAN_v3.docx
-.venv/Scripts/python.exe -m scripts.build_defense_slides --style v7   # theo mẫu report/KLTN_Slide.pptx, 15 slide + 15 phụ lục (9 bảng của báo cáo v3), không ghi chú
+.venv/Scripts/python.exe -m scripts.thesis_slides.figures_v7        # hình z20 so LBR chính và LBR ứng dụng
+.venv/Scripts/python.exe -m scripts.build_defense_slides --style v7   # theo mẫu report/KLTN_Slide.pptx, 16 slide + 16 phụ lục (10 bảng của báo cáo v3), không ghi chú
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v7.pptx --source report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style report/slide_bao_ve_hoi_dong_v7.pptx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
@@ -926,6 +929,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-21 (tiếp 4) — Slide v7: trang so LBR chính và LBR ứng dụng
+
+Người dùng: thêm kết quả F1 của LBR chính và LBR ứng dụng lên cùng một trang. Lấy số từ `calibration_20261123.json` (nguồn của Bảng 6.7), kiểm từng số có trong `KHOA_LUAN_v3.docx` (báo cáo ghi 0,7821, không phải 0,7820). Thêm slide 4.3 có biểu đồ năm ô và Bảng 6.7 ở phụ lục. Xem ảnh xuất bằng PowerPoint: không tràn chữ. Gate: ruff sạch, pytest 1392 pass, check_numbers 0 số lạ, check_style 0 vi phạm.
 
 ### 2026-12-21 (tiếp 3) — Slide v7 rút gọn, phụ lục bảng
 

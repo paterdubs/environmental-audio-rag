@@ -6,9 +6,10 @@ báo cáo (số bảng ghi ở câu ý chính); bảng nào có khoảng tin c�
 khoảng tin cậy cho đọc được ở cỡ chữ 14 pt và ghi rõ trên slide. Số đối chiếu bằng `check_numbers`
 với `report/KHOA_LUAN_v3.docx`.
 
-Thứ tự: hai vòng chọn bộ mã hóa (Bảng 4.3, 4.4), SED trên tập kiểm tra (6.6), LBR so với cách đơn
-giản hơn (6.5) kèm hai ví dụ và cái giá của LBR, F1 theo loại âm, dữ liệu (3.1, 3.2), mô hình phân
-loại DataSEC (6.2), ba câu hỏi nghiên cứu (6.4, 6.9, 6.10), đóng góp, so với văn liệu.
+Thứ tự: hai vòng chọn bộ mã hóa (Bảng 4.3, 4.4), SED trên tập kiểm tra (6.6), F1 theo bốn cách đo
+(6.7), LBR so với cách đơn giản hơn (6.5) kèm hai ví dụ và cái giá của LBR, F1 theo loại âm, dữ
+liệu (3.1, 3.2), mô hình phân loại DataSEC (6.2), ba câu hỏi nghiên cứu (6.4, 6.9, 6.10), đóng góp,
+so với văn liệu.
 """
 
 from __future__ import annotations
@@ -107,6 +108,21 @@ def sed_test(deck: KltnDeck) -> None:
                      "0,3369 / 0,6167"),
                 ], (22, 10, 20, 21, 13, 14), shade=(2,), row_h=0.5,
                 note="LBR ứng dụng ưu tiên ít bỏ sót cho ứng dụng; số chính là của LBR chính")
+
+
+def four_measures(deck: KltnDeck) -> None:
+    table_slide(deck, "F1 theo bốn cách đo",
+                "Bảng 6.7 · tập kiểm tra, 139 bản ghi; mốc là độ đồng thuận hai lần gán nhãn",
+                ("Hệ thống", "Micro, dung sai 0,2 s", "Micro, dung sai 1 s", "F1 theo đoạn 1 s",
+                 "Độ phủ sự kiện / độ chính xác theo giao nhau"), [
+                    ("Hệ cơ sở", "0,1806", "0,3889", "0,7260", "0,5351 / 0,9706"),
+                    ("LBR chính", "0,2965", "0,5157", "0,5965", "0,5108 / 0,9545"),
+                    ("LBR ứng dụng (điểm F1)", "0,2731", "0,4652", "0,7752", "0,6486 / 0,9836"),
+                    ("LBR ứng dụng (ưu tiên phát hiện)", "0,2287", "0,4190", "0,7821",
+                     "0,8203 / 0,7812"),
+                    ("Đồng thuận giữa hai lần gán nhãn (8 cặp)", "0,5785", "0,7603", "0,7425", "—"),
+                ], (32, 15, 15, 14, 24), shade=(1,), row_h=0.5,
+                note="LBR chính đạt khoảng 51% mức đồng thuận theo sự kiện")
 
 
 def lbr_context(deck: KltnDeck) -> None:
@@ -229,4 +245,5 @@ def contribution(deck: KltnDeck) -> None:
 
 __all__ = ["DATA_TITLE", "LBR_TABLE_TITLE", "ROUND1_TITLE", "ROUND2_TITLE", "TABLE_WORD_LIMIT",
            "WORD_OVERRIDES", "classifier", "contribution", "data", "lbr_context",
-           "per_class", "rq1", "rq2", "rq3", "round1", "round2", "sed_test", "table_slide"]
+           "four_measures", "per_class", "rq1", "rq2", "rq3", "round1", "round2", "sed_test",
+           "table_slide"]
