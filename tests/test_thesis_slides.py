@@ -23,6 +23,8 @@ from scripts.thesis_slides import (  # noqa: E402
     check_style,
     check_sync,
     defense,
+    defense7_appendix,
+    defense7_model,
     defense7_results,
     defense_v3,
     defense_v4,
@@ -511,8 +513,9 @@ def test_v6_per_class_f1_treats_class_without_predictions_as_zero():
 
 V7_FIGURES = sorted({
     *V6_FIGURES,
-    *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y02_transfer",
-                                                "y03_rag_grammar", "y11_lbr_steps")],
+    defense7_model.OVERVIEW,
+    *[ui.SLIDE_FIG / f"{name}.png" for name in ("y01_sed_pipeline", "y03_rag_grammar",
+                                                "y11_lbr_steps")],
 })
 
 
@@ -527,7 +530,8 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     slides = list(pres.slides)
 
     # Mẫu của thầy: bìa, NỘI DUNG (SmartArt), năm phần, liên hệ, cảm ơn; bỏ công trình công bố.
-    assert defense_v7.TOTAL == 23 and len(defense_v7.APPENDIX) == 11
+    # Bản rút gọn: 15 slide chính; phụ lục 15 slide gồm bảng số liệu của báo cáo.
+    assert defense_v7.TOTAL == 15 and len(defense_v7.APPENDIX) == 15
     assert len(slides) == defense_v7.TOTAL + len(defense_v7.APPENDIX)
     texts = [_texts(slide) for slide in slides]
     assert "KHOA CÔNG NGHỆ THÔNG TIN" in texts[0] and "23/12/2026" in texts[0]
@@ -545,25 +549,31 @@ def test_defense_v7_follows_the_advisor_template(tmp_path: Path):
     for slide in slides[2:]:
         assert any(sh.name == "Logo" for sh in slide.shapes) or "LIÊN HỆ" in _texts(slide) \
             or "CẢM ƠN" in _texts(slide)
-        assert slide.notes_slide.notes_text_frame.text.strip()
+    # Không có ghi chú người nói (người dùng 21/12).
+    assert not any(s.has_notes_slide and s.notes_slide.notes_text_frame.text.strip()
+                   for s in slides)
+    # Kiến trúc tổng quan là Hình 1.2 của báo cáo.
+    arch = next(s for s in slides if _title(s) == defense7_model.ARCH_TITLE.upper())
+    assert any(sh.name == "Overview" for sh in arch.shapes)
     # Chữ Times New Roman như mẫu, ở slide nội dung.
     fonts = {run.font.name for sh in slides[2].shapes if sh.has_text_frame
              for para in sh.text_frame.paragraphs for run in para.runs}
     assert fonts == {"Times New Roman"}
-    # Số đối chiếu với báo cáo v3; số trên slide có trong lời đọc; phong cách đạt.
+    # Số đối chiếu với báo cáo v3; phong cách đạt.
     assert check_numbers.missing(path, reference) == []
     assert check_style.problems(path, defense_v7.TEXT_SLIDES, check_style.limits_for(path)) == []
-    assert check_sync.problems(path, defense_v7.SCRIPT, reference, main=defense_v7.TOTAL,
-                               glossary_rules=False) == []
-    # Khoảng 15 phút: ghi chú bộ chính (kể cả dòng "Chỉ vào") không quá 2.650 tiếng.
-    spoken = sum(len(s.notes_slide.notes_text_frame.text.split())
-                 for s in slides[:defense_v7.TOTAL])
-    assert spoken <= 2650
     test_slide = next(s for s in slides if _title(s) == defense7_results.TEST_TITLE.upper())
     assert "+64%" in _texts(test_slide) and "+72%" in _texts(test_slide)
-    assert "NHÓM ĐỀ XUẤT" in _tags(slides, "3.3 LBR: Ý TƯỞNG")
-    footer = _texts(slides[defense_v7.TOTAL])
-    assert "Phụ lục 1 ·" in footer and "dùng khi được hỏi" in footer
+    assert "NHÓM ĐỀ XUẤT" in _tags(slides, defense7_model.STEPS_TITLE.upper())
+    # Phụ lục mở đầu bằng hai vòng chọn bộ mã hóa (Bảng 4.3, 4.4), mỗi slide là một bảng.
+    first = slides[defense_v7.TOTAL]
+    assert _title(first) == defense7_appendix.ROUND1_TITLE.upper()
+    assert "Phụ lục 1 ·" in _texts(first) and "dùng khi được hỏi" in _texts(first)
+    for slide in slides[defense_v7.TOTAL:defense_v7.TOTAL + 2]:
+        table = next(sh for sh in slide.shapes if sh.has_table)
+        assert "Frame-MobileNet" in " ".join(c.text for r in table.table.rows for c in r.cells)
+    tables = sum(any(sh.has_table for sh in s.shapes) for s in slides[defense_v7.TOTAL:])
+    assert tables == 9
 
 
 def test_kltn_title_size_shrinks_long_titles():

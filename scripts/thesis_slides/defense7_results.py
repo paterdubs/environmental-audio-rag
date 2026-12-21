@@ -1,28 +1,21 @@
-"""Bộ hội đồng v7, phần 4 · Thực nghiệm (4.1–4.5), phần 5 · Kết luận (5.1–5.2), liên hệ, cảm ơn.
+"""Bộ hội đồng v7, phần 4 · Thực nghiệm (4.1–4.3), phần 5 · Kết luận (5.1), liên hệ, cảm ơn.
 
-Thực nghiệm: thiết lập (kiểm trùng, chia tập, chọn ngoài mẫu, tập kiểm tra mở một lần), so sánh
-ngoài mẫu (bảy hướng đổi mô hình và LBR trên cùng một biểu đồ), mức tăng trên tập kiểm tra ghi bằng
-phần trăm (`derived`), F1 theo loại âm, và ba câu hỏi nghiên cứu. Kết luận: sơ đồ đóng góp và kết
-luận kèm hạn chế, hướng phát triển. Hình và số lấy lại từ bộ v6; số đối chiếu với báo cáo v3.
+Bản rút gọn (21/12): so sánh ngoài mẫu (bảy hướng đổi mô hình và LBR trên cùng một biểu đồ), mức
+tăng trên tập kiểm tra ghi bằng phần trăm (`derived`), ba câu hỏi nghiên cứu; một slide kết luận.
+Thiết lập thực nghiệm, F1 theo loại âm, sơ đồ đóng góp và các bảng số liệu của báo cáo chuyển xuống
+phụ lục (`defense7_appendix`). Hình và số lấy lại từ bộ v6; số đối chiếu với báo cáo v3.
 """
 
 from __future__ import annotations
 
-from scripts.thesis_slides import defense5_end, defense5_intro, kltn_theme, plain, ui
+from scripts.thesis_slides import kltn_theme, plain, ui
 from scripts.thesis_slides.kltn_theme import KltnDeck
 from scripts.thesis_slides.plain import GREEN, MUTED, NAVY, Num, Word
 
 SLIDE_FIG = ui.SLIDE_FIG
-OOF_TITLE = "4.2 So sánh ngoài mẫu"
-TEST_TITLE = "4.3 Kết quả trên tập kiểm tra"
-CONCLUSION_TITLE = "5.2 Kết luận và hướng phát triển"
-
-
-def setup(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 4, "4.1 Thiết lập thực nghiệm",
-                            "Kiểm trùng trước khi chia; chọn ngoài mẫu; tập kiểm tra mở một lần",
-                            tags=("extend", "found"))
-    defense5_intro.dedup_body(slide)
+OOF_TITLE = "4.1 So sánh ngoài mẫu"
+TEST_TITLE = "4.2 Kết quả trên tập kiểm tra"
+CONCLUSION_TITLE = "5.1 Kết luận và hướng phát triển"
 
 
 def out_of_sample(deck: KltnDeck) -> None:
@@ -47,23 +40,10 @@ def test_result(deck: KltnDeck) -> None:
     ], fig_w=6.3, caption="Tập kiểm tra, 139 bản ghi có nhãn", gap=0.45)
 
 
-def per_class(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 4, "4.4 Theo từng loại âm",
-                            "Tăng ở phần lớn các lớp; hai lớp giảm nhẹ", tags=("propose",))
-    plain.figure_row(slide, SLIDE_FIG / "z16_per_class.png",
-                     caption="Tập kiểm tra, 139 bản ghi có nhãn", max_fig_h=4.4)
-
-
 def questions(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 4, "4.5 Ba câu hỏi nghiên cứu",
+    slide = kltn_theme.page(deck, 4, "4.3 Ba câu hỏi nghiên cứu",
                             "Trên tập kiểm tra, gồm cả kết quả chưa như mong đợi")
     plain.figure_row(slide, SLIDE_FIG / "z17_questions.png", max_fig_h=4.7)
-
-
-def contribution(deck: KltnDeck) -> None:
-    slide = kltn_theme.page(deck, 5, "5.1 Đóng góp",
-                            "Mô hình, thư viện là của người khác; phần của nhóm là các ô có màu")
-    defense5_end.contribution_map_body(slide)
 
 
 def conclusion(deck: KltnDeck) -> None:
@@ -78,7 +58,7 @@ def conclusion(deck: KltnDeck) -> None:
     ], fig_w=5.4, caption="Tập kiểm tra: hệ cơ sở → LBR chính", gap=0.55)
 
 
-SLIDES = [setup, out_of_sample, test_result, per_class, questions, contribution, conclusion]
+SLIDES = [out_of_sample, test_result, questions, conclusion]
 # Liên hệ và cảm ơn là slide của mẫu, dời xuống cuối bộ chính sau slide nội dung.
 CLOSING = [kltn_theme.contact, kltn_theme.thanks]
 TEXT_SLIDES: frozenset[str] = frozenset()

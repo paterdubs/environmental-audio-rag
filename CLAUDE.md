@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 21/12/2026 (tiếp 3) — Slide v7 rút gọn, phụ lục bảng số liệu, bỏ kịch bản.** Người dùng: 23 slide dài và lan man; bỏ ghi chú người nói và kịch bản; phụ lục cần bảng so sánh các mô hình trước khi chọn Frame-MobileNet và vài bảng số liệu quan trọng; hình kiến trúc lấy từ `KHOA_LUAN_v3.pdf`. Bộ chính còn 15 slide: bìa, nội dung, 1.1 bài toán và ba câu hỏi, 1.2 dữ liệu, 2.1 phát hiện sự kiện và độ đo, 2.2 RAG và giải mã có ràng buộc, 3.1 kiến trúc tổng quan (Hình 1.2 của báo cáo, `report/gon3_figures/o01v2_system_overview.png`), 3.2 chỗ hỏng hệ cơ sở, 3.3 LBR, 4.1 ngoài mẫu (+42%), 4.2 tập kiểm tra (+64%, +72%), 4.3 ba câu hỏi, 5.1 kết luận, liên hệ, cảm ơn. Phụ lục 15 slide (`defense7_appendix`): chín bảng chép đúng từ báo cáo v3 (Bảng 4.3, 4.4 hai vòng chọn bộ mã hóa ở đầu; 6.6, 6.5, 3.1 + 3.2, 6.2, 6.4, 6.9, 6.10; bỏ khoảng tin cậy trong ô ở 6.9, 6.10 và ghi rõ), cùng ví dụ sửa biên, chấm lại, cái giá của LBR, F1 theo lớp, đóng góp, so với văn liệu. Bốn slide bảng được 160 tiếng (`defense7_appendix.WORD_OVERRIDES`). Xóa `kich_ban_bao_ve_hoi_dong_v7.{md,docx,pdf}`; kịch bản các bộ cũ giữ vì bộ cũ dựng ghi chú từ đó. Kiểm số bằng `check_numbers --source report/KHOA_LUAN_v3.docx` (không còn check_sync). Không số mới, không train, không mở test.
+
 **Cập nhật 21/12/2026 (tiếp 2) — Slide v7 theo mẫu của thầy (`report/slide_bao_ve_hoi_dong_v7.{pptx,pdf}`).** Thầy gửi mẫu `report/KLTN_Slide.pptx`; người dùng yêu cầu đổi gấp sang mẫu, bố cục năm phần 1 Tổng quan > 2 Cơ sở lý thuyết > 3 Mô hình đề xuất > 4 Thực nghiệm > 5 Kết luận, 15 phút, tái dùng hình và lời từ v6. Bộ v7 mở thẳng tệp mẫu (bìa, slide NỘI DUNG SmartArt năm phần, liên hệ, cảm ơn; bỏ slide công trình công bố theo người dùng), slide nội dung nền trắng, logo IUH góc trái, tiêu đề in hoa xanh 2E58A6, chữ Times New Roman (`kltn_theme`). 23 slide chính (bìa, nội dung, 1.1–5.2, liên hệ, cảm ơn) và 11 slide phụ lục lấy từ v6. Bìa và slide liên hệ ghi email hai sinh viên và hai giảng viên do người dùng đưa; ngày giữ như mẫu 23/12/2026; lớp ghi KHDL18A (mẫu ghi DHKHDL18, người dùng xem lại). Nội dung ở `defense7_{overview,model,results}`, ghép ở `defense_v7`. Kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v7.{md,docx,pdf}` (Phát 1–11, Tính 12–23; khoảng 2.550 tiếng, 15 phút; slide 8, 18, 20 có thể bỏ). `check_style` không tính logo là hình minh họa. Không số mới, không train, không mở test.
 
 **Cập nhật 21/12/2026 (tiếp) — Slide v6 dùng hình ví dụ thay chữ, 19 slide chính.** Người dùng muốn mở rộng slide LBR bằng hình minh họa, thêm hình kết quả ở phần 4, làm lại bìa, slide nội dung và bài toán: "tất cả cần hình minh họa ví dụ thay vì dùng chữ". Bìa giữ chữ, nền mới giữ logo và mảng màu IUH, khung lục giác mang hình đề tài trên S-0009 (`y15_cover_bg`); nội dung là lộ trình năm chặng (`y16`); 1.1 là đầu vào → ba đầu ra trên S-0009 (`y17`; mô tả và câu trả lời ghi rõ là minh họa) — `figures_v6_story`. Phần LBR thay slide cơ chế bằng ba slide trên dự đoán ngoài mẫu thật của hệ cơ sở (`figures_v6_lbr`): 3.3 bốn bước trên S-0156 (`y11`), 3.4 sửa biên S-0443, 1/5 → 5/5 khớp (`y12`), 3.5 chấm lại S-0156, hộp 0,879 dưới ngưỡng 0,9 bị bỏ, 2/5 → 5/5 (`y13`); hai bản ghi là ví dụ chọn để minh họa, ghi trên slide, số khớp đối chiếu `event_counts_per_recording`. Phần 4 thêm F1 theo lớp trên tập kiểm tra (`z16`: 16 lớp tăng, 2 giảm, 3 bằng 0), ba câu hỏi thành ba biểu đồ (`z17`), kết luận có cặp cột F1 tăng, độ phủ không tăng (`z18`) — `figures_v6_results`, chỉ đọc tệp đánh giá đã lưu. Không còn slide chính chỉ có chữ. Lời đọc 2.580 tiếng (khoảng 15 phút; bỏ 6 slide ghi "có thể bỏ" còn khoảng 10–11 phút). Không số mới, không train, không mở test.
@@ -875,8 +877,9 @@ powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.build_defense_slides --style v6   # hội đồng 19 slide + 10 phụ lục, ghi chú từ kich_ban_bao_ve_hoi_dong_v6.md
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v6.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v6.md --main 19 --no-glossary --source report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v6.pptx --source report/KHOA_LUAN_v3.docx
-.venv/Scripts/python.exe -m scripts.build_defense_slides --style v7   # theo mẫu report/KLTN_Slide.pptx, 23 slide + 11 phụ lục, ghi chú từ kich_ban_bao_ve_hoi_dong_v7.md
-.venv/Scripts/python.exe -m scripts.thesis_slides.check_sync report/slide_bao_ve_hoi_dong_v7.pptx --script report/slide/kich_ban_bao_ve_hoi_dong_v7.md --main 23 --no-glossary --source report/KHOA_LUAN_v3.docx
+.venv/Scripts/python.exe -m scripts.build_defense_slides --style v7   # theo mẫu report/KLTN_Slide.pptx, 15 slide + 15 phụ lục (9 bảng của báo cáo v3), không ghi chú
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_numbers report/slide_bao_ve_hoi_dong_v7.pptx --source report/KHOA_LUAN_v3.docx
+.venv/Scripts/python.exe -m scripts.thesis_slides.check_style report/slide_bao_ve_hoi_dong_v7.pptx
 .venv/Scripts/python.exe -m scripts.thesis_slides.check_style --counts report/slide_bao_ve_hoi_dong_v3.pptx
 powershell -File scripts/export_pptx.ps1 -Pptx report/slide_bao_ve_hoi_dong_v3.pptx -Pdf report/slide_bao_ve_hoi_dong_v3.pdf
 ```
@@ -923,6 +926,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-21 (tiếp 3) — Slide v7 rút gọn, phụ lục bảng
+
+Người dùng yêu cầu bỏ kịch bản, rút gọn, thêm phụ lục bảng và thay hình kiến trúc bằng hình trong báo cáo v3. Đọc danh mục bảng và các trang bảng của `KHOA_LUAN_v3.pdf` (trang in = trang PDF − 18), chép chữ và số theo bản in (tên hiển thị như "hệ cơ sở", "LBR chính"). Hình 1.2 gần vuông (2439×2550 px) nên đặt cao hết vùng dưới tiêu đề, không có câu ý chính. check_style bắt bốn slide bảng 123–152 tiếng (nới 160 cho riêng các slide đó) và một câu ghi chú 19 tiếng (rút). Xem ảnh xuất bằng PowerPoint: các bảng ở 14 pt không tràn. Gate: ruff sạch, pytest đủ.
 
 ### 2026-12-21 (tiếp 2) — Slide v7 theo mẫu của thầy
 
