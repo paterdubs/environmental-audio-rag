@@ -23,6 +23,7 @@ from pptx import Presentation
 from pptx.oxml.ns import qn
 
 from scripts.midterm_slides import kit
+from scripts.thesis_slides import derived
 
 SOURCES = [
     kit.ROOT / "report" / "Khoa_luan_environmental_audio_rag_ban_gon.docx",
@@ -117,9 +118,10 @@ def tokens(text: str) -> Iterable[tuple[str, str]]:
 
 def missing(pptx: Path, reference: str) -> list[tuple[int, str, str]]:
     found = []
+    derived_percents = derived.percent_tokens(reference)
     for index, text in slide_texts(pptx):
         for token, shown in tokens(text):
-            if token in EXTERNAL:
+            if token in EXTERNAL or token in derived_percents:
                 continue
             if "/" in token:
                 ok = _fraction_present(*token.split("/"), reference)

@@ -26,7 +26,8 @@ góc có bóng mờ, và họa tiết góc phải trên lấy từ bìa IUH (tam
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -205,6 +206,22 @@ def tracker(slide, section: int, *, count: int = SECTIONS, w: float = 0.34, h: f
         kit.box(slide, x + (index - 1) * (w + gap), 0.42, w, h, fill=color, line=None)
 
 
+@contextmanager
+def area(right: float) -> Iterator[None]:
+    """Tạm đặt lề phải của vùng nội dung (bộ v6 theo template IUH v2: dải chữ dọc ở mép phải).
+
+    Các hàm bố cục của module đọc `RIGHT`/`WIDTH` lúc gọi, nên chỉ cần đổi hai biến này; ra khỏi
+    khối thì trả lại giá trị cũ, các bộ khác dựng trong cùng tiến trình không bị ảnh hưởng.
+    """
+    global RIGHT, WIDTH
+    saved = RIGHT, WIDTH
+    RIGHT, WIDTH = right, right - LEFT
+    try:
+        yield
+    finally:
+        RIGHT, WIDTH = saved
+
+
 # ---------------------------------------------------------------- đo kích thước
 
 def _lines(text: str, w: float, size: float) -> int:
@@ -283,17 +300,19 @@ def figure_side(slide, path: Path, blocks: Sequence[Block], *, fig_w: float = 8.
     column(slide, col_x, top + (pic_h - col_h) / 2, col_w, blocks, gap=gap)
 
 
-def row(slide, y: float, blocks: Sequence[Block], *, x: float = LEFT,
-        w: float = WIDTH) -> float:
+def row(slide, y: float, blocks: Sequence[Block], *, x: float | None = None,
+        w: float | None = None) -> float:
     """Các khối chia đều theo hàng ngang; trả về chiều cao hàng."""
+    x = LEFT if x is None else x
+    w = WIDTH if w is None else w
     step = w / len(blocks)
     for index, block in enumerate(blocks):
         draw_block(slide, x + index * step, y, step - 0.4, block)
     return row_height(blocks, w)
 
 
-def row_height(blocks: Sequence[Block], w: float = WIDTH) -> float:
-    step = w / len(blocks)
+def row_height(blocks: Sequence[Block], w: float | None = None) -> float:
+    step = (WIDTH if w is None else w) / len(blocks)
     return max(block_height(b, step - 0.4) for b in blocks)
 
 
@@ -362,6 +381,6 @@ def words(slide, x: float, y: float, w: float, items: Sequence[str], *, size: in
 
 
 __all__ = ["AMBER", "BLUE", "CONTENT_TOP", "GREEN", "INK", "LEFT", "LEVELS", "MUTED", "NAVY", "Num",
-           "RED", "TOP", "WIDTH", "Word", "appendix_page", "column", "corner", "figure",
+           "RED", "TOP", "WIDTH", "Word", "appendix_page", "area", "column", "corner", "figure",
            "figure_row", "figure_side", "fit", "kicker", "page", "panel", "picture", "row",
            "text_rows", "tracker", "words"]

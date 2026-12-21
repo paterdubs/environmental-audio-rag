@@ -32,7 +32,7 @@ from pathlib import Path
 
 from pptx import Presentation
 
-from scripts.thesis_slides import check_numbers, glossary
+from scripts.thesis_slides import check_numbers, derived, glossary
 from scripts.thesis_slides.progress_v4 import SCRIPT, script_sections
 
 # Số cần đọc: thập phân, nghìn, phần trăm, phân số, số nguyên từ 10 trở lên. Không tính số dính
@@ -113,9 +113,10 @@ def banned_words(named_texts: Iterable[tuple[str, str]]) -> list[str]:
 
 def unsourced_script_numbers(script: str, reference: str) -> list[str]:
     found = []
+    derived_percents = derived.percent_tokens(reference)
     for line in script.splitlines():
         for token, shown in check_numbers.tokens(line):
-            if token in check_numbers.EXTERNAL:
+            if token in check_numbers.EXTERNAL or token in derived_percents:
                 continue
             if "/" in token:
                 ok = check_numbers._fraction_present(*token.split("/"), reference)

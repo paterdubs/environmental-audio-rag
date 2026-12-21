@@ -1,15 +1,17 @@
-"""Bộ bảo vệ bản v6: 19 slide chính cho buổi 10–15 phút, năm phần, cùng kiểu đơn giản của bộ v5.
+"""Bộ bảo vệ bản v6: 13 slide chính cho buổi 10–15 phút, năm phần, giao diện template IUH v2.
 
-Mạch theo người dùng (21/12): giới thiệu bài toán cho mọi thầy cô cùng hiểu, luồng bài toán, điểm
-mới LBR (bước ngoặt nhóm tìm ra), kết quả và độ đo, kết luận. GVHD và giảng viên phản biện đã nghe
-báo cáo chi tiết, nên phần lý thuyết, dữ liệu và biểu đồ từng câu hỏi chuyển xuống mười slide phụ
-lục (`defense6_appendix`), mở khi hội đồng hỏi. Mọi slide chính (trừ cảm ơn) có hình ví dụ thay cho
-chữ, theo yêu cầu người dùng 21/12. Bộ v5 giữ nguyên làm dự phòng.
+Mạch theo người dùng (21/12): giới thiệu bài toán, luồng xử lý, điểm mới LBR (bước ngoặt nhóm tìm
+ra), kết quả, kết luận. GVHD và giảng viên phản biện đã nghe báo cáo chi tiết. Sau góp ý 21/12 (khối
+lượng còn nhiều; chỉ giữ điểm chính và mức cải thiện tính bằng phần trăm), bộ chính còn 13 slide;
+slide chi tiết (ví dụ LBR trên bản ghi thật, độ đo, ba câu hỏi, độ phủ) chuyển xuống mười lăm slide
+phụ lục (`defense6_appendix`), mở khi hội đồng hỏi. Giao diện theo template IUH v2 người dùng đưa
+(`iuh_theme`); dải chữ dọc của template ở mép phải nên vùng nội dung hẹp lại (`plain.area`).
 
 Ghi chú người nói không viết trong mã: `apply_notes` đọc từng mục "## Slide N" (slide chính) và
 "## Phụ lục N" (phụ lục) của kịch bản `report/slide/kich_ban_bao_ve_hoi_dong_v6.md`. Số trên slide
-đối chiếu với bản nộp v3 (`report/KHOA_LUAN_v3.docx`):
-`check_sync --main 19 --no-glossary --source report/KHOA_LUAN_v3.docx`.
+đối chiếu với bản nộp v3 (`report/KHOA_LUAN_v3.docx`); phần trăm cải thiện là phép tính trên hai
+số của báo cáo (`derived`):
+`check_sync --main 13 --no-glossary --source report/KHOA_LUAN_v3.docx`.
 """
 
 from __future__ import annotations
@@ -24,6 +26,8 @@ from scripts.thesis_slides import (
     defense6_intro,
     defense6_lbr,
     defense6_results,
+    iuh_theme,
+    plain,
     progress_v4,
 )
 from scripts.thesis_slides.defense import FOOTER, INFO
@@ -31,16 +35,16 @@ from scripts.thesis_slides.defense import FOOTER, INFO
 SCRIPT = kit.ROOT / "report" / "slide" / "kich_ban_bao_ve_hoi_dong_v6.md"
 REFERENCE = kit.ROOT / "report" / "KHOA_LUAN_v3.docx"
 SECTIONS = {
-    1: "Giới thiệu bài toán",
-    2: "Luồng bài toán",
+    1: "Bài toán",
+    2: "Luồng xử lý",
     3: "Điểm mới: LBR",
-    4: "Kết quả và độ đo",
+    4: "Kết quả",
     5: "Kết luận",
 }
 SLIDES = [*defense6_intro.SLIDES, *defense6_lbr.SLIDES, *defense6_results.SLIDES]
 TOTAL = len(SLIDES)
 APPENDIX = defense6_appendix.APPENDIX
-# Slide không có hình, có chủ ý: chỉ còn hai slide chữ ở phụ lục.
+# Slide không có ảnh, có chủ ý: mục lục (vẽ bằng shape) và hai slide chữ ở phụ lục.
 TEXT_SLIDES = (defense6_intro.TEXT_SLIDES | defense6_lbr.TEXT_SLIDES
                | defense6_results.TEXT_SLIDES | defense6_appendix.TEXT_SLIDES)
 WORD_OVERRIDES = defense6_appendix.WORD_OVERRIDES
@@ -73,8 +77,9 @@ def apply_notes(pres, path: Path = SCRIPT) -> None:
 
 
 def build_slides(deck: Deck) -> None:
-    for make in [*SLIDES, *APPENDIX]:
-        make(deck)
+    with plain.area(iuh_theme.CONTENT_RIGHT):
+        for make in [*SLIDES, *APPENDIX]:
+            make(deck)
     apply_notes(deck.pres)
 
 

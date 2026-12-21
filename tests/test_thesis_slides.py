@@ -247,11 +247,18 @@ def test_defense_v5_simple_deck_matches_its_script(tmp_path: Path):
 V6_FIGURES = sorted({
     *V5_FIGURES,
     *[ui.SLIDE_FIG / f"{name}.png" for name in (
-        "y10_flow", "y11_lbr_steps", "y12_lbr_refine", "y13_lbr_rescore", "y15_cover_bg",
-        "y16_agenda", "y17_problem", "z14a_oof_models", "z14b_oof_lbr", "z15_fn_breakdown",
-        "z16_per_class", "z17_questions", "z18_conclusion")],
+        "y10_flow", "y12_lbr_refine", "y13_lbr_rescore", "y17_problem", "y18_lbr_idea",
+        "z14a_oof_models", "z14b_oof_lbr", "z15_fn_breakdown", "z16_per_class",
+        "z17_questions", "z18_conclusion", "z19_lbr_gain")],
+    *[ui.SLIDE_FIG / f"iuh2_{kind}.jpg" for kind in ("cover", "content", "blue", "end")],
     ui.ROOT / "report" / "gon3_figures" / "n10_lbr_example.png",
 })
+
+
+def _tags(slides, title: str) -> str:
+    """Nhãn mức đóng góp (khung "Tags" trên dòng ý chính) của slide có tiêu đề `title`."""
+    slide = next(s for s in slides if _title(s) == title)
+    return next(sh.text_frame.text for sh in slide.shapes if sh.name == "Tags")
 
 
 @pytest.mark.skipif(not (defense_v6.REFERENCE.exists() and all(p.exists() for p in V6_FIGURES)),
@@ -261,8 +268,9 @@ def test_defense_v6_council_deck_matches_its_script(tmp_path: Path):
     build_defense_slides.build(path, "v6")
     reference = check_numbers.corpus([defense_v6.REFERENCE])
 
-    assert defense_v6.TOTAL == 19
-    assert len(defense_v6.APPENDIX) == 10
+    # Bản rút gọn 21/12: 13 slide chính, phần chi tiết chuyển xuống phụ lục để hỏi đáp.
+    assert defense_v6.TOTAL == 13
+    assert len(defense_v6.APPENDIX) == 15
     pres = Presentation(str(path))
     slides = list(pres.slides)
     assert len(slides) == defense_v6.TOTAL + len(defense_v6.APPENDIX)
@@ -270,27 +278,54 @@ def test_defense_v6_council_deck_matches_its_script(tmp_path: Path):
         joined = _texts(slide)
         assert "**" not in joined and "`" not in joined, index
         assert slide.notes_slide.notes_text_frame.text.strip(), index
-    # Số trên slide và trong kịch bản lấy từ bản nộp mới nhất (báo cáo v3), không từ bản gọn.
+        # Theme IUH v2: mỗi slide có ảnh nền của mẫu, đặt dưới mọi hình khác.
+        assert any(sh.name == "Background" for sh in slide.shapes), index
+    # Số trên slide và trong kịch bản lấy từ bản nộp mới nhất (báo cáo v3); phần trăm tăng
+    # tương đối chỉ được chấp nhận khi cả hai số gốc có trong báo cáo (`derived`).
     assert check_numbers.missing(path, reference) == []
     assert check_style.problems(path, defense_v6.TEXT_SLIDES, check_style.limits_for(path)) == []
     assert check_sync.problems(path, defense_v6.SCRIPT, reference, main=defense_v6.TOTAL,
                                glossary_rules=False) == []
-    # 10–15 phút trình bày: lời đọc 19 slide chính không quá 2.600 tiếng (khoảng 15 phút).
+    # Khoảng 10 phút trình bày: lời đọc 13 slide chính không quá 1.900 tiếng.
     spoken = sum(len(s.notes_slide.notes_text_frame.text.split())
                  for s in slides[:defense_v6.TOTAL])
-    assert spoken <= 2600
+    assert spoken <= 1900
     titles = {n: _title(s) for n, s in enumerate(slides, start=1)}
     limits = dict(defense_v6.WORD_OVERRIDES)
     counts = dict(check_style.word_counts(path))
     assert all(counts[n] <= limits.get(titles[n], 80) for n in range(2, defense_v6.TOTAL))
-    # Năm phần theo mạch người dùng duyệt; slide tìm ra chỗ hỏng và LBR mang nhãn đóng góp.
-    assert "NHÓM TÌM RA" in _kicker(slides, "3.2 Tìm ra chỗ hỏng: biên hộp")
-    assert "NHÓM ĐỀ XUẤT" in _kicker(slides, "3.3 LBR: bốn bước trên một bản ghi")
-    # Theo yêu cầu dùng hình ví dụ thay cho chữ: mọi slide chính trừ cảm ơn đều có hình.
-    assert defense_v6.TEXT_SLIDES.isdisjoint(titles[n] for n in range(1, defense_v6.TOTAL))
-    appendix_kicker = next(sh.text_frame.text for sh in slides[defense_v6.TOTAL].shapes
-                           if sh.has_text_frame and sh.text_frame.text.startswith("PHỤ LỤC "))
-    assert "DÀNH CHO HỎI ĐÁP" in appendix_kicker
+    # Tiêu đề ngắn, đánh số theo năm phần; LBR mang nhãn nhóm đề xuất.
+    assert "NHÓM TÌM RA" in _tags(slides, "3.2 Tìm nguyên nhân")
+    assert "NHÓM ĐỀ XUẤT" in _tags(slides, "3.3 Ý tưởng LBR")
+    assert all(len(titles[n].split()) <= 7 for n in range(3, defense_v6.TOTAL))
+    # Phần trăm cải thiện nằm ngay trên slide kết quả.
+    test_slide = next(s for s in slides if _title(s) == "4.1 Kết quả trên tập kiểm tra")
+    assert "+64%" in _texts(test_slide) and "+72%" in _texts(test_slide)
+    # Slide chữ duy nhất là mục lục; mọi slide nội dung khác có hình.
+    main_titles = {titles[n] for n in range(1, defense_v6.TOTAL + 1)}
+    assert defense_v6.TEXT_SLIDES & main_titles == {"Nội dung"}
+    footer = _texts(slides[defense_v6.TOTAL])
+    assert "Phụ lục 1 ·" in footer and "dùng khi được hỏi" in footer
+
+
+def test_derived_percent_only_when_both_sources_present():
+    from scripts.thesis_slides import derived
+
+    assert derived.relative_gain("0,1806", "0,2965") == 64
+    assert derived.relative_gain("0,1366", "0,2356") == 72
+    assert derived.relative_gain("0,2342", "0,3332") == 42
+    assert derived.percent_tokens("F1 0,1806 → 0,2965") == {"64%"}
+    assert derived.percent_tokens("F1 0,1806") == set()
+
+
+def test_plain_area_restores_layout_bounds():
+    from scripts.thesis_slides import plain
+
+    before = (plain.RIGHT, plain.WIDTH)
+    with plain.area(10.0):
+        assert plain.RIGHT == 10.0
+        assert plain.WIDTH == 10.0 - plain.LEFT
+    assert (plain.RIGHT, plain.WIDTH) == before
 
 
 @pytest.mark.skipif(not (SOURCES_READY and all(p.exists() for p in V3_FIGURES)),

@@ -14,6 +14,7 @@ Cùng kiểu với bộ v5 (nền trắng, Arial, ít chữ); chữ to hơn vì 
 - Bìa, lộ trình và bài toán (`y15`–`y17`): `figures_v6_story`.
 - LBR qua ví dụ thật trên dự đoán ngoài mẫu (`y11`–`y13`): `figures_v6_lbr`.
 - Kết quả trực quan (`z16` F1 theo lớp, `z17` ba câu hỏi, `z18` kết luận): `figures_v6_results`.
+- Sơ đồ ý tưởng LBR (`y18`) và mức tăng phần trăm trên tập kiểm tra (`z19`): `figures_v6_simple`.
 
     .venv/Scripts/python.exe -m scripts.thesis_slides.figures_v6
 """
@@ -26,7 +27,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-from scripts.thesis_slides import figures_v6_lbr, figures_v6_results, figures_v6_story
+from scripts.thesis_slides import (
+    figures_v6_lbr,
+    figures_v6_results,
+    figures_v6_simple,
+    figures_v6_story,
+)
 from scripts.thesis_slides.figures import BLUE, GRAY, GREEN, NAVY, OUT, RED, TEXT
 from scripts.thesis_slides.figures_v5 import BG, LINE
 
@@ -224,6 +230,7 @@ def main() -> None:
     figures_v6_story.story_figures(OUT)
     figures_v6_lbr.lbr_figures(OUT)
     figures_v6_results.result_figures(OUT)
+    figures_v6_simple.simple_figures(OUT)
     print(f"Đã ghi hình v6 vào {OUT}")
 
 

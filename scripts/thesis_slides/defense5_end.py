@@ -66,7 +66,7 @@ def comparison_body(slide) -> None:
     other_x = LEFT + 0.2 + head_w + col_gap
     other_w = 5.0
     ours_x = other_x + other_w + col_gap
-    ours_w = RIGHT - ours_x
+    ours_w = plain.RIGHT - ours_x
     size, header_h = 17, 0.42
     height = 2 * plain._line_h(size) + 0.26
     y = plain.CONTENT_TOP + (plain.CONTENT_H - header_h - height * len(COMPARISON)) / 2
@@ -75,7 +75,7 @@ def comparison_body(slide) -> None:
     y += header_h
     middle = MSO_ANCHOR.MIDDLE
     for topic, other, ours in COMPARISON:
-        kit.box(slide, LEFT + 0.2, y, RIGHT - LEFT - 0.2, 0.012, fill=kit.LINE, line=None)
+        kit.box(slide, LEFT + 0.2, y, plain.RIGHT - LEFT - 0.2, 0.012, fill=kit.LINE, line=None)
         kit.text(slide, LEFT + 0.2, y, head_w, height, topic, size=18, bold=True, color=NAVY,
                  anchor=middle)
         kit.text(slide, other_x, y, other_w, height, other, size=size, color=MUTED, space=2,

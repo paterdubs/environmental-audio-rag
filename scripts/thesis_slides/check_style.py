@@ -70,7 +70,8 @@ def _slide_problems(index: int, slide, text_slides: frozenset[str], limits: Limi
             if sizes and min(sizes) < limits.min_pt * 100:
                 found.append(f"slide {index}: biểu đồ có chữ {min(sizes) / 100:g} pt")
         elif shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
-            has_visual = True
+            # Ảnh nền template (bộ v6, `iuh_theme.background`) không phải hình minh họa.
+            has_visual = has_visual or shape.name != "Background"
         elif shape.has_table:
             has_visual = has_visual or appendix
             for cell in _table_cells(shape):

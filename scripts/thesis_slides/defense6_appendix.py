@@ -1,15 +1,26 @@
-"""Bộ hội đồng v6: mười slide phụ lục, không trình bày, mở khi hội đồng hỏi.
+"""Bộ hội đồng v6: mười lăm slide phụ lục, không trình bày, mở khi hội đồng hỏi.
 
-Bộ chính chỉ 16 slide nên những gì bộ v5 có mà v6 bỏ (kiến trúc chi tiết, dữ liệu, kiểm trùng, quá
+Bộ chính chỉ 13 slide nên những gì bộ v5 có mà v6 bỏ (kiến trúc chi tiết, dữ liệu, kiểm trùng, quá
 trình cải thiện, biểu đồ từng câu hỏi, so với văn liệu) nằm ở đây, dùng lại nguyên thân slide v5.
-Thêm hai slide cho câu hỏi dễ gặp về LBR: một hộp thật được sửa ra sao (S-0446) và cái giá của LBR
-chính. Ghi chú người nói đọc từ các mục "## Phụ lục N" của kịch bản v6.
+Sau góp ý 21/12 (bớt khối lượng), các slide chi tiết của bộ chính cũng chuyển xuống đây: hai ví dụ
+LBR trên bản ghi thật, độ đo, ba câu hỏi nghiên cứu, độ phủ sự kiện. Thứ tự: LBR trước (câu hỏi dễ
+gặp nhất), rồi kết quả, rồi hệ thống và dữ liệu. Ghi chú người nói đọc từ các mục "## Phụ lục N" của
+kịch bản v6.
 """
 
 from __future__ import annotations
 
 from scripts.midterm_slides.deck import Deck
-from scripts.thesis_slides import defense5_end, defense5_intro, defense5_results, plain, ui
+from scripts.thesis_slides import (
+    defense5_end,
+    defense5_intro,
+    defense5_results,
+    defense6_lbr,
+    defense6_results,
+    iuh_theme,
+    plain,
+    ui,
+)
 from scripts.thesis_slides.plain import GREEN, NAVY, RED, Num
 
 GON3 = ui.GON.parent / "gon3_figures"
@@ -20,27 +31,27 @@ WORD_OVERRIDES = ((COMPARE_TITLE, 105),)
 
 
 def architecture(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Kiến trúc hệ thống",
+    slide = iuh_theme.appendix_page(deck, "Kiến trúc hệ thống",
                                 "Huấn luyện một lần rồi khóa; khi phục vụ có hai luồng")
     defense5_intro.overview_body(slide)
 
 
 def datasets(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Hai bộ dữ liệu: DataSEC và DataSED",
+    slide = iuh_theme.appendix_page(deck, "Hai bộ dữ liệu: DataSEC và DataSED",
                                 "Một bộ nhãn yếu để học thêm, một bộ nhãn mạnh để đo kết quả",
                                 tags=("reuse",))
     defense5_intro.datasets_body(slide)
 
 
 def dedup(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Kiểm trùng và chia tập",
+    slide = iuh_theme.appendix_page(deck, "Kiểm trùng và chia tập",
                                 "Kiểm trùng giữa hai bộ dữ liệu trước khi chia tập",
                                 tags=("extend", "found"))
     defense5_intro.dedup_body(slide)
 
 
 def lbr_example(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Ví dụ LBR: bản ghi S-0446",
+    slide = iuh_theme.appendix_page(deck, "Ví dụ LBR: bản ghi S-0446",
                                 "Một hộp thật ở tập phát triển, lớp workshop", tags=("propose",))
     plain.figure_row(slide, GON3 / "n10_lbr_example.png", [
         Num("0,92 s", "cSEBB mở hộp sớm hơn nhãn", NAVY, 30),
@@ -50,7 +61,7 @@ def lbr_example(deck: Deck) -> None:
 
 
 def lbr_cost(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, COST_TITLE,
+    slide = iuh_theme.appendix_page(deck, COST_TITLE,
                                 "Đặt biên khớp hơn nhưng không tìm thêm sự kiện thật",
                                 tags=("propose",))
     plain.text_rows(slide, [
@@ -64,25 +75,25 @@ def lbr_cost(deck: Deck) -> None:
 
 
 def journey(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Quá trình cải thiện qua các phiên bản",
+    slide = iuh_theme.appendix_page(deck, "Quá trình cải thiện qua các phiên bản",
                                 "Mỗi phiên bản sửa một nguyên nhân đã đo được")
     defense5_results.journey_body(slide)
 
 
 def rq1(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Câu hỏi 1: học thêm trên DataSEC",
+    slide = iuh_theme.appendix_page(deck, "Câu hỏi 1: học thêm trên DataSEC",
                                 "Chưa có bằng chứng DataSEC giúp; AudioSet thì giúp rõ")
     defense5_results.rq1_body(slide)
 
 
 def rq2(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Câu hỏi 2: mô tả có ràng buộc",
+    slide = iuh_theme.appendix_page(deck, "Câu hỏi 2: mô tả có ràng buộc",
                                 "Lỗi còn lại đến từ bước phát hiện", tags=("extend",))
     defense5_results.rq2_body(slide)
 
 
 def rq3(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, "Câu hỏi 3: truy hồi kết hợp",
+    slide = iuh_theme.appendix_page(deck, "Câu hỏi 3: truy hồi kết hợp",
                                 "Chế độ bổ sung lấp chỗ trống do bỏ sót", tags=("extend",))
     # Bộ v5 ghi tỷ lệ 29–57% kết quả bổ sung thỏa bộ lọc; bản v3 chỉ còn số đó trên hình, nên
     # slide này dùng tỷ lệ 27% của chế độ chỉ ngữ nghĩa, có trong lời văn bản v3 (mục 6.5).
@@ -94,12 +105,13 @@ def rq3(deck: Deck) -> None:
 
 
 def comparison(deck: Deck) -> None:
-    slide = plain.appendix_page(deck, COMPARE_TITLE)
+    slide = iuh_theme.appendix_page(deck, COMPARE_TITLE)
     defense5_end.comparison_body(slide)
 
 
-APPENDIX = [architecture, datasets, dedup, lbr_example, lbr_cost, journey, rq1, rq2, rq3,
-            comparison]
+APPENDIX = [defense6_lbr.refine, defense6_lbr.rescore, lbr_example, lbr_cost,
+            defense6_results.coverage, defense6_results.metrics, defense6_results.questions,
+            rq1, rq2, rq3, architecture, datasets, dedup, journey, comparison]
 TEXT_SLIDES = frozenset({COST_TITLE, COMPARE_TITLE})
 
 __all__ = ["APPENDIX", "TEXT_SLIDES", "WORD_OVERRIDES"]
