@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 22/12/2026 — Hình tổng quan hệ thống bản rút gọn, ba kiểu để chọn (`report/gon4_figures/o01v4{a,b,c}_system_overview.png`).** Người dùng thấy Hình 1.2 (v2, 31 hộp, 20,6 cm) quá to; muốn chỉ luồng chính của ba chức năng, chu trình huấn luyện và đánh giá chuẩn, mũi tên đúng, rẽ nhánh ở chỗ hai đầu vào/hai đầu ra, phát hiện + sinh mô tả một khối, hỏi đáp tách riêng. `scripts.build_system_overview_v4` vẽ 21 hộp (15,5 × 14,0 cm), ba kiểu: a chữ kiểu bài báo (bản chính đã thống nhất), b có hình minh họa và logo (17,0 cm), c khối tô màu theo chức năng. Rẽ nhánh đúng mã: chia tập → huấn luyện và tập kiểm tra giữ riêng tới N7; dòng thời gian → mô tả và tài liệu; câu hỏi → LLM (bộ lọc F) và BGE-M3, hợp ở truy hồi; tham số đã khóa đi xuống 1.5–1.7, 1.8, 1.9. Bước phụ gộp theo khoảng số nên số hiệu vẫn khớp Chương 4. Bản cân bằng trước đó `o01v3` (25 hộp) cũng giữ. **Chưa thay** hình trong báo cáo v3 và slide: chờ người dùng chọn kiểu (khi thay phải sửa câu 'mỗi bước một hộp' ở `report/gon4_src/01_gioi_thieu.md`). Không số mới, không train, không mở test.
+
 **Cập nhật 21/12/2026 (tiếp 5) — Slide v7: phần Cơ sở lý thuyết làm lại.** Người dùng thấy phần 2 không ổn, muốn giới thiệu nhanh ba chức năng chính rồi học chuyển giao và độ đo, bỏ giải mã có ràng buộc. Phần 2 nay ba slide: 2.1 Ba chức năng chính (hình mới `report/slide_figures/z22_three_functions.png`, `figures_v7.functions_figure`: trên S-0009, sóng âm → dòng thời gian → câu mô tả, câu hỏi → đoạn thời gian; mô tả và câu trả lời là minh họa, cùng câu với y17), 2.2 Học chuyển giao (y02, AudioSet hơn 5.000 giờ, 527 lớp theo mục 2.4 báo cáo v3), 2.3 Độ đo (x04; mỗi chức năng một thước đo: F1 theo sự kiện và độ phủ, tỷ lệ ảo giác và bỏ sót, nDCG@10 và khẳng định thiếu bằng chứng). Bộ chính 17 slide, phụ lục 16. Không số mới, không train, không mở test.
 
 **Cập nhật 21/12/2026 (tiếp 4) — Slide v7 thêm trang so LBR chính và LBR ứng dụng.** Người dùng muốn F1 của LBR chính và LBR ứng dụng trên cùng một trang. Slide chính mới 4.3 "LBR chính và LBR ứng dụng" (ba câu hỏi đổi thành 4.4): hình `report/slide_figures/z20_lbr_configs.png` (`scripts.thesis_slides.figures_v7`, đọc `docs/measurements/calibration_20261123.json`) gồm năm ô F1 micro 0,2 s, F1 macro, F1 micro 1 s, F1 theo đoạn 1 s, độ phủ sự kiện cho hệ cơ sở, LBR chính, LBR ứng dụng ở điểm F1 và ở điểm ưu tiên phát hiện; số lớn 0,2965 (LBR chính) và 0,8203 (độ phủ LBR ứng dụng ưu tiên phát hiện). Phụ lục thêm Bảng 6.7 "F1 theo bốn cách đo" kèm hàng đồng thuận hai lần gán nhãn. Slide 5.1 kết luận thay hình z18 bằng z21 (F1 theo sự kiện và độ phủ sự kiện của hệ cơ sở, LBR chính, LBR ứng dụng ở điểm ưu tiên phát hiện) và chỉ còn từ khóa, vì người dùng giải thích bằng lời. Nay 16 slide chính, 16 phụ lục, mười bảng. Số khớp Bảng 6.6, 6.7 của báo cáo v3. Không số mới, không train, không mở test.
@@ -858,6 +860,7 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.check_midterm_docx --docx report/KHOA_LUAN_v2.docx --source report/gon3_src
 
 # ==== Báo cáo version 3 rút gọn (report/gon4_src → report/KHOA_LUAN_v3.{docx,pdf}) ====
+.venv/Scripts/python.exe -m scripts.build_system_overview_v4     # hình tổng quan rút gọn, ba kiểu a/b/c → report/gon4_figures/o01v4*_system_overview (cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon4_src --output report/KHOA_LUAN_v3.docx --bibliography report/gon_src/bibliography.bib
 .venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon3_figures/o01v2_system_overview.png=15.5 --width report/gon_figures/o02_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
 powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
@@ -931,6 +934,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-22 — Hình tổng quan rút gọn, ba kiểu
+
+Người dùng duyệt kế hoạch và cho chạy tự động qua đêm, sáng tự chọn một trong ba kiểu. Trước khi vẽ, đối chiếu luồng trong mã: `retrieval.py` gọi bộ hiểu câu hỏi và nhúng câu hỏi rồi `store.search(filters, vector)`; `build_document(caption, timeline)` nhận cả mô tả lẫn sự kiện; `MAX_CITED = 3`. Tự bắt khi xem ảnh: nhãn hai nhánh của dòng thời gian nằm đè viền dải sinh mô tả (dời vào hàng tên dải); chú giải ghi khâu A là "bổ sung" trong khi báo cáo gọi là "ghép bằng chứng" (sửa theo báo cáo). Ruff trên toàn repo báo 3 lỗi ở `scripts/thesis_slides/derive_v8.py`, `pptx_ops.py`: tệp chưa commit của một phiên khác đang làm slide v8, không đụng tới. Gate: pytest 1392 pass.
 
 ### 2026-12-21 (tiếp 5) — Slide v7: Cơ sở lý thuyết giới thiệu nhanh
 
