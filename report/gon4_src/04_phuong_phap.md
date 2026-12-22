@@ -1,6 +1,6 @@
 # PHƯƠNG PHÁP
 
-Hệ thống có ba chức năng, đúng như tên đề tài: phát hiện sự kiện, sinh mô tả và truy vấn. Tệp âm thanh thành sự kiện, sự kiện thành mô tả, rồi sự kiện và mô tả vào kho để trả lời câu hỏi. Chương đi theo đường đó: mục 4.1 cho bức tranh chung, mục 4.2 là mô hình phân loại trên DataSEC, mục 4.3 đến 4.5 là chức năng phát hiện (mô hình SED, ghép hộp sự kiện bằng cSEBB, và LBR do nhóm đề xuất), mục 4.6 là sinh mô tả, mục 4.7 là truy vấn bằng RAG, mục 4.8 là cách đánh giá. Mỗi bước mang đúng số hiệu của nó trên ⟪fig:overview⟫, ví dụ bước 1.9 là LBR.
+Hệ thống có ba chức năng, đúng như tên đề tài: phát hiện sự kiện, sinh mô tả và truy vấn. Tệp âm thanh thành sự kiện, sự kiện thành mô tả, rồi sự kiện và mô tả vào kho để trả lời câu hỏi. Chương đi theo đường đó: mục 4.1 cho bức tranh chung, mục 4.2 là mô hình phân loại trên DataSEC, mục 4.3 đến 4.5 là chức năng phát hiện (mô hình SED, ghép hộp sự kiện bằng cSEBB, và LBR do nhóm đề xuất), mục 4.6 là sinh mô tả, mục 4.7 là truy vấn bằng RAG, mục 4.8 là cách đánh giá. Các bước được đánh số theo từng chức năng (bảng dưới), ví dụ bước 1.9 là LBR. ⟪fig:overview⟫ gộp các bước phụ vào một hộp nên không ghi số.
 
 ## Luồng xử lý tổng thể
 
@@ -12,7 +12,7 @@ Hệ thống có ba chức năng, đúng như tên đề tài: phát hiện sự
 
 @@COLWIDTHS:19,37,22,22@@
 
-| Chức năng | Đầu vào → đầu ra | Bước trên ⟪fig:overview⟫ | Mục |
+| Chức năng | Đầu vào → đầu ra | Các bước | Mục |
 |---|---|---|---|
 | Ngoại tuyến | DataSEC, DataSED → trọng số mô hình, tham số cSEBB và LBR đã khóa | N1 đến N7 | Chương 3; mục 4.3 đến 4.5 |
 | 1. Phát hiện sự kiện | tệp âm thanh → dòng thời gian sự kiện (lớp, lúc bắt đầu, lúc kết thúc, điểm) | 1.1 đến 1.10 | mục 4.3 đến 4.5 |
@@ -54,7 +54,7 @@ Mô hình SED dự đoán xác suất của 21 lớp tại từng khung trên c�
 
 ### Các bước suy luận
 
-Khi người dùng tải một tệp lên, bảy bước đầu của chức năng phát hiện (1.1 đến 1.7 trên ⟪fig:overview⟫) cho ra ma trận xác suất $P$ của cả bản ghi:
+Khi người dùng tải một tệp lên, bảy bước đầu của chức năng phát hiện (các bước 1.1 đến 1.7) cho ra ma trận xác suất $P$ của cả bản ghi:
 
 - 1.1, kiểm tệp: nhận bốn định dạng (Chương 5), không quá 50 MB và 600 s; tính mã băm SHA-256, tệp đã có thì trả lại bản ghi cũ.
 - 1.2, chuẩn hóa: đổi về đơn kênh 16 kHz, 16 bit như lúc huấn luyện.

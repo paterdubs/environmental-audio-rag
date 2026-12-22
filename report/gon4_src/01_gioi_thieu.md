@@ -113,9 +113,9 @@ Từ đó nhóm rút ra một luận điểm: **mô tả và câu trả lời đ
 
 Chương 2 trình bày kiến thức nền và cách đo, Chương 3 dữ liệu, Chương 4 phương pháp, Chương 5 hệ thống đã xây dựng, Chương 6 kết quả (kể cả kết quả âm tính), Chương 7 kết luận. Chi tiết tái lập nằm ở Phụ lục B.
 
-⟪fig:overview⟫ tóm tắt cả hệ thống, mỗi bước một hộp. Phần trên là bảy bước huấn luyện (N1 đến N7), chạy một lần trên bộ xử lý đồ họa (Graphics Processing Unit – GPU); kết quả được khóa rồi nạp vào phần phục vụ ở dưới. Ở phần dưới, người dùng làm việc qua giao diện web và dịch vụ giao diện lập trình ứng dụng (Application Programming Interface – API). Ba khung giữa là ba chức năng: phát hiện (bước 1.1 đến 1.10), sinh mô tả (2.1 đến 2.5) và hỏi đáp bằng RAG (3.1 đến 3.8); bên phải là kho sự kiện. Hộp vàng nhạt có tham số học được hoặc đã chọn rồi khóa; hộp xám là phép tính cố định. Hai hộp viền đậm là LBR, phần nhóm đề xuất (N6 khi học, 1.9 khi chạy). Chữ R, A, G ở góc hộp chỉ ba khâu của RAG: truy hồi, ghép bằng chứng và sinh câu trả lời. Chương 4 trình bày từng bước theo đúng số hiệu này.
+⟪fig:overview⟫ tóm tắt cả hệ thống. Khung trên cùng là chu trình huấn luyện và đánh giá, gồm bảy bước chạy một lần trên bộ xử lý đồ họa (Graphics Processing Unit – GPU). Tập kiểm tra được giữ riêng đến bước đánh giá cuối; các tham số đã khóa (mũi tên nét đứt) được nạp vào phần phục vụ ở dưới. Phần dưới là ba chức năng. Người dùng làm việc qua giao diện web và dịch vụ giao diện lập trình ứng dụng (Application Programming Interface – API). Phát hiện sự kiện và sinh mô tả nằm chung một khối, vì dòng thời gian của bước phát hiện là đầu vào của bước sinh mô tả; hỏi đáp bằng RAG là khối riêng; bên phải là kho sự kiện. Chấm tròn đặc là chỗ một đầu ra rẽ thành hai nhánh. Hộp vàng nhạt có tham số học được hoặc đã chọn rồi khóa; hộp xám là phép tính cố định. Hộp viền đậm là LBR, phần nhóm đề xuất. Chữ R, A, G ở góc hộp chỉ ba khâu của RAG: truy hồi, ghép bằng chứng và sinh câu trả lời. Hình gộp các bước phụ vào một hộp; Chương 4 đánh số đầy đủ từng bước (N1 đến N7 khi huấn luyện, 1.1 đến 1.10 khi phát hiện, 2.1 đến 2.5 khi sinh mô tả, 3.1 đến 3.8 khi hỏi đáp).
 
-![](report/gon3_figures/o01v2_system_overview.png){width=15.5cm}
+![](report/gon4_figures/o01v4d_system_overview.png){width=15.5cm}
 
 @@CAP:fig:overview|Tổng quan hệ thống@@
 
