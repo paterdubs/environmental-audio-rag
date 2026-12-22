@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 22/12/2026 (tiếp 3) — Tài liệu giải thích hai sơ đồ (`report/giai_thich_hai_so_do.{docx,pdf}`, 25 trang).** Người dùng muốn hiểu sâu Hình 1.2 và Hình 4.1 để ôn bảo vệ: từng ô làm gì, vào, ra, bên trong, ví dụ, vì sao; mỗi phép tính của Hình 4.1 có công thức và số thật. Ví dụ chạy lại đúng hệ đang phục vụ trên CPU cho 20 bản ghi TRAIN của ứng dụng minh họa (`report/giai_thich_so_do/trace_pipeline.py`, số sự kiện khớp `demo_seed_20261123`), bản ghi xuyên suốt S-0574 (tính tay $P$ tại 18,00 s = 0,5778 trùng hệ thống; 11 hộp qua LBR, gộp còn 9 sự kiện); bốn câu hỏi chạy thật qua Qwen3.5-9B và BGE-M3 trên kho 20 bản ghi trong bộ nhớ (`qa_examples.py`). Tài liệu ghi rõ ví dụ là bản ghi tập huấn luyện nên chỉ minh họa cơ chế; mọi số kết quả lấy từ báo cáo v3. Ghi nhận khi chạy: chữ "sau đó" trong câu trả lời chỉ nghĩa là bắt đầu muộn hơn (có thể chồng nhau), và câu trả lời không rào đón bằng chứng điểm thấp. Dựng bằng `report/giai_thich_so_do/build_docx.py` (Pandoc + python-docx) rồi `update_docx_fields.ps1`. Không số mới, không train, không mở test.
+
 **Cập nhật 22/12/2026 (tiếp 2) — Hình 4.1 chuỗi phép tính vẽ lại cho khớp hình tổng quan (`report/gon4_figures/o02v4_operation_chain.png`, `scripts.build_operation_chain_v4`).** Ba khung theo ba chức năng (1. Phát hiện gồm cả hậu xử lý, 2. Sinh mô tả, 3. Hỏi đáp); dòng thời gian rẽ vào bước mô tả và tài liệu $d$ (mô tả + sự kiện, đúng `build_document`); câu hỏi rẽ LLM → F (trên) và BGE-M3 → u (dưới), hợp ở truy hồi, $e_r$ đi xuống từ khung sinh mô tả; thêm bằng chứng và câu trả lời theo mẫu ≤ 3 bản ghi (`MAX_CITED`); cSEBB tô vàng như hình tổng quan; phân số ghi 1/5 (⅕ cũ trông như ⅓). Hình cũ `report/gon_figures/o02_operation_chain.*` giữ cho báo cáo v2 và slide cũ. Báo cáo v3 vẫn 110 trang: hình đặt trước Bảng 4.2, Bảng 4.3 và 4.4 cho ngắt trang. Không số mới.
 
 **Cập nhật 22/12/2026 (chốt) — Hình tổng quan kiểu d đã thay vào báo cáo v3 (`report/KHOA_LUAN_v3.{docx,pdf}`, vẫn 110 trang, kiểm 30/30).** Người dùng chốt `o01v4d_system_overview.png`. Thay ảnh Hình 1.2 ở `report/gon4_src/01_gioi_thieu.md` và viết lại đoạn dẫn: chú giải màu, viền đậm, R/A/G, chấm rẽ nhánh nay nằm trong lời văn vì hình không còn chú giải; hình gộp bước phụ nên không ghi số, Chương 4 vẫn đánh số N1–N7, 1.1–1.10, 2.1–2.5, 3.1–3.8 (sửa ba chỗ ở `04_phuong_phap.md` từng trỏ số hiệu trên hình). Slide v7 và v8 chưa thay ảnh. Không số mới, không train, không mở test.
@@ -870,6 +872,7 @@ cd services/frontend && npm ci && npm test && npm run build
 # ==== Báo cáo version 3 rút gọn (report/gon4_src → report/KHOA_LUAN_v3.{docx,pdf}) ====
 .venv/Scripts/python.exe -m scripts.build_system_overview_v4     # hình tổng quan rút gọn, ba kiểu a/b/c → report/gon4_figures/o01v4*_system_overview (cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.build_operation_chain_v4    # Hình 4.1 chuỗi phép tính khớp hình tổng quan d → report/gon4_figures/o02v4_operation_chain (cần Node + Playwright)
+.venv/Scripts/python.exe report/giai_thich_so_do/build_docx.py   # tài liệu giải thích hai sơ đồ → report/giai_thich_hai_so_do.docx (ví dụ: trace_pipeline.py, qa_examples.py cần llama.cpp, plot_example.py)
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon4_src --output report/KHOA_LUAN_v3.docx --bibliography report/gon_src/bibliography.bib
 .venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon4_figures/o01v4d_system_overview.png=15.5 --width report/gon4_figures/o02v4_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
 powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
@@ -945,6 +948,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-22 — Tài liệu giải thích hai sơ đồ
+
+Người dùng cần giải thích từng ô của Hình 1.2 và Hình 4.1, kèm đầu vào, đầu ra và ví dụ, viết vào một tệp Word. Đối chiếu mã trước khi viết: phổ mel của Frame-MobileNet (0–7.000 Hz, Kaldi), $\Delta$ của cSEBB (16 khung mỗi phía), vector chấm lại 271 chiều (147 + 122 + 2), năm bảng ghi khi tải tệp. Tự bắt khi xem trang: mục lục tiếng Anh, trang gần trống do ngắt trang trước mọi chương, câu trích trong khối mã bị ngắt giữa chữ (đổi sang khối dòng có kiểu riêng), cột bảng chia đều làm số xuống dòng (chia theo độ dài nội dung), ngoặc kép JSON bị đổi thành ngoặc cong (thoát ký tự). Câu "tập kiểm tra dùng một lần" sửa theo đúng báo cáo: 42 lượt, mỗi cấu hình đã khóa một lần. Gate: ruff sạch, pytest 1397 pass.
 
 ### 2026-12-22 — Hình tổng quan rút gọn, ba kiểu
 

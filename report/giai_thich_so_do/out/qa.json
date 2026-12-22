@@ -1,0 +1,864 @@
+{
+ "corpus": [
+  "datased:S-0574",
+  "datased:S-0339",
+  "datased:S-0053",
+  "datased:S-0031",
+  "datased:S-0504",
+  "datased:S-0396",
+  "datased:S-0371",
+  "datased:S-0427",
+  "datased:S-0201",
+  "datased:S-0687",
+  "datased:S-0200",
+  "datased:S-0035",
+  "datased:S-0316",
+  "datased:S-0292",
+  "datased:S-0422",
+  "datased:S-0333",
+  "datased:S-0064",
+  "datased:S-0049",
+  "datased:S-0036",
+  "datased:S-0029"
+ ],
+ "k": 10,
+ "embedding_version": "BAAI/bge-m3@5617a9f61b02+doc-v1-template-en-vi",
+ "schema_variants": [
+  [
+   "classes_all"
+  ],
+  [
+   "temporal"
+  ],
+  [
+   "duration"
+  ]
+ ],
+ "n_messages": 10,
+ "system_prompt": "You convert an environmental-audio search question into one JSON filter.\nReturn JSON only. Use only class_id values from the supplied taxonomy and predicates from the\nsupplied predicate list. Do not answer the question. Preserve temporal direction: a is the event\ndescribed before/after/overlapping/within b. Use tolerance_s 0.0 unless the question states one.",
+ "temperature": 0.0,
+ "seed": 20260922,
+ "queries": [
+  {
+   "language": "vi",
+   "question": "Có tiếng chim trước tiếng còi xe không?",
+   "raw": "{\"temporal\": {\"predicate\": \"before\", \"a\": \"birds\", \"b\": \"horn\", \"tolerance_s\": 0.0}}",
+   "filters": {
+    "temporal": {
+     "predicate": "before",
+     "a": "birds",
+     "b": "horn",
+     "tolerance_s": 0.0
+    }
+   },
+   "u_norm": 1.0,
+   "cosine": [
+    [
+     "datased:S-0031",
+     0.6437242031097412
+    ],
+    [
+     "datased:S-0333",
+     0.6022390127182007
+    ],
+    [
+     "datased:S-0036",
+     0.6015660762786865
+    ],
+    [
+     "datased:S-0687",
+     0.6013972163200378
+    ],
+    [
+     "datased:S-0339",
+     0.6012858748435974
+    ],
+    [
+     "datased:S-0064",
+     0.6004365682601929
+    ],
+    [
+     "datased:S-0035",
+     0.5977956056594849
+    ],
+    [
+     "datased:S-0574",
+     0.5841481685638428
+    ],
+    [
+     "datased:S-0316",
+     0.5730808973312378
+    ],
+    [
+     "datased:S-0371",
+     0.5727664828300476
+    ],
+    [
+     "datased:S-0422",
+     0.5716854333877563
+    ],
+    [
+     "datased:S-0292",
+     0.5592101216316223
+    ],
+    [
+     "datased:S-0029",
+     0.558049201965332
+    ],
+    [
+     "datased:S-0049",
+     0.5556114315986633
+    ],
+    [
+     "datased:S-0201",
+     0.5512831807136536
+    ],
+    [
+     "datased:S-0504",
+     0.5497496128082275
+    ],
+    [
+     "datased:S-0053",
+     0.5430031418800354
+    ],
+    [
+     "datased:S-0200",
+     0.5111997723579407
+    ],
+    [
+     "datased:S-0427",
+     0.5101626515388489
+    ],
+    [
+     "datased:S-0396",
+     0.4720046818256378
+    ]
+   ],
+   "satisfying": [
+    "datased:S-0339",
+    "datased:S-0031"
+   ],
+   "vector_only": [
+    "datased:S-0031",
+    "datased:S-0333",
+    "datased:S-0036",
+    "datased:S-0687",
+    "datased:S-0339",
+    "datased:S-0064",
+    "datased:S-0035",
+    "datased:S-0574",
+    "datased:S-0316",
+    "datased:S-0371"
+   ],
+   "hybrid": [
+    "datased:S-0031",
+    "datased:S-0339"
+   ],
+   "backfill": [
+    "datased:S-0031",
+    "datased:S-0339",
+    "datased:S-0333",
+    "datased:S-0036",
+    "datased:S-0687",
+    "datased:S-0064",
+    "datased:S-0035",
+    "datased:S-0574",
+    "datased:S-0316",
+    "datased:S-0371"
+   ],
+   "answer": "2 trong 10 kết quả đầu thoả bộ lọc. Trong datased:S-0031, tiếng chim ở 23,1–25,0 giây, sau đó tiếng còi xe ở 65,3–68,9 giây. Trong datased:S-0339, tiếng chim ở 0,6–3,8 giây, sau đó tiếng còi xe ở 87,6–89,4 giây. Thêm 8 kết quả gần nghĩa nhưng không thoả bộ lọc: datased:S-0333, datased:S-0036, datased:S-0687, datased:S-0064, datased:S-0035, datased:S-0574, datased:S-0316, datased:S-0371.",
+   "evidence": [
+    {
+     "recording_id": "datased:S-0031",
+     "event_id": 2,
+     "class_id": "birds",
+     "onset_s": 23.068377790776147,
+     "offset_s": 25.044902042974588
+    },
+    {
+     "recording_id": "datased:S-0031",
+     "event_id": 4,
+     "class_id": "horn",
+     "onset_s": 65.32795405745831,
+     "offset_s": 68.85568408371314
+    },
+    {
+     "recording_id": "datased:S-0339",
+     "event_id": 1,
+     "class_id": "birds",
+     "onset_s": 0.5632402271742039,
+     "offset_s": 3.841777496402703
+    },
+    {
+     "recording_id": "datased:S-0339",
+     "event_id": 8,
+     "class_id": "horn",
+     "onset_s": 87.58097996816633,
+     "offset_s": 89.35680624181963
+    }
+   ],
+   "tiers": [
+    [
+     "datased:S-0031",
+     "match"
+    ],
+    [
+     "datased:S-0339",
+     "match"
+    ],
+    [
+     "datased:S-0333",
+     "near"
+    ],
+    [
+     "datased:S-0036",
+     "near"
+    ],
+    [
+     "datased:S-0687",
+     "near"
+    ],
+    [
+     "datased:S-0064",
+     "near"
+    ],
+    [
+     "datased:S-0035",
+     "near"
+    ],
+    [
+     "datased:S-0574",
+     "near"
+    ],
+    [
+     "datased:S-0316",
+     "near"
+    ],
+    [
+     "datased:S-0371",
+     "near"
+    ]
+   ],
+   "unsupported": []
+  },
+  {
+   "language": "vi",
+   "question": "Tìm bản ghi có cả tiếng chim và tiếng xe chạy qua.",
+   "raw": "{\"classes_all\": [\"birds\", \"vehicle_pass_by\"]}",
+   "filters": {
+    "classes_all": [
+     "birds",
+     "vehicle_pass_by"
+    ]
+   },
+   "u_norm": 1.0000001192092896,
+   "cosine": [
+    [
+     "datased:S-0031",
+     0.6747642159461975
+    ],
+    [
+     "datased:S-0333",
+     0.6685245037078857
+    ],
+    [
+     "datased:S-0687",
+     0.667680025100708
+    ],
+    [
+     "datased:S-0339",
+     0.6617980003356934
+    ],
+    [
+     "datased:S-0292",
+     0.6405851244926453
+    ],
+    [
+     "datased:S-0064",
+     0.6343531012535095
+    ],
+    [
+     "datased:S-0036",
+     0.6324015855789185
+    ],
+    [
+     "datased:S-0422",
+     0.6314425468444824
+    ],
+    [
+     "datased:S-0049",
+     0.6300402879714966
+    ],
+    [
+     "datased:S-0574",
+     0.6244813203811646
+    ],
+    [
+     "datased:S-0504",
+     0.6225239634513855
+    ],
+    [
+     "datased:S-0371",
+     0.6224597692489624
+    ],
+    [
+     "datased:S-0035",
+     0.6215009093284607
+    ],
+    [
+     "datased:S-0316",
+     0.6182777881622314
+    ],
+    [
+     "datased:S-0201",
+     0.5911929607391357
+    ],
+    [
+     "datased:S-0029",
+     0.58486407995224
+    ],
+    [
+     "datased:S-0053",
+     0.582359790802002
+    ],
+    [
+     "datased:S-0427",
+     0.5705146193504333
+    ],
+    [
+     "datased:S-0200",
+     0.5475083589553833
+    ],
+    [
+     "datased:S-0396",
+     0.5387623310089111
+    ]
+   ],
+   "satisfying": [
+    "datased:S-0339",
+    "datased:S-0031",
+    "datased:S-0687",
+    "datased:S-0333"
+   ],
+   "vector_only": [
+    "datased:S-0031",
+    "datased:S-0333",
+    "datased:S-0687",
+    "datased:S-0339",
+    "datased:S-0292",
+    "datased:S-0064",
+    "datased:S-0036",
+    "datased:S-0422",
+    "datased:S-0049",
+    "datased:S-0574"
+   ],
+   "hybrid": [
+    "datased:S-0031",
+    "datased:S-0333",
+    "datased:S-0687",
+    "datased:S-0339"
+   ],
+   "backfill": [
+    "datased:S-0031",
+    "datased:S-0333",
+    "datased:S-0687",
+    "datased:S-0339",
+    "datased:S-0292",
+    "datased:S-0064",
+    "datased:S-0036",
+    "datased:S-0422",
+    "datased:S-0049",
+    "datased:S-0574"
+   ],
+   "answer": "4 trong 10 kết quả đầu thoả bộ lọc. Trong datased:S-0031, tiếng xe chạy qua ở 0,8–41,3 giây, sau đó tiếng chim ở 23,1–25,0 giây. Trong datased:S-0333, tiếng xe chạy qua ở 18,6–25,2 giây, sau đó tiếng chim ở 42,0–105,8 giây. Trong datased:S-0687, tiếng xe chạy qua ở 0,6–38,8 giây, sau đó tiếng chim ở 31,0–38,5 giây. Thêm 6 kết quả gần nghĩa nhưng không thoả bộ lọc: datased:S-0292, datased:S-0064, datased:S-0036, datased:S-0422, datased:S-0049, datased:S-0574.",
+   "evidence": [
+    {
+     "recording_id": "datased:S-0031",
+     "event_id": 1,
+     "class_id": "vehicle_pass_by",
+     "onset_s": 0.7612201460200853,
+     "offset_s": 41.25098155528377
+    },
+    {
+     "recording_id": "datased:S-0031",
+     "event_id": 2,
+     "class_id": "birds",
+     "onset_s": 23.068377790776147,
+     "offset_s": 25.044902042974588
+    },
+    {
+     "recording_id": "datased:S-0333",
+     "event_id": 2,
+     "class_id": "vehicle_pass_by",
+     "onset_s": 18.59640807273456,
+     "offset_s": 25.191010144623107
+    },
+    {
+     "recording_id": "datased:S-0333",
+     "event_id": 5,
+     "class_id": "birds",
+     "onset_s": 42.000322485168965,
+     "offset_s": 105.78
+    },
+    {
+     "recording_id": "datased:S-0687",
+     "event_id": 1,
+     "class_id": "vehicle_pass_by",
+     "onset_s": 0.5895723111366024,
+     "offset_s": 38.76569118014914
+    },
+    {
+     "recording_id": "datased:S-0687",
+     "event_id": 4,
+     "class_id": "birds",
+     "onset_s": 30.953181007266412,
+     "offset_s": 38.51816204141769
+    }
+   ],
+   "tiers": [
+    [
+     "datased:S-0031",
+     "match"
+    ],
+    [
+     "datased:S-0333",
+     "match"
+    ],
+    [
+     "datased:S-0687",
+     "match"
+    ],
+    [
+     "datased:S-0339",
+     "match"
+    ],
+    [
+     "datased:S-0292",
+     "near"
+    ],
+    [
+     "datased:S-0064",
+     "near"
+    ],
+    [
+     "datased:S-0036",
+     "near"
+    ],
+    [
+     "datased:S-0422",
+     "near"
+    ],
+    [
+     "datased:S-0049",
+     "near"
+    ],
+    [
+     "datased:S-0574",
+     "near"
+    ]
+   ],
+   "unsupported": []
+  },
+  {
+   "language": "vi",
+   "question": "Tiếng tàu hỏa kéo dài hơn 10 giây ở bản ghi nào?",
+   "raw": "{\"duration\": {\"class_id\": \"train\", \"min_s\": 10.0}}",
+   "filters": {
+    "duration": {
+     "class_id": "train",
+     "min_s": 10.0
+    }
+   },
+   "u_norm": 0.9999999403953552,
+   "cosine": [
+    [
+     "datased:S-0396",
+     0.6645923852920532
+    ],
+    [
+     "datased:S-0035",
+     0.5977672338485718
+    ],
+    [
+     "datased:S-0333",
+     0.5924792289733887
+    ],
+    [
+     "datased:S-0031",
+     0.5685093998908997
+    ],
+    [
+     "datased:S-0339",
+     0.5640751123428345
+    ],
+    [
+     "datased:S-0371",
+     0.5471855401992798
+    ],
+    [
+     "datased:S-0036",
+     0.5420970320701599
+    ],
+    [
+     "datased:S-0422",
+     0.5390632152557373
+    ],
+    [
+     "datased:S-0049",
+     0.5385720729827881
+    ],
+    [
+     "datased:S-0292",
+     0.524616539478302
+    ],
+    [
+     "datased:S-0316",
+     0.5178156495094299
+    ],
+    [
+     "datased:S-0687",
+     0.5174695253372192
+    ],
+    [
+     "datased:S-0200",
+     0.5104511976242065
+    ],
+    [
+     "datased:S-0053",
+     0.5073648691177368
+    ],
+    [
+     "datased:S-0504",
+     0.5067712068557739
+    ],
+    [
+     "datased:S-0201",
+     0.5001237392425537
+    ],
+    [
+     "datased:S-0427",
+     0.4998348355293274
+    ],
+    [
+     "datased:S-0064",
+     0.496603399515152
+    ],
+    [
+     "datased:S-0574",
+     0.482108473777771
+    ],
+    [
+     "datased:S-0029",
+     0.4559503197669983
+    ]
+   ],
+   "satisfying": [
+    "datased:S-0339",
+    "datased:S-0031",
+    "datased:S-0396",
+    "datased:S-0035",
+    "datased:S-0333"
+   ],
+   "vector_only": [
+    "datased:S-0396",
+    "datased:S-0035",
+    "datased:S-0333",
+    "datased:S-0031",
+    "datased:S-0339",
+    "datased:S-0371",
+    "datased:S-0036",
+    "datased:S-0422",
+    "datased:S-0049",
+    "datased:S-0292"
+   ],
+   "hybrid": [
+    "datased:S-0396",
+    "datased:S-0035",
+    "datased:S-0333",
+    "datased:S-0031",
+    "datased:S-0339"
+   ],
+   "backfill": [
+    "datased:S-0396",
+    "datased:S-0035",
+    "datased:S-0333",
+    "datased:S-0031",
+    "datased:S-0339",
+    "datased:S-0371",
+    "datased:S-0036",
+    "datased:S-0422",
+    "datased:S-0049",
+    "datased:S-0292"
+   ],
+   "answer": "5 trong 10 kết quả đầu thoả bộ lọc. Trong datased:S-0396, tiếng tàu hỏa ở 0,8–24,0 giây. Trong datased:S-0035, tiếng tàu hỏa ở 6,0–25,7 giây. Trong datased:S-0333, tiếng tàu hỏa ở 0,5–33,3 giây. Thêm 5 kết quả gần nghĩa nhưng không thoả bộ lọc: datased:S-0371, datased:S-0036, datased:S-0422, datased:S-0049, datased:S-0292.",
+   "evidence": [
+    {
+     "recording_id": "datased:S-0396",
+     "event_id": 1,
+     "class_id": "train",
+     "onset_s": 0.813824224285114,
+     "offset_s": 23.95631891190532
+    },
+    {
+     "recording_id": "datased:S-0035",
+     "event_id": 3,
+     "class_id": "train",
+     "onset_s": 6.007275256429013,
+     "offset_s": 25.65098831790601
+    },
+    {
+     "recording_id": "datased:S-0333",
+     "event_id": 1,
+     "class_id": "train",
+     "onset_s": 0.4812269107784337,
+     "offset_s": 33.30807633002903
+    }
+   ],
+   "tiers": [
+    [
+     "datased:S-0396",
+     "match"
+    ],
+    [
+     "datased:S-0035",
+     "match"
+    ],
+    [
+     "datased:S-0333",
+     "match"
+    ],
+    [
+     "datased:S-0031",
+     "match"
+    ],
+    [
+     "datased:S-0339",
+     "match"
+    ],
+    [
+     "datased:S-0371",
+     "near"
+    ],
+    [
+     "datased:S-0036",
+     "near"
+    ],
+    [
+     "datased:S-0422",
+     "near"
+    ],
+    [
+     "datased:S-0049",
+     "near"
+    ],
+    [
+     "datased:S-0292",
+     "near"
+    ]
+   ],
+   "unsupported": []
+  },
+  {
+   "language": "en",
+   "question": "Is there music playing while people are talking?",
+   "raw": "{\"temporal\": {\"predicate\": \"overlaps\", \"a\": \"music\", \"b\": \"voices\", \"tolerance_s\": 0.0}}",
+   "filters": {
+    "temporal": {
+     "predicate": "overlaps",
+     "a": "music",
+     "b": "voices",
+     "tolerance_s": 0.0
+    }
+   },
+   "u_norm": 1.0000001192092896,
+   "cosine": [
+    [
+     "datased:S-0292",
+     0.58875972032547
+    ],
+    [
+     "datased:S-0371",
+     0.5835345983505249
+    ],
+    [
+     "datased:S-0422",
+     0.5664269924163818
+    ],
+    [
+     "datased:S-0504",
+     0.5502233505249023
+    ],
+    [
+     "datased:S-0053",
+     0.5474642515182495
+    ],
+    [
+     "datased:S-0316",
+     0.545953094959259
+    ],
+    [
+     "datased:S-0049",
+     0.5438843369483948
+    ],
+    [
+     "datased:S-0064",
+     0.5438140630722046
+    ],
+    [
+     "datased:S-0427",
+     0.5363641381263733
+    ],
+    [
+     "datased:S-0339",
+     0.53593909740448
+    ],
+    [
+     "datased:S-0687",
+     0.5295897722244263
+    ],
+    [
+     "datased:S-0201",
+     0.5246667861938477
+    ],
+    [
+     "datased:S-0031",
+     0.518671989440918
+    ],
+    [
+     "datased:S-0574",
+     0.5139522552490234
+    ],
+    [
+     "datased:S-0035",
+     0.509619414806366
+    ],
+    [
+     "datased:S-0036",
+     0.5078049898147583
+    ],
+    [
+     "datased:S-0333",
+     0.5077056288719177
+    ],
+    [
+     "datased:S-0029",
+     0.5020943880081177
+    ],
+    [
+     "datased:S-0200",
+     0.499370813369751
+    ],
+    [
+     "datased:S-0396",
+     0.4830944538116455
+    ]
+   ],
+   "satisfying": [
+    "datased:S-0504",
+    "datased:S-0292"
+   ],
+   "vector_only": [
+    "datased:S-0292",
+    "datased:S-0371",
+    "datased:S-0422",
+    "datased:S-0504",
+    "datased:S-0053",
+    "datased:S-0316",
+    "datased:S-0049",
+    "datased:S-0064",
+    "datased:S-0427",
+    "datased:S-0339"
+   ],
+   "hybrid": [
+    "datased:S-0292",
+    "datased:S-0504"
+   ],
+   "backfill": [
+    "datased:S-0292",
+    "datased:S-0504",
+    "datased:S-0371",
+    "datased:S-0422",
+    "datased:S-0053",
+    "datased:S-0316",
+    "datased:S-0049",
+    "datased:S-0064",
+    "datased:S-0427",
+    "datased:S-0339"
+   ],
+   "answer": "2 of the top 10 results satisfy the filters. In datased:S-0292, voices at 0.0–3.9 s, then music at 0.6–64.7 s. In datased:S-0504, music at 127.9–131.8 s, then voices at 131.4–137.7 s. 8 further result(s) are near matches that do not satisfy the filters: datased:S-0371, datased:S-0422, datased:S-0053, datased:S-0316, datased:S-0049, datased:S-0064, datased:S-0427, datased:S-0339.",
+   "evidence": [
+    {
+     "recording_id": "datased:S-0292",
+     "event_id": 1,
+     "class_id": "voices",
+     "onset_s": 0.009495047969297251,
+     "offset_s": 3.899416588561264
+    },
+    {
+     "recording_id": "datased:S-0292",
+     "event_id": 2,
+     "class_id": "music",
+     "onset_s": 0.6249638919288809,
+     "offset_s": 64.69514938369764
+    },
+    {
+     "recording_id": "datased:S-0504",
+     "event_id": 15,
+     "class_id": "music",
+     "onset_s": 127.91747186519665,
+     "offset_s": 131.8129694969649
+    },
+    {
+     "recording_id": "datased:S-0504",
+     "event_id": 16,
+     "class_id": "voices",
+     "onset_s": 131.4299906152997,
+     "offset_s": 137.66699850939517
+    }
+   ],
+   "tiers": [
+    [
+     "datased:S-0292",
+     "match"
+    ],
+    [
+     "datased:S-0504",
+     "match"
+    ],
+    [
+     "datased:S-0371",
+     "near"
+    ],
+    [
+     "datased:S-0422",
+     "near"
+    ],
+    [
+     "datased:S-0053",
+     "near"
+    ],
+    [
+     "datased:S-0316",
+     "near"
+    ],
+    [
+     "datased:S-0049",
+     "near"
+    ],
+    [
+     "datased:S-0064",
+     "near"
+    ],
+    [
+     "datased:S-0427",
+     "near"
+    ],
+    [
+     "datased:S-0339",
+     "near"
+    ]
+   ],
+   "unsupported": []
+  }
+ ]
+}
