@@ -93,6 +93,7 @@ class Theme:
     key: str
     card_h: float
     glyphs: bool
+    clean: bool  # bỏ số hiệu bước, chú giải và dải công cụ
     fixed: tuple[str, str]
     learned: tuple[str, str]
     train: Zone
@@ -104,11 +105,14 @@ class Theme:
 
 _DASHED: Zone = ("#FFFFFF", ZONE_EDGE, "3 2", 0.6, INK)
 THEMES = {
-    "a": Theme("a", 32.0, False, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
+    "a": Theme("a", 32.0, False, False, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
                ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
-    "b": Theme("b", 44.0, True, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
+    "b": Theme("b", 44.0, True, False, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
                ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
-    "c": Theme("c", 32.0, False, ("#FFFFFF", "#7F7F7F"), LEARNED,
+    "d": Theme("d", 44.0, True, True, FIXED, LEARNED, _DASHED,
+               ("#FFFFFF", "#404040", None, 1.0, INK),
+               ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
+    "c": Theme("c", 32.0, False, False, ("#FFFFFF", "#7F7F7F"), LEARNED,
                ("#F2F2F2", "#A6A6A6", None, 0.6, INK),
                ("#D5E2F0", "#4F739A", None, 0.9, "#1F3B5C"),
                ("#EEF3F9", None, None, 0.0, "#1F3B5C"),
@@ -163,7 +167,9 @@ def step(c: Canvas, th: Theme, box: Box, s: Step) -> None:
         for i, (t, ink) in enumerate(rows):
             c.text(box.cx, base + i * LABEL * LEAD, t, size=LABEL, anchor="middle",
                    box=s.node, fill=ink)
-        c.text(box.x + 2.5, box.y + 8, s.number, size=LABEL, bold=True, fill=INK, box=s.node)
+        if not th.clean:
+            c.text(box.x + 2.5, box.y + 8, s.number, size=LABEL, bold=True, fill=INK,
+                   box=s.node)
         if s.tag:
             c.text(box.right - 2.5, box.y + 8, s.tag, size=LABEL, bold=True, fill=INK,
                    anchor="end", box=s.node)
@@ -466,6 +472,9 @@ def draw(th: Theme, facts: OverviewFacts, chain: ChainFacts) -> Canvas:
     training_flow(c, lay)
     analysis_flow(c, lay)
     qa_flow(c, lay)
+    if th.clean:
+        c.height = lay.qa.bottom + 4
+        return c
     y = legend(c, th, lay.qa.bottom + 6)
     c.height = footer(c, y + 1) if th.glyphs else y + 2
     return c
