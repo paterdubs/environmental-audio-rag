@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 22/12/2026 (tiếp 4) — Tài liệu hỏi đáp hội đồng (`report/hoi_dap_hoi_dong_v82.{docx,pdf}`, 46 trang).** Người dùng cần câu hỏi hội đồng có thể hỏi theo slide `report/slide_bao_ve_hoi_dong_v82.pptx` (tệp người dùng, chưa commit) kết hợp báo cáo v3, kèm câu trả lời và kết quả. 141 câu có câu trả lời mẫu: A mười hai câu gần như chắc chắn bị hỏi; B theo slide chính 3–18; C theo 20 slide phụ lục; D chủ đề chung (thống kê, mô hình, RAG, ứng dụng, dùng AI, tái lập); E câu vặn; cùng F tình huống, G 21 khái niệm nền, H câu hỏi lại hội đồng. Mỗi câu ghi người trả lời chính theo phân công Phụ lục D của báo cáo v3 (Phát: dữ liệu, LBR, sinh mô tả có ràng buộc, đánh giá; Tính: mô hình, kho sự kiện, truy hồi, ứng dụng), khác bảng tám mảng của tài liệu chuẩn bị 15/12 cũ. Mọi số đối chiếu với text của `KHOA_LUAN_v3.docx` và slide v82 bằng script nháp; chi tiết chỉ có ở ADR hoặc nhật ký (Q4_K_M, 0,50 so với 0,33 khi không học chéo, 52,6%, horn → sừng) được ghi nhãn. Nguồn `report/hoi_dap_hoi_dong/parts/*.md`, dựng bằng `report/hoi_dap_hoi_dong/build_docx.py` rồi `update_docx_fields.ps1`. Không số mới, không train, không mở test.
+
 **Cập nhật 22/12/2026 (tiếp 3) — Tài liệu giải thích hai sơ đồ (`report/giai_thich_hai_so_do.{docx,pdf}`, 25 trang).** Người dùng muốn hiểu sâu Hình 1.2 và Hình 4.1 để ôn bảo vệ: từng ô làm gì, vào, ra, bên trong, ví dụ, vì sao; mỗi phép tính của Hình 4.1 có công thức và số thật. Ví dụ chạy lại đúng hệ đang phục vụ trên CPU cho 20 bản ghi TRAIN của ứng dụng minh họa (`report/giai_thich_so_do/trace_pipeline.py`, số sự kiện khớp `demo_seed_20261123`), bản ghi xuyên suốt S-0574 (tính tay $P$ tại 18,00 s = 0,5778 trùng hệ thống; 11 hộp qua LBR, gộp còn 9 sự kiện); bốn câu hỏi chạy thật qua Qwen3.5-9B và BGE-M3 trên kho 20 bản ghi trong bộ nhớ (`qa_examples.py`). Tài liệu ghi rõ ví dụ là bản ghi tập huấn luyện nên chỉ minh họa cơ chế; mọi số kết quả lấy từ báo cáo v3. Ghi nhận khi chạy: chữ "sau đó" trong câu trả lời chỉ nghĩa là bắt đầu muộn hơn (có thể chồng nhau), và câu trả lời không rào đón bằng chứng điểm thấp. Dựng bằng `report/giai_thich_so_do/build_docx.py` (Pandoc + python-docx) rồi `update_docx_fields.ps1`. Không số mới, không train, không mở test.
 
 **Cập nhật 22/12/2026 (tiếp 2) — Hình 4.1 chuỗi phép tính vẽ lại cho khớp hình tổng quan (`report/gon4_figures/o02v4_operation_chain.png`, `scripts.build_operation_chain_v4`).** Ba khung theo ba chức năng (1. Phát hiện gồm cả hậu xử lý, 2. Sinh mô tả, 3. Hỏi đáp); dòng thời gian rẽ vào bước mô tả và tài liệu $d$ (mô tả + sự kiện, đúng `build_document`); câu hỏi rẽ LLM → F (trên) và BGE-M3 → u (dưới), hợp ở truy hồi, $e_r$ đi xuống từ khung sinh mô tả; thêm bằng chứng và câu trả lời theo mẫu ≤ 3 bản ghi (`MAX_CITED`); cSEBB tô vàng như hình tổng quan; phân số ghi 1/5 (⅕ cũ trông như ⅓). Hình cũ `report/gon_figures/o02_operation_chain.*` giữ cho báo cáo v2 và slide cũ. Báo cáo v3 vẫn 110 trang: hình đặt trước Bảng 4.2, Bảng 4.3 và 4.4 cho ngắt trang. Không số mới.
@@ -873,6 +875,7 @@ cd services/frontend && npm ci && npm test && npm run build
 .venv/Scripts/python.exe -m scripts.build_system_overview_v4     # hình tổng quan rút gọn, ba kiểu a/b/c → report/gon4_figures/o01v4*_system_overview (cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.build_operation_chain_v4    # Hình 4.1 chuỗi phép tính khớp hình tổng quan d → report/gon4_figures/o02v4_operation_chain (cần Node + Playwright)
 .venv/Scripts/python.exe report/giai_thich_so_do/build_docx.py   # tài liệu giải thích hai sơ đồ → report/giai_thich_hai_so_do.docx (ví dụ: trace_pipeline.py, qa_examples.py cần llama.cpp, plot_example.py)
+.venv/Scripts/python.exe report/hoi_dap_hoi_dong/build_docx.py   # tài liệu hỏi đáp hội đồng → report/hoi_dap_hoi_dong_v82.docx (rồi update_docx_fields.ps1)
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon4_src --output report/KHOA_LUAN_v3.docx --bibliography report/gon_src/bibliography.bib
 .venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon4_figures/o01v4d_system_overview.png=15.5 --width report/gon4_figures/o02v4_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
 powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
@@ -948,6 +951,10 @@ Cuối mỗi block công việc:
 ---
 
 ## 10. Nhật ký tiến độ
+
+### 2026-12-22 — Tài liệu hỏi đáp hội đồng
+
+Người dùng yêu cầu suy ra thật nhiều câu hội đồng có thể hỏi theo slide v82 và báo cáo v3, kèm câu trả lời và kết quả, ghi vào tệp Word mới. Đọc chữ 40 slide và các chương v3; chạy lại bộ nạp ví dụ của slide 10 để biết đúng nghĩa 0,88 / 0,92 / 0,51 của S-0156. Tự bắt khi đối chiếu: câu PSDS nói báo cáo có cột lưới tuyến tính (v3 đã bỏ cột này); câu đề xuất nói "số SED đầu tiên trên DataSED" (báo cáo cố ý tránh chữ "đầu tiên"); phân loại đóng góp tự đặt lệch Bảng 1.3 (viết lại theo đúng sáu đóng góp); ba câu suy diễn không có số đo (độ lệch hai khung 40 ms, cực điểm của bộ chấm lại, "tất định" của llama.cpp). Bảng phân công của tài liệu 15/12 khác Phụ lục D v3; tài liệu mới theo v3. Bộ kiểm số còn 8 mục, đều là ngày, mã bản ghi hoặc phần trăm quy từ số của báo cáo. Gate: ruff sạch, pytest 1397 pass.
 
 ### 2026-12-22 — Tài liệu giải thích hai sơ đồ
 
