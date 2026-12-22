@@ -57,6 +57,8 @@ thừa quyết định ngầm. Xem [ADR-0001](docs/decisions/ADR-0001-scope-and-
 
 ## 3. Trạng thái hiện tại
 
+**Cập nhật 22/12/2026 (tiếp 2) — Hình 4.1 chuỗi phép tính vẽ lại cho khớp hình tổng quan (`report/gon4_figures/o02v4_operation_chain.png`, `scripts.build_operation_chain_v4`).** Ba khung theo ba chức năng (1. Phát hiện gồm cả hậu xử lý, 2. Sinh mô tả, 3. Hỏi đáp); dòng thời gian rẽ vào bước mô tả và tài liệu $d$ (mô tả + sự kiện, đúng `build_document`); câu hỏi rẽ LLM → F (trên) và BGE-M3 → u (dưới), hợp ở truy hồi, $e_r$ đi xuống từ khung sinh mô tả; thêm bằng chứng và câu trả lời theo mẫu ≤ 3 bản ghi (`MAX_CITED`); cSEBB tô vàng như hình tổng quan; phân số ghi 1/5 (⅕ cũ trông như ⅓). Hình cũ `report/gon_figures/o02_operation_chain.*` giữ cho báo cáo v2 và slide cũ. Báo cáo v3 vẫn 110 trang: hình đặt trước Bảng 4.2, Bảng 4.3 và 4.4 cho ngắt trang. Không số mới.
+
 **Cập nhật 22/12/2026 (chốt) — Hình tổng quan kiểu d đã thay vào báo cáo v3 (`report/KHOA_LUAN_v3.{docx,pdf}`, vẫn 110 trang, kiểm 30/30).** Người dùng chốt `o01v4d_system_overview.png`. Thay ảnh Hình 1.2 ở `report/gon4_src/01_gioi_thieu.md` và viết lại đoạn dẫn: chú giải màu, viền đậm, R/A/G, chấm rẽ nhánh nay nằm trong lời văn vì hình không còn chú giải; hình gộp bước phụ nên không ghi số, Chương 4 vẫn đánh số N1–N7, 1.1–1.10, 2.1–2.5, 3.1–3.8 (sửa ba chỗ ở `04_phuong_phap.md` từng trỏ số hiệu trên hình). Slide v7 và v8 chưa thay ảnh. Không số mới, không train, không mở test.
 
 **Cập nhật 22/12/2026 (tiếp) — Người dùng chọn kiểu b, thêm bản gọn `o01v4d_system_overview.png`.** Giữ nguyên kiểu b (hình minh họa, logo) nhưng bỏ số hiệu bước (N1…, 1.1…), bỏ chú giải màu và dải công cụ dưới hình; còn 15,5 × 15,6 cm. Tham số `clean` trong `Theme` (`--style d`). Giữ ký hiệu R, A, G trên hộp RAG (chú giải khâu phải nằm trong lời dẫn hình của báo cáo). **Chưa thay** hình trong báo cáo v3 và slide; chờ người dùng xem bản d.
@@ -867,8 +869,9 @@ cd services/frontend && npm ci && npm test && npm run build
 
 # ==== Báo cáo version 3 rút gọn (report/gon4_src → report/KHOA_LUAN_v3.{docx,pdf}) ====
 .venv/Scripts/python.exe -m scripts.build_system_overview_v4     # hình tổng quan rút gọn, ba kiểu a/b/c → report/gon4_figures/o01v4*_system_overview (cần Node + Playwright)
+.venv/Scripts/python.exe -m scripts.build_operation_chain_v4    # Hình 4.1 chuỗi phép tính khớp hình tổng quan d → report/gon4_figures/o02v4_operation_chain (cần Node + Playwright)
 .venv/Scripts/python.exe -m scripts.build_midterm_report --source report/gon4_src --output report/KHOA_LUAN_v3.docx --bibliography report/gon_src/bibliography.bib
-.venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon3_figures/o01v2_system_overview.png=15.5 --width report/gon_figures/o02_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
+.venv/Scripts/python.exe -m scripts.set_docx_image_widths report/KHOA_LUAN_v3.docx --width report/gon4_figures/o01v4d_system_overview.png=15.5 --width report/gon4_figures/o02v4_operation_chain.png=15.5 --width report/gon_figures/f03a_demo_upload_timeline.png=15.5 --width report/gon_figures/f03b_demo_query_evidence.png=15.0
 powershell -File scripts/update_docx_fields.ps1 -Path report/KHOA_LUAN_v3.docx
 .venv/Scripts/python.exe -m scripts.check_midterm_docx --docx report/KHOA_LUAN_v3.docx --source report/gon4_src
 .venv/Scripts/python.exe -m scripts.check_report_acronyms --source report/gon4_src

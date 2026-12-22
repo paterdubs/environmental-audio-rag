@@ -19,7 +19,15 @@ Hệ thống có ba chức năng, đúng như tên đề tài: phát hiện sự
 | 2. Sinh mô tả | dòng thời gian → mô tả tiếng Việt, tiếng Anh và tài liệu truy hồi có vector | 2.1 đến 2.5 | mục 4.6 |
 | 3. Truy vấn (RAG) | câu hỏi → câu trả lời kèm bằng chứng (mã bản ghi, khoảng thời gian) | 3.1 đến 3.8 | mục 4.7 |
 
-⟪fig:opchain⟫ là chuỗi phép tính của hệ đang phục vụ, kèm kích thước dữ liệu ở mỗi bước: từ cửa sổ âm thanh 160.000 mẫu, qua phổ log-mel và năm mô hình, đến ma trận xác suất $P$, các hộp sự kiện, tài liệu $d$ và câu trả lời. Như ở ⟪fig:overview⟫, hộp vàng nhạt là bước có tham số học được, hộp xám là phép tính cố định. Báo cáo dùng bốn tên cho các hệ SED chính (⟪tbl:systems⟫); mã nội bộ tương ứng ở Phụ lục B.
+⟪fig:opchain⟫ là chuỗi phép tính của hệ đang phục vụ, kèm kích thước dữ liệu ở mỗi bước, chia ba khung theo ba chức năng như ⟪fig:overview⟫: từ cửa sổ âm thanh 160.000 mẫu, qua phổ log-mel và năm mô hình, đến ma trận xác suất $P$, các hộp sự kiện và dòng thời gian; rồi tài liệu $d$ (mô tả cùng danh sách sự kiện) và vectơ của nó; cuối cùng là truy hồi, bằng chứng và câu trả lời. Như ở ⟪fig:overview⟫, hộp vàng nhạt là bước có tham số học được hoặc đã chọn rồi khóa, hộp xám là phép tính cố định, chấm tròn đặc là chỗ rẽ nhánh.
+
+![](report/gon4_figures/o02v4_operation_chain.png){width=15.5cm}
+
+@@CAP:fig:opchain|Chuỗi phép tính của hệ đang phục vụ@@
+
+@@NOTE:Nguồn: thông số đọc từ mã, cấu hình và manifest của hệ đang phục vụ (hệ cơ sở cộng LBR ứng dụng). k: mô hình thứ k trong tổ hợp; T: số khung 10 ms của bản ghi; ε: dung sai thời gian của điều kiện.@@
+
+Báo cáo dùng bốn tên cho các hệ SED chính (⟪tbl:systems⟫); mã nội bộ tương ứng ở Phụ lục B.
 
 @@SPLITTABLE@@
 
@@ -34,11 +42,6 @@ Hệ thống có ba chức năng, đúng như tên đề tài: phát hiện sự
 | LBR chính | Hệ cơ sở cộng LBR, cấu hình cho F1 theo sự kiện cao nhất; kết quả chính của báo cáo |
 | LBR ứng dụng | Hệ cơ sở cộng LBR, cấu hình ưu tiên độ phủ sự kiện (ít bỏ sót); dùng trong ứng dụng minh họa |
 
-![](report/gon_figures/o02_operation_chain.png){width=15.5cm}
-
-@@CAP:fig:opchain|Chuỗi phép tính của hệ đang phục vụ@@
-
-@@NOTE:Nguồn: thông số đọc từ mã, cấu hình và manifest của hệ đang phục vụ (hệ cơ sở cộng LBR ứng dụng). k: mô hình thứ k trong tổ hợp; T: số khung 10 ms của bản ghi; ε: dung sai thời gian của điều kiện.@@
 
 ## Mô hình phân loại trên DataSEC
 
@@ -78,6 +81,8 @@ Mỗi mô hình khởi tạo từ trọng số tiền huấn luyện trên Audio
 
 Frame-MobileNet không được chọn trước. Nhóm thử bốn họ bộ mã hóa (CRNN nhỏ, CNN14, BEATs, Frame-MobileNet) qua hai vòng chọn có luật ghi trước: ứng viên có F1 theo sự kiện micro cao nhất được chọn, và tập kiểm tra không được dùng để chọn. Vòng thứ nhất so 11 ứng viên bằng kiểm chứng chéo 5 phần trên 134 bản ghi có nhãn của tập phát triển (⟪tbl:encoders⟫; kết quả kiểm tra ở ⟪tbl:s13⟫, Phụ lục B). Tổ hợp 3 mô hình Frame-MobileNet đứng đầu và được khóa thành hệ mốc; CRNN nhỏ không vào vòng này vì đã thua rõ ngay từ SED v1.
 
+@@SPLITTABLE@@
+
 @@CAP:tbl:encoders|Vòng chọn thứ nhất: các bộ mã hóa đã thử@@
 
 @@COLWIDTHS:24,23,35,18@@
@@ -101,6 +106,8 @@ Frame-MobileNet không được chọn trước. Nhóm thử bốn họ bộ mã
 Hệ mốc chỉ hơn ứng viên thứ hai 0,0029, nhỏ hơn độ lệch chuẩn giữa các phần (0,0562), nên vòng này không chứng minh Frame-MobileNet tốt hơn mọi ứng viên. Trên tập kiểm tra, tổ hợp BEATs đóng băng còn có F1 micro cao hơn hệ mốc (0,1817 so với 0,1643, khoảng tin cậy chồng nhau); nhóm không chọn lại vì như vậy là chọn trên tập kiểm tra.
 
 Vì 134 bản ghi quá nhiễu, vòng thứ hai chọn theo hai tầng: sàng lọc trên tập phát triển (so với lần huấn luyện Frame-MobileNet tốt nhất, 0,2330), rồi huấn luyện lại ứng viên qua sàng lọc trên đủ 5 phần và so với hệ cơ sở trên dự đoán ngoài mẫu của 564 bản ghi. Ứng viên chỉ thay hệ cơ sở khi khoảng tin cậy của hiệu nằm hẳn trên 0 (⟪tbl:screen⟫).
+
+@@SPLITTABLE@@
 
 @@CAP:tbl:screen|Vòng chọn thứ hai: các phương án thay bộ mã hóa@@
 
