@@ -104,14 +104,14 @@ class Theme:
 
 
 _DASHED: Zone = ("#FFFFFF", ZONE_EDGE, "3 2", 0.6, INK)
+_BLOCK: Zone = ("#FFFFFF", "#404040", None, 1.0, INK)
+_BAND: Zone = ("none", ZONE_EDGE, "3 2", 0.5, INK)
 THEMES = {
-    "a": Theme("a", 32.0, False, False, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
-               ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
-    "b": Theme("b", 44.0, True, False, FIXED, LEARNED, _DASHED, ("#FFFFFF", "#404040", None, 1.0, INK),
-               ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
-    "d": Theme("d", 44.0, True, True, FIXED, LEARNED, _DASHED,
-               ("#FFFFFF", "#404040", None, 1.0, INK),
-               ("none", ZONE_EDGE, "3 2", 0.5, INK), _DASHED, _DASHED),
+    "a": Theme("a", 32.0, False, False, FIXED, LEARNED, _DASHED,
+               _BLOCK, _BAND, _DASHED, _DASHED),
+    "b": Theme("b", 44.0, True, False, FIXED, LEARNED, _DASHED,
+               _BLOCK, _BAND, _DASHED, _DASHED),
+    "d": Theme("d", 44.0, True, True, FIXED, LEARNED, _DASHED, _BLOCK, _BAND, _DASHED, _DASHED),
     "c": Theme("c", 32.0, False, False, ("#FFFFFF", "#7F7F7F"), LEARNED,
                ("#F2F2F2", "#A6A6A6", None, 0.6, INK),
                ("#D5E2F0", "#4F739A", None, 0.9, "#1F3B5C"),
