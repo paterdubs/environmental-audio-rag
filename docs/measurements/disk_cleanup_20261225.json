@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-25T01:19:26",
+ "approved_by": "user 25/12",
+ "policy": "not in artifact_freeze_20261111; manifests, predictions and evaluations kept",
+ "deleted": [
+  {
+   "path": "ml/runs/sed_polyphonic_20261009T093617Z/checkpoints/best.pt",
+   "bytes": 1084190809,
+   "sha256": "783aeabceb282a381506a990ff623331d8386eb599a4ce66c0f731af78a77904",
+   "kind": "pilot_best.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20261009T123544Z/checkpoints/best.pt",
+   "bytes": 1084190809,
+   "sha256": "c570f1d93ae7eea579a156892c9ffda18b1b439cdade114706336a365f36848c",
+   "kind": "pilot_best.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20261009T135845Z/checkpoints/best.pt",
+   "bytes": 1084190809,
+   "sha256": "59cd2624056a2dba184645500fe4719ddf4a32eae4fe6fd9ecde3500418f089f",
+   "kind": "pilot_best.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20260928T160343Z/checkpoints/last.pt",
+   "bytes": 36226699,
+   "sha256": "1a9c1d1b4497af50a5c43d76021f6f31d6b66bb47bf874d0389dd646357c4192",
+   "kind": "last.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20260928T162609Z/checkpoints/last.pt",
+   "bytes": 36226699,
+   "sha256": "99ee836d20f372e63cbebd86d628924c214b9315e1524f58573f9bfaf2ccddc4",
+   "kind": "last.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20261013T221803Z/checkpoints/last.pt",
+   "bytes": 36226699,
+   "sha256": "2c11336ea04c40807a2598df4de14f7020ae8d10ac26bb41d81e9e1cc8621707",
+   "kind": "last.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20261108T010008Z/checkpoints/last.pt",
+   "bytes": 36226699,
+   "sha256": "3cb0413f9ccd0d7d211f97d58e433fe107733306d38b702c0acebaa6cc7a6206",
+   "kind": "last.pt"
+  },
+  {
+   "path": "ml/runs/sed_polyphonic_20261108T021058Z/checkpoints/last.pt",
+   "bytes": 36226699,
+   "sha256": "3cb0413f9ccd0d7d211f97d58e433fe107733306d38b702c0acebaa6cc7a6206",
+   "kind": "last.pt"
+  },
+  {
+   "path": "artifacts/checkpoints/ATST-F_strong_1.pt",
+   "bytes": 344480550,
+   "sha256": "fbf2577958e3648d55ee8cea7e0e5260c4505fb0c13964e1ec81bc367cee5eda",
+   "kind": "unused_external"
+  },
+  {
+   "path": "report/drive-download-20261221T052134Z-1-001.zip",
+   "bytes": 29629653,
+   "sha256": "64d0038d1ea78ada81b686c9356a05ea0350b87e77130211263fd7893d259349",
+   "kind": "duplicate_zip"
+  }
+ ],
+ "deleted_trees": [
+  {
+   "path": "data/cache",
+   "files": 3563,
+   "bytes": 3392869334,
+   "rebuild": [
+    "scripts.cache_waveforms",
+    "scripts.cache_waveforms --source datasec_o_f"
+   ],
+   "manifests": [
+    "data/manifests/datased_wav16k.csv",
+    "data/manifests/datasec_o_f_wav16k.csv"
+   ]
+  }
+ ]
+}

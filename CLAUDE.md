@@ -952,6 +952,10 @@ Cuối mỗi block công việc:
 
 ## 10. Nhật ký tiến độ
 
+### 2026-12-25 — Dọn ổ đĩa sau khi nộp
+
+Người dùng duyệt xóa 7,2 GB: `data/cache` (dựng lại bằng `scripts.cache_waveforms`, thêm `--source datasec_o_f` cho phần DataSEC), `best.pt` của 3 run BEATs thử learning rate, 5 tệp `last.pt`, checkpoint ATST-F không dùng, tệp zip template trùng. SHA-256 từng tệp ở `docs/measurements/disk_cleanup_20261225.json` (`data/cache` chỉ ghi số tệp và dung lượng). Manifest, dự đoán, kết quả đánh giá giữ nguyên; 513 artifact của `artifact_freeze_20261111` còn đủ và đúng kích thước (không băm lại). Theo yêu cầu người dùng, xóa thư mục và tài nguyên Docker của dự án cũ `audio-security-rag` trên máy; bản GitHub không đụng tới.
+
 ### 2026-12-22 — Tài liệu hỏi đáp hội đồng
 
 Người dùng yêu cầu suy ra thật nhiều câu hội đồng có thể hỏi theo slide v82 và báo cáo v3, kèm câu trả lời và kết quả, ghi vào tệp Word mới. Đọc chữ 40 slide và các chương v3; chạy lại bộ nạp ví dụ của slide 10 để biết đúng nghĩa 0,88 / 0,92 / 0,51 của S-0156. Tự bắt khi đối chiếu: câu PSDS nói báo cáo có cột lưới tuyến tính (v3 đã bỏ cột này); câu đề xuất nói "số SED đầu tiên trên DataSED" (báo cáo cố ý tránh chữ "đầu tiên"); phân loại đóng góp tự đặt lệch Bảng 1.3 (viết lại theo đúng sáu đóng góp); ba câu suy diễn không có số đo (độ lệch hai khung 40 ms, cực điểm của bộ chấm lại, "tất định" của llama.cpp). Bảng phân công của tài liệu 15/12 khác Phụ lục D v3; tài liệu mới theo v3. Bộ kiểm số còn 8 mục, đều là ngày, mã bản ghi hoặc phần trăm quy từ số của báo cáo. Gate: ruff sạch, pytest 1397 pass.
